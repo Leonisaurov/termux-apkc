@@ -8,6 +8,15 @@ This is the initial engineering inventory for adapting the Termux Android app to
 - Builder: `Leonisaurov/apkc`, default branch `master`
 - The source app is a GPL-3.0-only project. It also contains separately licensed terminal emulator and shared-library code; their notices must remain with the corresponding files.
 
+## Revisions used for the initial inspection
+
+These are source snapshots, not a claim that the app builds with apkc:
+
+- Termux app: `termux/termux-app@8629e632fcb95da272221be327db653fb24befe9` (2026-09-26)
+- apkc: `Leonisaurov/apkc@e7bfd01bdd76f829fe6a714dabb0749298efb629` (2026-10-26)
+
+Future importer work should pin and update these deliberately.
+
 ## Current build inputs
 
 The source app has four Gradle modules: `app`, `termux-shared`, `terminal-emulator`, and `terminal-view`. The app uses Java sources, Android resources and manifest features, AndroidX/Material/Guava/Markwon libraries, and native code. The build also selects a Termux package/bootstrap variant and generates build-time values.
