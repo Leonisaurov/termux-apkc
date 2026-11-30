@@ -6,3 +6,4 @@ lib/
 assets/
 res/
 src/
+__pycache__/
