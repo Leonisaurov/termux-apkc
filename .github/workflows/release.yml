@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: Release tag to build (for example apkc-v0.118.0-1)
+        description: Release tag to build (for example apkc-v0.118.0-3)
         required: true
-        default: apkc-v0.118.0-2
+        default: apkc-v0.118.0-3
         type: string
 
 permissions:
@@ -38,7 +38,7 @@ jobs:
           else
             tag="$REF_TAG"
           fi
-          if [[ ! "$tag" =~ ^apkc-v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]; then
+          if [[ ! "$tag" =~ ^apkc-v[0-9]+\\.[0-9]+\\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]; then
             echo "Invalid release tag: $tag" >&2
             exit 1
           fi
@@ -120,6 +120,19 @@ jobs:
           apksigner verify --verbose build/app.apk
           aapt dump xmltree build/app.apk AndroidManifest.xml > "$RUNNER_TEMP/manifest.txt"
           grep -Fq 'androidx.lifecycle.ProcessLifecycleInitializer' "$RUNNER_TEMP/manifest.txt"
+          grep -Eq 'android:extractNativeLibs.*0xffffffff' "$RUNNER_TEMP/manifest.txt"
+          python3 - <<'PY'
+          import zipfile
+          required = {
+              f"lib/{abi}/libtermux-bootstrap.so"
+              for abi in ("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
+          }
+          with zipfile.ZipFile("build/app.apk") as apk:
+              missing = sorted(required - set(apk.namelist()))
+          if missing:
+              raise SystemExit("APK missing bootstrap libraries: " + ", ".join(missing))
+          print("All Termux bootstrap libraries are present.")
+          PY
           cp build/app.apk "$apk"
           echo "path=$apk" >> "$GITHUB_OUTPUT"
 
@@ -132,7 +145,7 @@ jobs:
           TARGET_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
-          notes=$'Experimental Termux port built with apkc.\n\nFixes the missing AndroidX ProcessLifecycle startup metadata.\n\nSigned with Termux upstream’s published untrusted test key for GitHub builds. This is not an official Termux release; anyone can forge updates signed with this shared key. It cannot update or coexist with the official Termux app (same package name). Back up data before replacing an existing installation.'
+          notes=$'Experimental Termux port built with apkc.\\n\\nFixes AndroidX ProcessLifecycle startup metadata and native bootstrap library extraction.\\n\\nSigned with Termux upstream’s published untrusted test key for GitHub builds. This is not an official Termux release; anyone can forge updates signed with this shared key. It cannot update or coexist with the official Termux app (same package name). Back up data before replacing an existing installation.'
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release upload "$RELEASE_TAG" "$APK_PATH" --clobber
           else
