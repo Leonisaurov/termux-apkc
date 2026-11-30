@@ -245,9 +245,13 @@ def copy_bootstraps(upstream: Path, lock: dict, ndk_build: str) -> None:
         libs = ROOT / ".termux-apkc/native-libs"
         out.mkdir(parents=True, exist_ok=True)
         libs.mkdir(parents=True, exist_ok=True)
-        run([ndk_build, f"NDK_PROJECT_PATH={folder}", f"APP_BUILD_SCRIPT={makefile}",
-             f"NDK_OUT={out}", f"NDK_LIBS_OUT={libs}", f"APP_ABI={abi_list}",
-             "APP_PLATFORM=android-21"])
+        command = [ndk_build, f"NDK_PROJECT_PATH={folder}", f"APP_BUILD_SCRIPT={makefile}",
+                   f"NDK_OUT={out}", f"NDK_LIBS_OUT={libs}", f"APP_ABI={abi_list}",
+                   "APP_PLATFORM=android-21"]
+        application_mk = folder / "Application.mk"
+        if application_mk.exists():
+            command.append(f"NDK_APPLICATION_MK={application_mk}")
+        run(command)
     native_root = ROOT / ".termux-apkc/native-libs"
     for file in sorted(native_root.rglob("*.so")):
         target = ROOT / "lib" / file.parent.name / file.name
