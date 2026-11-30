@@ -1,6 +1,8 @@
 .apkc-deps/
 .termux-apkc/
 build/
+deps.installed.json
+deps.lock.json
 jar/
 lib/
 assets/
