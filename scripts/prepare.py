@@ -245,6 +245,17 @@ def copy_bootstraps(upstream: Path, lock: dict, ndk_build: str) -> None:
         libs = ROOT / ".termux-apkc/native-libs"
         out.mkdir(parents=True, exist_ok=True)
         libs.mkdir(parents=True, exist_ok=True)
+        # ndk-build adds the "lib" prefix to LOCAL_MODULE. The upstream
+        # Termux makefiles already include that prefix for two modules, which
+        # otherwise produces liblibtermux*.so and breaks System.loadLibrary().
+        makefile_text = makefile.read_text()
+        fixed_makefile_text = re.sub(
+            r"(?m)^(\\s*LOCAL_MODULE\\s*:?=\\s*)lib(termux(?:-bootstrap)?)\\s*$",
+            r"\\1\\2",
+            makefile_text,
+        )
+        if fixed_makefile_text != makefile_text:
+            makefile.write_text(fixed_makefile_text)
         command = [ndk_build, f"NDK_PROJECT_PATH={folder}", f"APP_BUILD_SCRIPT={makefile}",
                    f"NDK_OUT={out}", f"NDK_LIBS_OUT={libs}", f"APP_ABI={abi_list}",
                    "APP_PLATFORM=android-21"]
@@ -253,10 +264,25 @@ def copy_bootstraps(upstream: Path, lock: dict, ndk_build: str) -> None:
             command.append(f"NDK_APPLICATION_MK={application_mk}")
         run(command)
     native_root = ROOT / ".termux-apkc/native-libs"
+    staged = ROOT / "lib"
     for file in sorted(native_root.rglob("*.so")):
-        target = ROOT / "lib" / file.parent.name / file.name
+        target = staged / file.parent.name / file.name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(file, target)
+
+    required = (
+        "libtermux-bootstrap.so",
+        "libtermux.so",
+        "liblocal-socket.so",
+    )
+    missing = [
+        f"lib/{abi}/{name}"
+        for abi in abi_list.split(",")
+        for name in required
+        if not (staged / abi / name).is_file()
+    ]
+    if missing:
+        raise RuntimeError("Native libraries missing after ndk-build: " + ", ".join(missing))
 
 
 def find_ndk_build() -> str:
@@ -327,7 +353,7 @@ public final class BuildConfig {
             raise RuntimeError(f"This port pins {bootstrap_lock['variant']}; got {variant}")
         copy_bootstraps(upstream, bootstrap_lock,
                         find_ndk_build())
-        print("Native libraries staged under lib/<abi>/")
+        print("Native libraries staged and verified under lib/<abi>/")
     return 0
 
 
