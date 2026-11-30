@@ -26,6 +26,10 @@ El script descarga y comprueba los SHA-256 de los cuatro ZIP bootstrap del varia
 
 Los fuentes y directorios generados se mantienen fuera del control de versiones. El importador los recrea desde el commit upstream fijado; las AAR locales sintéticas solo transportan recursos/manifiestos de los tres módulos Termux para que apkc-deps genere sus alias R.
 
+## Releases de APK
+
+El workflow [Build and release Termux APK](.github/workflows/release.yml) compila y publica una prerelease al recibir una etiqueta `apkc-v*`. También puede iniciarse manualmente desde Actions, indicando una etiqueta nueva. Verifica la firma antes de adjuntar `build/app.apk`. La compilación usa el SDK/NDK preinstalado en GitHub Actions y los commits fijados en `UPSTREAMS.lock`.
+
 ## Aviso de instalación
 
 El APK usa el paquete `com.termux` y una firma de desarrollo local de apkc. No podrá actualizar la instalación oficial de Termux ni compartir firma con sus complementos. Android tampoco permite instalarlo junto a Termux oficial con el mismo paquete; desinstalar la aplicación existente puede borrar sus datos. Valídalo en un dispositivo de prueba y respalda los datos antes de sustituir una instalación.
