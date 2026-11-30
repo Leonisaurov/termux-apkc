@@ -242,7 +242,9 @@ def copy_bootstraps(upstream: Path, lock: dict, ndk_build: str) -> None:
         if not makefile.exists():
             continue
         out = ROOT / ".termux-apkc/native" / label
-        libs = ROOT / ".termux-apkc/native-libs"
+        # Keep ndk-build module outputs isolated. Reusing NDK_LIBS_OUT makes
+        # each successive invocation replace the libraries from earlier ones.
+        libs = ROOT / ".termux-apkc/native-libs" / label
         out.mkdir(parents=True, exist_ok=True)
         libs.mkdir(parents=True, exist_ok=True)
         # ndk-build adds the "lib" prefix to LOCAL_MODULE. The upstream
