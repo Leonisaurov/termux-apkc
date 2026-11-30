@@ -60,11 +60,18 @@ jobs:
         run: |
           set -euo pipefail
           : "${ANDROID_HOME:?GitHub runner did not provide ANDROID_HOME}"
-          echo "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"
-          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/29.0.14206865" >> "$GITHUB_ENV"
-          test -f "$ANDROID_HOME/platforms/android-36/android.jar"
-          test -x "$ANDROID_HOME/build-tools/36.0.0/aapt2"
-          test -x "$ANDROID_HOME/ndk/29.0.14206865/ndk-build"
+          runner_sdk="$ANDROID_HOME"
+          test -f "$runner_sdk/platforms/android-36/android.jar"
+          test -x "$runner_sdk/build-tools/36.0.0/aapt2"
+          test -x "$runner_sdk/ndk/29.0.14206865/ndk-build"
+          sdk="$RUNNER_TEMP/android-sdk"
+          mkdir -p "$sdk/platforms" "$sdk/build-tools"
+          ln -s "$runner_sdk/platforms/android-36" "$sdk/platforms/android-36"
+          ln -s "$runner_sdk/build-tools/36.0.0" "$sdk/build-tools/36.0.0"
+          ln -s "$runner_sdk/platform-tools" "$sdk/platform-tools"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$runner_sdk/ndk/29.0.14206865" >> "$GITHUB_ENV"
+          echo "$sdk/build-tools/36.0.0" >> "$GITHUB_PATH"
 
       - name: Build pinned apkc
         shell: bash
