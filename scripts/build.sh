@@ -15,7 +15,8 @@ if ! command -v "$APKC_DEPS" >/dev/null 2>&1; then
     exit 1
 fi
 
-"$PYTHON" "$ROOT/scripts/prepare.py" --native
+"$PYTHON" "$ROOT/scripts/prepare.py"
 "$APKC_DEPS" --project "$ROOT" sync
 "$PYTHON" "$ROOT/scripts/ensure_startup_metadata.py" "$ROOT/AndroidManifest.xml"
+"$PYTHON" "$ROOT/scripts/prepare.py" --native-only
 "$APKC" build --keystore "$APK_KEYSTORE" --storepass "$APK_STOREPASS" --keyalias "$APK_KEYALIAS"
