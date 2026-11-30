@@ -97,12 +97,14 @@ def source_version(upstream: Path) -> tuple[str, str, int, int, int]:
     return version_name, str(version_code), min_sdk, target_sdk, compile_sdk
 
 
-def render_manifest(upstream: Path) -> None:
+def render_manifest(upstream: Path, min_sdk_override: int | None = None) -> None:
     source = upstream / "app/src/main/AndroidManifest.xml"
     tree = ET.parse(source)
     root = tree.getroot()
     root.set("package", "com.termux")
     version_name, version_code, min_sdk, target_sdk, _ = source_version(upstream)
+    if min_sdk_override is not None:
+        min_sdk = max(min_sdk, min_sdk_override)
     root.set(f"{{{ANDROID_NS}}}versionCode", version_code)
     root.set(f"{{{ANDROID_NS}}}versionName", version_name)
     uses_sdk = ET.Element("uses-sdk", {
@@ -445,6 +447,60 @@ def patch_terminal_properties(constants_path: Path, shared_path: Path) -> None:
     shared_path.write_text(shared.replace(old, new, 1))
 
 
+def patch_app_compatibility(root: Path) -> None:
+    terminal_view = root / "src/com/termux/view/TerminalView.java"
+    text = terminal_view.read_text()
+    marker = "    public synchronized void requestAutoFill(String[] autoFillHints) {"
+    wrappers = '''    public synchronized void requestAutoFillUsername() {
+        requestAutoFill(android.os.Build.VERSION.SDK_INT >= 26 ? new String[]{View.AUTOFILL_HINT_USERNAME} : null);
+    }
+
+    public synchronized void requestAutoFillPassword() {
+        requestAutoFill(android.os.Build.VERSION.SDK_INT >= 26 ? new String[]{View.AUTOFILL_HINT_PASSWORD} : null);
+    }
+
+'''
+    if marker not in text:
+        raise RuntimeError("Cannot restore Termux 0.119 autofill helper methods")
+    terminal_view.write_text(text.replace(marker, wrappers + marker, 1))
+
+    session_client = root / "src/com/termux/app/terminal/TermuxTerminalSessionActivityClient.java"
+    text = session_client.read_text()
+    old = "mActivity.getTerminalView().setTypeface(newTypeface);"
+    if old not in text:
+        raise RuntimeError("Cannot adapt font selection to the imported terminal view API")
+    session_client.write_text(text.replace(old,
+        "mActivity.getTerminalView().setTypeface(newTypeface, newTypeface, newTypeface, newTypeface);", 1))
+
+    help_activity = root / "src/com/termux/app/activities/HelpActivity.java"
+    text = help_activity.read_text()
+    text = text.replace("        settings.setAppCacheEnabled(false);\n", "")
+    help_activity.write_text(text)
+
+    dialog = root / "src/com/termux/shared/interact/MessageDialogUtils.java"
+    text = dialog.read_text()
+    text = text.replace("R.style.Theme_AppCompat_Light_Dialog",
+                        "androidx.appcompat.R.style.Theme_AppCompat_Light_Dialog")
+    dialog.write_text(text)
+
+    view_utils = root / "src/com/termux/shared/view/ViewUtils.java"
+    text = view_utils.read_text()
+    old = '''        androidx.window.WindowManager windowManager = new androidx.window.WindowManager(context);
+        androidx.window.WindowMetrics windowMetrics;
+        if (activitySize)
+            windowMetrics = windowManager.getCurrentWindowMetrics();
+        else
+            windowMetrics = windowManager.getMaximumWindowMetrics();'''
+    new = '''        androidx.window.WindowMetricsCalculator calculator = androidx.window.WindowMetricsCalculator.getOrCreate();
+        android.app.Activity activity = (android.app.Activity) context;
+        androidx.window.WindowMetrics windowMetrics = activitySize
+            ? calculator.computeCurrentWindowMetrics(activity)
+            : calculator.computeMaximumWindowMetrics(activity);'''
+    if old not in text:
+        raise RuntimeError("Cannot adapt AndroidX WindowMetrics access")
+    view_utils.write_text(text.replace(old, new, 1))
+
+
 def patch_cursor_trail(layout_path: Path, activity_path: Path, source_path: Path) -> None:
     layout = layout_path.read_text()
     original = '''            <com.termux.view.TerminalView
@@ -590,10 +646,11 @@ def main() -> int:
         print("Native libraries staged and verified under lib/<abi>/")
         return 0
     version_name, version_code, min_sdk, target_sdk, compile_sdk = source_version(upstream)
+    min_sdk = max(min_sdk, 24)
     local_version = f"{version_name}-apkc.{pins['TERMUX_COMMIT'][:8]}"
 
     clean_stage()
-    render_manifest(upstream)
+    render_manifest(upstream, min_sdk)
     copy_tree(upstream / "app/src/main/java", ROOT / "src")
     for module, _package in MODULES:
         source_project = terminal_upstream if module in ("terminal-emulator", "terminal-view") else upstream
@@ -602,12 +659,18 @@ def main() -> int:
     for module, _package in MODULES:
         copy_tree(upstream / module / "src/main/assets", ROOT / "assets")
 
+    patch_app_compatibility(ROOT)
+
     build_config = ROOT / "src/com/termux/BuildConfig.java"
     build_config.parent.mkdir(parents=True, exist_ok=True)
     build_config.write_text(f'''package com.termux;
 
 public final class BuildConfig {{
     public static final String TERMUX_PACKAGE_VARIANT = "{variant}";
+    public static final Integer TERMUX_APP__BOOTSTRAP_MIN_SDK = 24;
+    public static final String TERMUX_APP__BOOTSTRAP_MIN_RELEASE = "7.0";
+    public static final Integer TERMUX_APP__BOOTSTRAP_MAX_SDK = null;
+    public static final String TERMUX_APP__BOOTSTRAP_MAX_RELEASE = null;
     private BuildConfig() {{}}
 }}
 ''')
