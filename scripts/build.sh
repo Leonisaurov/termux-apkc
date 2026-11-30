@@ -4,6 +4,9 @@ ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 PYTHON=${PYTHON:-python3}
 APKC=${APKC:-apkc}
 APKC_DEPS=${APKC_DEPS:-apkc-deps}
+APK_KEYSTORE=${APK_KEYSTORE:-"$ROOT/.termux-apkc/termux-app/app/testkey_untrusted.jks"}
+APK_STOREPASS=${APK_STOREPASS:-xrj45yWGLbsO7W0v}
+APK_KEYALIAS=${APK_KEYALIAS:-alias}
 
 command -v "$APKC" >/dev/null 2>&1 || { echo "No encuentro apkc. Define APKC=/ruta/al/binario." >&2; exit 1; }
 command -v "$PYTHON" >/dev/null 2>&1 || { echo "No encuentro Python 3." >&2; exit 1; }
@@ -14,4 +17,4 @@ fi
 
 "$PYTHON" "$ROOT/scripts/prepare.py" --native
 "$APKC_DEPS" --project "$ROOT" sync
-"$APKC" build
+"$APKC" build --keystore "$APK_KEYSTORE" --storepass "$APK_STOREPASS" --keyalias "$APK_KEYALIAS"
