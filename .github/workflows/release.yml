@@ -1,0 +1,128 @@
+name: Build and release Termux APK
+
+on:
+  push:
+    tags:
+      - "apkc-v*"
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: Release tag to build (for example apkc-v0.118.0-1)
+        required: true
+        default: apkc-v0.118.0-1
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out termux-apkc
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Select release tag
+        id: release
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_TAG: ${{ inputs.tag_name }}
+          REF_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            tag="$INPUT_TAG"
+          else
+            tag="$REF_TAG"
+          fi
+          if [[ ! "$tag" =~ ^apkc-v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]; then
+            echo "Invalid release tag: $tag" >&2
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: "1.24"
+
+      - name: Check preinstalled Android SDK and NDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${ANDROID_HOME:?GitHub runner did not provide ANDROID_HOME}"
+          echo "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/29.0.14206865" >> "$GITHUB_ENV"
+          test -f "$ANDROID_HOME/platforms/android-36/android.jar"
+          test -x "$ANDROID_HOME/build-tools/36.0.0/aapt2"
+          test -x "$ANDROID_HOME/ndk/29.0.14206865/ndk-build"
+
+      - name: Build pinned apkc
+        shell: bash
+        run: |
+          set -euo pipefail
+          source . <(grep -E '^(APKC_REPOSITORY|APKC_COMMIT)=' UPSTREAMS.lock)
+          git clone "$APKC_REPOSITORY" "$RUNNER_TEMP/apkc"
+          git -C "$RUNNER_TEMP/apkc" checkout --detach "$APKC_COMMIT"
+          mkdir -p "$HOME/.local/bin"
+          (cd "$RUNNER_TEMP/apkc" && go build -trimpath -o "$HOME/.local/bin/apkc" .)
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Prepare pinned apkc-deps
+        shell: bash
+        run: |
+          set -euo pipefail
+          source . <(grep -E '^(APKC_DEPS_REPOSITORY|APKC_DEPS_COMMIT)=' UPSTREAMS.lock)
+          git clone "$APKC_DEPS_REPOSITORY" "$RUNNER_TEMP/apkc-deps"
+          git -C "$RUNNER_TEMP/apkc-deps" checkout --detach "$APKC_DEPS_COMMIT"
+          cat > "$RUNNER_TEMP/apkc-deps-wrapper" <<'EOF'
+          #!/usr/bin/env sh
+          exec python3 "$RUNNER_TEMP/apkc-deps/apkc-deps" "$@"
+          EOF
+          chmod +x "$RUNNER_TEMP/apkc-deps-wrapper"
+          echo "APKC_DEPS=$RUNNER_TEMP/apkc-deps-wrapper" >> "$GITHUB_ENV"
+
+      - name: Build Termux APK
+        run: sh scripts/build.sh
+
+      - name: Verify APK and prepare release asset
+        id: apk
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          set -euo pipefail
+          apk="build/termux-$RELEASE_TAG.apk"
+          test -s build/app.apk
+          apksigner verify --verbose build/app.apk
+          cp build/app.apk "$apk"
+          echo "path=$apk" >> "$GITHUB_OUTPUT"
+
+      - name: Publish prerelease
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+          APK_PATH: ${{ steps.apk.outputs.path }}
+          TARGET_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          notes=$'Experimental Termux port built with apkc.\n\nThis is signed with a development key and cannot update or coexist with the official Termux app (same package name). Back up data before replacing an existing installation. Test on a spare device first.'
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$APK_PATH" --clobber
+          else
+            gh release create "$RELEASE_TAG" "$APK_PATH" \
+              --target "$TARGET_SHA" \
+              --title "Termux apkc $RELEASE_TAG" \
+              --notes "$notes" \
+              --prerelease
+          fi
