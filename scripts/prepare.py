@@ -6,7 +6,7 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 import re
 import shutil
 import subprocess
@@ -156,12 +156,15 @@ def module_resource_symbols(res_dir: Path) -> list[tuple[str, str, str]]:
                         resource_type = item.get("type") if tag == "item" else tag
                         if resource_type:
                             symbols.add((resource_type, name, "int"))
+                for ident in re.findall(r"@\+id/([A-Za-z0-9_]+)", xml.read_text()):
+                    symbols.add(("id", ident, "int"))
         else:
             for resource in sorted(p for p in folder.iterdir() if p.is_file()):
                 name = resource.name.split(".", 1)[0]
-                if name.endswith(".9"):
-                    name = name[:-2]
                 symbols.add((kind, name, "int"))
+                if resource.suffix.lower() == ".xml":
+                    for ident in re.findall(r"@\+id/([A-Za-z0-9_]+)", resource.read_text()):
+                        symbols.add(("id", ident, "int"))
     return sorted(symbols)
 
 
