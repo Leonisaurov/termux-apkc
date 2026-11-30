@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "direct": [
+    {"coord": "androidx.annotation:annotation:1.9.0"},
+    {"coord": "androidx.appcompat:appcompat:1.6.1"},
+    {"coord": "androidx.core:core:1.13.1"},
+    {"coord": "androidx.drawerlayout:drawerlayout:1.2.0"},
+    {"coord": "androidx.preference:preference:1.2.1"},
+    {"coord": "androidx.viewpager:viewpager:1.0.0"},
+    {"coord": "androidx.window:window:1.1.0"},
+    {"coord": "com.google.android.material:material:1.12.0"},
+    {"coord": "com.google.guava:guava:24.1-jre"},
+    {"coord": "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava"},
+    {"coord": "com.termux:termux-am-library:v2.0.0"},
+    {"coord": "com.termux.apkc.local:terminal-emulator:0.118.0-apkc.8629e632"},
+    {"coord": "com.termux.apkc.local:terminal-view:0.118.0-apkc.8629e632"},
+    {"coord": "com.termux.apkc.local:termux-shared:0.118.0-apkc.8629e632"},
+    {"coord": "commons-io:commons-io:2.5"},
+    {"coord": "io.noties.markwon:core:4.6.2"},
+    {"coord": "io.noties.markwon:ext-strikethrough:4.6.2"},
+    {"coord": "io.noties.markwon:linkify:4.6.2"},
+    {"coord": "io.noties.markwon:recycler:4.6.2"},
+    {"coord": "org.lsposed.hiddenapibypass:hiddenapibypass:6.1"}
+  ],
+  "boms": [],
+  "settings": {
+    "abis": ["arm64-v8a", "armeabi-v7a", "x86_64", "x86"],
+    "cacheCapMB": 900,
+    "resourcePrecedence": "last-declared-wins",
+    "repos": ["google", "central", "m2local", "jitpack"]
+  }
+}
