@@ -130,7 +130,7 @@ jobs:
           TARGET_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
-          notes=$'Experimental Termux port built with apkc.\n\nThis is signed with a development key and cannot update or coexist with the official Termux app (same package name). Back up data before replacing an existing installation. Test on a spare device first.'
+          notes=$'Experimental Termux port built with apkc.\\n\\nSigned with Termux upstream’s published untrusted test key for GitHub builds. This is not an official Termux release; anyone can forge updates signed with this shared key. It cannot update or coexist with the official Termux app (same package name). Back up data before replacing an existing installation.'
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release upload "$RELEASE_TAG" "$APK_PATH" --clobber
           else
