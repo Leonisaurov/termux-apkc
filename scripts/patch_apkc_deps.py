@@ -51,7 +51,8 @@ replacements = [
                                             seen.add(name)
                                     ET.indent(previous_root)
                                     merged = (
-                                        '<?xml version="1.0" encoding="utf-8"?>\\n'
+                                        '<?xml version="1.0" encoding="utf-8"?>'
+                                        + chr(10)
                                         + ET.tostring(previous_root, encoding="unicode")
                                     ).encode()
                                     plan.files[previous] = (merged, previous_origin, previous_kind)
