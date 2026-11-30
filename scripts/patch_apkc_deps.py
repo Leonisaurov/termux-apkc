@@ -29,9 +29,6 @@ replacements = [
 ''',
         '''                    if (stype, ident, folder) in reserved:
                         if stype == "styleable":
-                            # AARs may extend the same styleable. Merge unique attrs
-                            # into the first declaration instead of emitting a second
-                            # conflicting resource or dropping required attrs.
                             previous = plan.styleables.get((ident, folder))
                             if previous:
                                 previous_data, previous_origin, previous_kind = plan.files[previous]
