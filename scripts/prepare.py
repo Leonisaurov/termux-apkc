@@ -266,7 +266,11 @@ def copy_bootstraps(upstream: Path, lock: dict, ndk_build: str) -> None:
     native_root = ROOT / ".termux-apkc/native-libs"
     staged = ROOT / "lib"
     for file in sorted(native_root.rglob("*.so")):
-        target = staged / file.parent.name / file.name
+        # Some NDK revisions retain a duplicate prefix even after the makefile
+        # module name is normalized. Match the basename expected by Android's
+        # System.loadLibrary() contract before staging it in the APK.
+        filename = file.name[3:] if file.name.startswith("liblib") else file.name
+        target = staged / file.parent.name / filename
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(file, target)
 
@@ -282,7 +286,10 @@ def copy_bootstraps(upstream: Path, lock: dict, ndk_build: str) -> None:
         if not (staged / abi / name).is_file()
     ]
     if missing:
-        raise RuntimeError("Native libraries missing after ndk-build: " + ", ".join(missing))
+        found = sorted(path.relative_to(ROOT).as_posix() for path in staged.rglob("*.so"))
+        detail = ", ".join(found) if found else "(no .so outputs)"
+        raise RuntimeError("Native libraries missing after ndk-build: "
+                           + ", ".join(missing) + "; found: " + detail)
 
 
 def find_ndk_build() -> str:
