@@ -17,7 +17,6 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
-UPSTREAM_URL = "https://github.com/termux/termux-app.git"
 LOCAL_GROUP = "com.termux.apkc.local"
 ANDROID_NS = "http://schemas.android.com/apk/res/android"
 ET.register_namespace("android", ANDROID_NS)
@@ -45,16 +44,17 @@ def read_pins() -> dict[str, str]:
     return pins
 
 
-def checkout_upstream(commit: str) -> Path:
+def checkout_upstream(name: str, repository: str, commit: str) -> Path:
     work = ROOT / ".termux-apkc"
-    checkout = work / "termux-app"
+    checkout = work / name
+    url = repository.rstrip("/") + ".git"
     work.mkdir(parents=True, exist_ok=True)
     if not (checkout / ".git").exists():
-        run(["git", "clone", "--filter=blob:none", UPSTREAM_URL, str(checkout)])
+        run(["git", "clone", "--filter=blob:none", url, str(checkout)])
     have = subprocess.run(["git", "-C", str(checkout), "cat-file", "-e", f"{commit}^{{commit}}"],
                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
     if not have:
-        run(["git", "-C", str(checkout), "fetch", "--depth", "1", "origin", commit])
+        run(["git", "-C", str(checkout), "fetch", "--depth", "1", url, commit])
     run(["git", "-C", str(checkout), "checkout", "--detach", commit])
     actual = run(["git", "-C", str(checkout), "rev-parse", "HEAD"])
     if actual != commit:
@@ -62,7 +62,7 @@ def checkout_upstream(commit: str) -> Path:
     return checkout
 
 
-def copy_tree(source: Path, destination: Path) -> None:
+def copy_tree(source: Path, destination: Path, overwrite: bool = False) -> None:
     if not source.exists():
         return
     for src in source.rglob("*"):
@@ -70,7 +70,7 @@ def copy_tree(source: Path, destination: Path) -> None:
             continue
         dst = destination / src.relative_to(source)
         dst.parent.mkdir(parents=True, exist_ok=True)
-        if dst.exists() and dst.read_bytes() != src.read_bytes():
+        if dst.exists() and dst.read_bytes() != src.read_bytes() and not overwrite:
             raise RuntimeError(f"Conflicting staged file: {dst.relative_to(ROOT)}")
         shutil.copy2(src, dst)
 
@@ -217,12 +217,12 @@ def copy_bootstraps(upstream: Path, lock: dict, ndk_build: str) -> None:
     for generated in (ROOT / ".termux-apkc/native", ROOT / ".termux-apkc/native-libs"):
         if generated.exists():
             shutil.rmtree(generated)
-    encoded_version = urllib.parse.quote(version, safe="-._")
     for arch, expected in lock["files"].items():
         target = cpp_dir / f"bootstrap-{arch}.zip"
         if not target.exists() or hashlib.sha256(target.read_bytes()).hexdigest() != expected:
-            url = ("https://github.com/termux/termux-packages/releases/download/"
-                   f"bootstrap-{encoded_version}/bootstrap-{arch}.zip")
+            repo = lock.get("repository", "https://github.com/termux/termux-packages")
+            release = urllib.parse.quote(lock["release"], safe="-._")
+            url = f"{repo.rstrip('/')}/releases/download/{release}/bootstrap-{arch}.zip"
             print(f"Descargando bootstrap {arch}", file=sys.stderr)
             with urllib.request.urlopen(url) as response, target.open("wb") as output:
                 shutil.copyfileobj(response, output)
@@ -315,6 +315,262 @@ def find_ndk_build() -> str:
     raise RuntimeError("No encuentro ndk-build. Instala Android NDK o define NDK_BUILD.")
 
 
+def patch_pacman_support(path: Path) -> None:
+    text = path.read_text()
+    replacements = (
+        ('        APT("apt");', '        APT("apt"),\n        PACMAN("pacman");'),
+        ('        APT_ANDROID_5("apt-android-5");',
+         '        APT_ANDROID_5("apt-android-5"),\n        PACMAN_ANDROID_7("pacman-android-7");'),
+    )
+    for old, new in replacements:
+        if old not in text:
+            raise RuntimeError(f"Cannot patch pacman bootstrap support in {path}")
+        text = text.replace(old, new, 1)
+    old_pacman_manager = '''    ///** Is {@link PackageManager#PACMAN} set as {@link #TERMUX_APP_PACKAGE_MANAGER}. */
+    //public static boolean isAppPackageManagerPACMAN() {
+    //    return PackageManager.PACMAN.equals(TERMUX_APP_PACKAGE_MANAGER);
+    //}'''
+    new_pacman_manager = '''    public static boolean isAppPackageManagerPACMAN() {
+        return PackageManager.PACMAN.equals(TERMUX_APP_PACKAGE_MANAGER);
+    }'''
+    if old_pacman_manager in text:
+        text = text.replace(old_pacman_manager, new_pacman_manager, 1)
+    old_pacman_variant = '''    ///** Is {@link PackageVariant#PACMAN_ANDROID_7} set as {@link #TERMUX_APP_PACKAGE_VARIANT}. */
+    //public static boolean isAppPackageVariantTPACMANAndroid7() {
+    //    return PackageVariant.PACMAN_ANDROID_7.equals(TERMUX_APP_PACKAGE_VARIANT);
+    //}'''
+    new_pacman_variant = '''    public static boolean isAppPackageVariantPACMANAndroid7() {
+        return PackageVariant.PACMAN_ANDROID_7.equals(TERMUX_APP_PACKAGE_VARIANT);
+    }'''
+    if old_pacman_variant in text:
+        text = text.replace(old_pacman_variant, new_pacman_variant, 1)
+    path.write_text(text)
+
+
+def patch_terminal_shortcuts(path: Path) -> None:
+    text = path.read_text()
+    old = '''            if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN || unicodeChar == 'n'/* next */) {
+                mTermuxTerminalSessionActivityClient.switchToSession(true);
+            } else if (keyCode == KeyEvent.KEYCODE_DPAD_UP || unicodeChar == 'p' /* previous */) {
+                mTermuxTerminalSessionActivityClient.switchToSession(false);
+            } else if (keyCode == KeyEvent.KEYCODE_DPAD_RIGHT) {
+                mActivity.getDrawer().openDrawer(Gravity.LEFT);
+            } else if (keyCode == KeyEvent.KEYCODE_DPAD_LEFT) {
+                mActivity.getDrawer().closeDrawers();
+'''
+    new = '''            if (matchesConfiguredShortcut(e, "shortcut.next-session-key", KeyEvent.KEYCODE_DPAD_RIGHT) || unicodeChar == 'n'/* next */) {
+                mTermuxTerminalSessionActivityClient.switchToSession(true);
+            } else if (matchesConfiguredShortcut(e, "shortcut.previous-session-key", KeyEvent.KEYCODE_DPAD_LEFT) || unicodeChar == 'p' /* previous */) {
+                mTermuxTerminalSessionActivityClient.switchToSession(false);
+            } else if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN) {
+                mActivity.getDrawer().openDrawer(Gravity.LEFT);
+            } else if (keyCode == KeyEvent.KEYCODE_DPAD_UP) {
+                mActivity.getDrawer().closeDrawers();
+'''
+    if old not in text:
+        raise RuntimeError(f"Cannot patch Ctrl+Alt session navigation in {path}")
+    text = text.replace(old, new, 1)
+    marker = "    public void changeFontSize(boolean increase) {"
+    helper = '''    private boolean matchesConfiguredShortcut(KeyEvent event, String property, int defaultKeyCode) {
+        String binding = mActivity.getProperties().getPropertyValue(property, null, true);
+        if (binding == null || binding.trim().isEmpty())
+            return event.isCtrlPressed() && event.isAltPressed() && event.getKeyCode() == defaultKeyCode;
+        String[] parts = binding.toUpperCase(java.util.Locale.ROOT).replace("KEYCODE_", "").split("\\\\+");
+        boolean ctrl = false, alt = false, shift = false;
+        String key = null;
+        for (String part : parts) {
+            String token = part.trim();
+            if (token.equals("CTRL") || token.equals("CONTROL")) ctrl = true;
+            else if (token.equals("ALT")) alt = true;
+            else if (token.equals("SHIFT")) shift = true;
+            else key = token;
+        }
+        if (key == null || event.isCtrlPressed() != ctrl || event.isAltPressed() != alt || event.isShiftPressed() != shift) return false;
+        if (key.equals("RIGHT")) key = "DPAD_RIGHT";
+        if (key.equals("LEFT")) key = "DPAD_LEFT";
+        if (key.equals("UP")) key = "DPAD_UP";
+        if (key.equals("DOWN")) key = "DPAD_DOWN";
+        return event.getKeyCode() == KeyEvent.keyCodeFromString("KEYCODE_" + key);
+    }
+
+    private void applyConfiguredDefaultFontSize() {
+        String value = mActivity.getProperties().getPropertyValue("terminal-font-size", null, true);
+        if (value == null) return;
+        try {
+            int size = Integer.parseInt(value.trim());
+            if (size >= 4 && size <= 72) mActivity.getTerminalView().setTextSize(size);
+        } catch (NumberFormatException ignored) { }
+    }
+
+'''
+    if marker not in text:
+        raise RuntimeError(f"Cannot add terminal settings helpers in {path}")
+    text = text.replace(marker, helper + marker, 1)
+    text = text.replace("        mActivity.getTerminalView().setTextSize(mActivity.getPreferences().getFontSize());",
+                        "        mActivity.getTerminalView().setTextSize(mActivity.getPreferences().getFontSize());\n        applyConfiguredDefaultFontSize();", 1)
+    path.write_text(text)
+
+
+def patch_terminal_properties(constants_path: Path, shared_path: Path) -> None:
+    constants = constants_path.read_text()
+    old = '    public static final String KEY_SHORTCUT_RENAME_SESSION =  "shortcut.rename-session"; // Default: "shortcut.rename-session"'
+    new = old + '''
+    public static final String KEY_SHORTCUT_NEXT_SESSION_KEY = "shortcut.next-session-key";
+    public static final String KEY_SHORTCUT_PREVIOUS_SESSION_KEY = "shortcut.previous-session-key";
+    public static final String KEY_TERMINAL_FONT_SIZE = "terminal-font-size";'''
+    if old not in constants:
+        raise RuntimeError("Cannot add terminal properties to TermuxPropertyConstants")
+    constants = constants.replace(old, new, 1)
+    old = '''        KEY_VOLUME_KEYS_BEHAVIOUR
+    ));'''
+    new = '''        KEY_VOLUME_KEYS_BEHAVIOUR,
+        KEY_SHORTCUT_NEXT_SESSION_KEY,
+        KEY_SHORTCUT_PREVIOUS_SESSION_KEY,
+        KEY_TERMINAL_FONT_SIZE
+    ));'''
+    if old not in constants:
+        raise RuntimeError("Cannot whitelist the added terminal properties")
+    constants_path.write_text(constants.replace(old, new, 1))
+
+    shared = shared_path.read_text()
+    old = '''            case TermuxPropertyConstants.KEY_VOLUME_KEYS_BEHAVIOUR:
+                return (String) getVolumeKeysBehaviourInternalPropertyValueFromValue(value);'''
+    new = old + '''
+            case TermuxPropertyConstants.KEY_SHORTCUT_NEXT_SESSION_KEY:
+            case TermuxPropertyConstants.KEY_SHORTCUT_PREVIOUS_SESSION_KEY:
+            case TermuxPropertyConstants.KEY_TERMINAL_FONT_SIZE:
+                return value;'''
+    if old not in shared:
+        raise RuntimeError("Cannot parse the added terminal properties")
+    shared_path.write_text(shared.replace(old, new, 1))
+
+
+def patch_cursor_trail(layout_path: Path, activity_path: Path, source_path: Path) -> None:
+    layout = layout_path.read_text()
+    original = '''            <com.termux.view.TerminalView
+                android:id="@+id/terminal_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:defaultFocusHighlightEnabled="false"
+                android:focusableInTouchMode="true"
+                android:scrollbarThumbVertical="@drawable/terminal_scroll_shape"
+                android:scrollbars="vertical"
+                tools:ignore="UnusedAttribute" />'''
+    wrapped = '''            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+                <com.termux.view.TerminalView
+                    android:id="@+id/terminal_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:defaultFocusHighlightEnabled="false"
+                    android:focusableInTouchMode="true"
+                    android:scrollbarThumbVertical="@drawable/terminal_scroll_shape"
+                    android:scrollbars="vertical"
+                    tools:ignore="UnusedAttribute" />
+                <com.termux.app.terminal.CursorTrailOverlayView
+                    android:id="@+id/cursor_trail_overlay"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clickable="false"
+                    android:focusable="false" />
+            </FrameLayout>'''
+    if original not in layout:
+        raise RuntimeError(f"Cannot install cursor trail overlay in {layout_path}")
+    layout_path.write_text(layout.replace(original, wrapped, 1))
+
+    activity = activity_path.read_text()
+    marker = "        mTerminalView = findViewById(R.id.terminal_view);"
+    replacement = marker + '''
+        com.termux.app.terminal.CursorTrailOverlayView trailOverlay = findViewById(R.id.cursor_trail_overlay);
+        trailOverlay.attach(mTerminalView);'''
+    if marker not in activity:
+        raise RuntimeError(f"Cannot connect cursor trail overlay in {activity_path}")
+    activity_path.write_text(activity.replace(marker, replacement, 1))
+
+    source_path.parent.mkdir(parents=True, exist_ok=True)
+    source_path.write_text('''package com.termux.app.terminal;
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.os.SystemClock;
+import android.view.Choreographer;
+import android.view.View;
+
+import androidx.annotation.NonNull;
+
+import com.termux.view.KittyCursorTrail;
+import com.termux.view.TerminalView;
+
+/** Lightweight Kitty-style cursor smear drawn above the single Termux terminal view. */
+public final class CursorTrailOverlayView extends View implements TerminalView.CursorTrailListener {
+    private static final KittyCursorTrail.Config CONFIG = new KittyCursorTrail.Config(10L, 0.10f, 0.40f, 2, 2, true, 0xFF72D7FF);
+    private final KittyCursorTrail trail = new KittyCursorTrail();
+    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Path path = new Path();
+    private final Choreographer.FrameCallback frame = time -> { framePosted = false; invalidate(); };
+    private TerminalView terminal;
+    private boolean enabled = true;
+    private boolean framePosted;
+
+    public CursorTrailOverlayView(Context context) {
+        super(context);
+        setWillNotDraw(false);
+        setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        paint.setColor(0xA672D7FF);
+        paint.setStyle(Paint.Style.FILL);
+        paint.setShadowLayer(5f * getResources().getDisplayMetrics().density, 0f, 0f, 0xA672D7FF);
+    }
+
+    public void attach(TerminalView view) {
+        terminal = view;
+        view.setCursorTrailListener(this);
+    }
+
+    @Override public void onCursorMayHaveMoved(@NonNull TerminalView view) { invalidate(); }
+    @Override public void onCursorTrailSnap(@NonNull TerminalView view) { trail.requestSnapOnNextUpdate(); invalidate(); }
+    @Override public void onCursorTrailEnabledChanged(@NonNull TerminalView view, boolean isEnabled) {
+        enabled = isEnabled;
+        if (!enabled) trail.reset();
+        invalidate();
+    }
+
+    @Override protected void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        TerminalView view = terminal;
+        if (!enabled || view == null || view.mEmulator == null || view.mRenderer == null || view.getTopRow() != 0) {
+            trail.reset();
+            return;
+        }
+        float cellWidth = view.mRenderer.getFontWidth();
+        float cellHeight = view.mRenderer.getFontLineSpacing();
+        int col = view.mEmulator.getCursorCol();
+        int row = view.mEmulator.getCursorRow();
+        float left = view.getLeft() + view.getHorizontalContentOffset() + col * cellWidth;
+        float top = view.getTop() + view.getRowTopPixels(row);
+        long now = SystemClock.uptimeMillis();
+        boolean animate = trail.update(now, left, top, left + cellWidth, top + cellHeight,
+            view.mEmulator.isCursorEnabled(), view.mEmulator.getCursorPositionChangedAtMillis(),
+            false, cellWidth, cellHeight, CONFIG);
+        if (trail.needsRender()) {
+            path.reset();
+            path.moveTo(trail.cornerX(0), trail.cornerY(0));
+            for (int i = 1; i < KittyCursorTrail.CORNERS; i++) path.lineTo(trail.cornerX(i), trail.cornerY(i));
+            path.close();
+            paint.setAlpha(Math.round(166f * trail.opacity()));
+            canvas.drawPath(path, paint);
+        }
+        if (animate && !framePosted) {
+            framePosted = true;
+            Choreographer.getInstance().postFrameCallback(frame);
+        }
+    }
+}
+''')
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--native", action="store_true", help="descargar bootstrap y compilar .so con NDK")
@@ -322,12 +578,14 @@ def main() -> int:
                         help="compilar y copiar .so sin limpiar el proyecto ya preparado")
     args = parser.parse_args()
     pins = read_pins()
-    upstream = checkout_upstream(pins["TERMUX_COMMIT"])
+    upstream = checkout_upstream("termux-app", pins["TERMUX_REPOSITORY"], pins["TERMUX_COMMIT"])
+    terminal_upstream = checkout_upstream("termux-launcher", pins["TERMUX_TERMINAL_REPOSITORY"],
+                                          pins["TERMUX_TERMINAL_COMMIT"])
+    variant = os.environ.get("TERMUX_PACKAGE_VARIANT", "pacman-android-7")
+    bootstrap_lock = json.loads((ROOT / "bootstrap.lock.json").read_text())
+    if variant != bootstrap_lock["variant"]:
+        raise RuntimeError(f"This port pins {bootstrap_lock['variant']}; got {variant}")
     if args.native_only:
-        variant = os.environ.get("TERMUX_PACKAGE_VARIANT", "apt-android-7")
-        bootstrap_lock = json.loads((ROOT / "bootstrap.lock.json").read_text())
-        if variant != bootstrap_lock["variant"]:
-            raise RuntimeError(f"This port pins {bootstrap_lock['variant']}; got {variant}")
         copy_bootstraps(upstream, bootstrap_lock, find_ndk_build())
         print("Native libraries staged and verified under lib/<abi>/")
         return 0
@@ -338,23 +596,44 @@ def main() -> int:
     render_manifest(upstream)
     copy_tree(upstream / "app/src/main/java", ROOT / "src")
     for module, _package in MODULES:
-        copy_tree(upstream / module / "src/main/java", ROOT / "src")
+        source_project = terminal_upstream if module in ("terminal-emulator", "terminal-view") else upstream
+        copy_tree(source_project / module / "src/main/java", ROOT / "src", overwrite=True)
     copy_tree(upstream / "app/src/main/res", ROOT / "res")
     for module, _package in MODULES:
         copy_tree(upstream / module / "src/main/assets", ROOT / "assets")
 
     build_config = ROOT / "src/com/termux/BuildConfig.java"
     build_config.parent.mkdir(parents=True, exist_ok=True)
-    build_config.write_text('''package com.termux;
+    build_config.write_text(f'''package com.termux;
 
-public final class BuildConfig {
-    public static final String TERMUX_PACKAGE_VARIANT = "apt-android-7";
-    private BuildConfig() {}
-}
+public final class BuildConfig {{
+    public static final String TERMUX_PACKAGE_VARIANT = "{variant}";
+    private BuildConfig() {{}}
+}}
 ''')
 
+    patch_pacman_support(ROOT / "src/com/termux/shared/termux/TermuxBootstrap.java")
+    patch_terminal_shortcuts(ROOT / "src/com/termux/app/terminal/TermuxTerminalViewClient.java")
+    patch_terminal_properties(
+        ROOT / "src/com/termux/shared/termux/settings/properties/TermuxPropertyConstants.java",
+        ROOT / "src/com/termux/shared/termux/settings/properties/TermuxSharedProperties.java")
+    patch_cursor_trail(ROOT / "res/layout/activity_termux.xml",
+                       ROOT / "src/com/termux/app/TermuxActivity.java",
+                       ROOT / "src/com/termux/app/terminal/CursorTrailOverlayView.java")
+    (ROOT / "THIRD_PARTY_NOTICES-TERMUX-LAUNCHER.md").write_text(
+        "# Atribuciones del motor de terminal\n\n"
+        "El código de `terminal-emulator` y `terminal-view` se adapta de "
+        "[PickleHik3/termux-launcher](https://github.com/PickleHik3/termux-launcher), "
+        f"commit `{pins['TERMUX_TERMINAL_COMMIT']}`. El proyecto se distribuye bajo GPL-3.0-only.\n\n"
+        "El emulador deriva de Terminal Emulator for Android (Apache-2.0). El soporte de Kitty "
+        "Graphics y la estela del cursor incluyen adaptaciones de kitty (GPL-3.0-only). "
+        "Se conservan Sixel y el código de licencias correspondiente.\n")
+    shutil.copy2(terminal_upstream / "LICENSE", ROOT / "LICENSE-GPL-3.0")
+    shutil.copy2(terminal_upstream / "LICENSE-TERMINAL-EMULATOR", ROOT / "LICENSE-TERMINAL-EMULATOR")
+
     for module, package in MODULES:
-        local_module_aar(upstream, module, package, local_version)
+        module_upstream = terminal_upstream if module in ("terminal-emulator", "terminal-view") else upstream
+        local_module_aar(module_upstream, module, package, local_version)
 
     deps_path = ROOT / "deps.json"
     deps = json.loads(deps_path.read_text())
@@ -368,10 +647,6 @@ public final class BuildConfig {
           f"API {min_sdk}-{target_sdk}, source {pins['TERMUX_COMMIT']}")
     print(f"Internal module AARs staged in ~/.m2 as {LOCAL_GROUP}:*:{local_version}")
     if args.native:
-        variant = os.environ.get("TERMUX_PACKAGE_VARIANT", "apt-android-7")
-        bootstrap_lock = json.loads((ROOT / "bootstrap.lock.json").read_text())
-        if variant != bootstrap_lock["variant"]:
-            raise RuntimeError(f"This port pins {bootstrap_lock['variant']}; got {variant}")
         copy_bootstraps(upstream, bootstrap_lock,
                         find_ndk_build())
         print("Native libraries staged and verified under lib/<abi>/")

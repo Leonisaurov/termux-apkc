@@ -35,13 +35,13 @@
       "coord": "com.termux:termux-am-library:v2.0.0"
     },
     {
-      "coord": "com.termux.apkc.local:terminal-emulator:0.118.0-apkc.8629e632"
+      "coord": "com.termux.apkc.local:terminal-emulator:0.119.0-beta.3-apkc.e634d8f9"
     },
     {
-      "coord": "com.termux.apkc.local:terminal-view:0.118.0-apkc.8629e632"
+      "coord": "com.termux.apkc.local:terminal-view:0.119.0-beta.3-apkc.e634d8f9"
     },
     {
-      "coord": "com.termux.apkc.local:termux-shared:0.118.0-apkc.8629e632"
+      "coord": "com.termux.apkc.local:termux-shared:0.119.0-beta.3-apkc.e634d8f9"
     },
     {
       "coord": "commons-io:commons-io:2.5"

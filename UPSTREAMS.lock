@@ -1,6 +1,10 @@
 # Snapshots reviewed while initializing the port
 TERMUX_REPOSITORY=https://github.com/termux/termux-app
-TERMUX_COMMIT=8629e632fcb95da272221be327db653fb24befe9
+TERMUX_COMMIT=e634d8f981f48b6b89202cf0e04533f0889e03b3
+TERMUX_TERMINAL_REPOSITORY=https://github.com/PickleHik3/termux-launcher
+TERMUX_TERMINAL_COMMIT=67794593008a8b4e6cac1274085aaeb9347d1976
+BOOTSTRAP_REPOSITORY=https://github.com/termux-pacman/termux-packages
+BOOTSTRAP_RELEASE=bootstrap-2026.11.29-r1+pacman.android-7
 APKC_REPOSITORY=https://github.com/Leonisaurov/apkc
 APKC_COMMIT=e7bfd01bdd76f829fe6a714dabb0749298efb629
 

@@ -2,14 +2,14 @@ name: Build and release Termux APK
 
 on:
   push:
-    tags:
-      - "apkc-v*"
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       tag_name:
         description: Release tag to build (for example apkc-v0.118.0-3)
         required: true
-        default: apkc-v0.118.0-3
+        default: apkc-v0.119.0-beta.3-pacman1
         type: string
 
 permissions:
@@ -31,10 +31,14 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           INPUT_TAG: ${{ inputs.tag_name }}
           REF_TAG: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          RUN_NUMBER: ${{ github.run_number }}
         run: |
           set -euo pipefail
           if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
             tag="$INPUT_TAG"
+          elif [[ "$REF_TYPE" == "branch" ]]; then
+            tag="apkc-v0.119.0-beta.3-pacman1-${RUN_NUMBER}"
           else
             tag="$REF_TAG"
           fi

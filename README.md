@@ -22,7 +22,19 @@ Desde la raíz de este repositorio, ejecuta:
 sh scripts/build.sh
 ```
 
-El script descarga y comprueba los SHA-256 de los cuatro ZIP bootstrap del variant `apt-android-7`, compila los `.so` para arm64-v8a, armeabi-v7a, x86_64 y x86, sincroniza las dependencias y genera `build/app.apk`. Puedes indicar las rutas con las variables `APKC`, `APKC_DEPS` y `NDK_BUILD`.
+El script descarga y comprueba los SHA-256 de los cuatro ZIP bootstrap del variant `pacman-android-7`, compila los `.so` para arm64-v8a, armeabi-v7a, x86_64 y x86, sincroniza las dependencias y genera `build/app.apk`. Puedes indicar las rutas con las variables `APKC`, `APKC_DEPS` y `NDK_BUILD`.
+
+El APK combina Termux `v0.119.0-beta.3` con el motor de terminal del proyecto Termux Launcher fijado en `UPSTREAMS.lock`. Conserva Sixel e incorpora Kitty Graphics Protocol; `kitten icat` usa transferencia por archivo en Android. Kitty shared memory (`t=s`) no está disponible en Android. El motor nuevo incluye soporte de imágenes animadas, pero reproducción de vídeo depende del emisor, su método de transporte y el consumo de memoria del dispositivo.
+
+En `~/.termux/termux.properties` se pueden definir, por ejemplo:
+
+```properties
+terminal-font-size = 14
+shortcut.next-session-key = CTRL+ALT+RIGHT
+shortcut.previous-session-key = CTRL+ALT+LEFT
+```
+
+Ctrl+Alt+Derecha/Izquierda cambia de sesión por defecto. Los paneles divididos tipo tmux no forman parte de esta versión; se conserva el selector de sesiones de Termux.
 
 El APK se firma con la clave de prueba pública y no confiable que Termux incluye para sus builds de GitHub. Es una firma compartida, no una clave oficial privada: cualquier persona puede crear APKs y actualizaciones que Android acepte con esa identidad. No instales APKs de fuentes desconocidas.
 
