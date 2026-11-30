@@ -3,3 +3,6 @@ TERMUX_REPOSITORY=https://github.com/termux/termux-app
 TERMUX_COMMIT=8629e632fcb95da272221be327db653fb24befe9
 APKC_REPOSITORY=https://github.com/Leonisaurov/apkc
 APKC_COMMIT=e7bfd01bdd76f829fe6a714dabb0749298efb629
+
+APKC_DEPS_REPOSITORY=https://github.com/Leonisaurov/apkc-deps
+APKC_DEPS_COMMIT=753a1a458fec4cf00dbe550db487f66fde810e0a
