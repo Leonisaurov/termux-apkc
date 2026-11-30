@@ -1,0 +1,17 @@
+#!/usr/bin/env sh
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+PYTHON=${PYTHON:-python3}
+APKC=${APKC:-apkc}
+APKC_DEPS=${APKC_DEPS:-apkc-deps}
+
+command -v "$APKC" >/dev/null 2>&1 || { echo "No encuentro apkc. Define APKC=/ruta/al/binario." >&2; exit 1; }
+command -v "$PYTHON" >/dev/null 2>&1 || { echo "No encuentro Python 3." >&2; exit 1; }
+if ! command -v "$APKC_DEPS" >/dev/null 2>&1; then
+    echo "No encuentro apkc-deps. Instala Leonisaurov/apkc-deps y define APKC_DEPS si está en otra ruta." >&2
+    exit 1
+fi
+
+"$PYTHON" "$ROOT/scripts/prepare.py" --native
+"$APKC_DEPS" --project "$ROOT" sync
+"$APKC" build
