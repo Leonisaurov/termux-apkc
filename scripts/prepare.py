@@ -316,9 +316,19 @@ def find_ndk_build() -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--native", action="store_true", help="descargar bootstrap y compilar .so con NDK")
+    parser.add_argument("--native-only", action="store_true",
+                        help="compilar y copiar .so sin limpiar el proyecto ya preparado")
     args = parser.parse_args()
     pins = read_pins()
     upstream = checkout_upstream(pins["TERMUX_COMMIT"])
+    if args.native_only:
+        variant = os.environ.get("TERMUX_PACKAGE_VARIANT", "apt-android-7")
+        bootstrap_lock = json.loads((ROOT / "bootstrap.lock.json").read_text())
+        if variant != bootstrap_lock["variant"]:
+            raise RuntimeError(f"This port pins {bootstrap_lock['variant']}; got {variant}")
+        copy_bootstraps(upstream, bootstrap_lock, find_ndk_build())
+        print("Native libraries staged and verified under lib/<abi>/")
+        return 0
     version_name, version_code, min_sdk, target_sdk, compile_sdk = source_version(upstream)
     local_version = f"{version_name}-apkc.{pins['TERMUX_COMMIT'][:8]}"
 
