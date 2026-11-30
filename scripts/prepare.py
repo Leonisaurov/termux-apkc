@@ -491,11 +491,19 @@ def patch_app_compatibility(root: Path) -> None:
             windowMetrics = windowManager.getCurrentWindowMetrics();
         else
             windowMetrics = windowManager.getMaximumWindowMetrics();'''
-    new = '''        androidx.window.WindowMetricsCalculator calculator = androidx.window.WindowMetricsCalculator.getOrCreate();
-        android.app.Activity activity = (android.app.Activity) context;
-        androidx.window.WindowMetrics windowMetrics = activitySize
-            ? calculator.computeCurrentWindowMetrics(activity)
-            : calculator.computeMaximumWindowMetrics(activity);'''
+    new = '''        android.app.Activity activity = (android.app.Activity) context;
+        android.view.WindowManager windowManager = activity.getWindowManager();
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            android.view.WindowMetrics metrics = activitySize
+                ? windowManager.getCurrentWindowMetrics()
+                : windowManager.getMaximumWindowMetrics();
+            return new Point(metrics.getBounds().width(), metrics.getBounds().height());
+        }
+        android.graphics.Point displaySize = new android.graphics.Point();
+        android.view.Display display = windowManager.getDefaultDisplay();
+        if (activitySize) display.getSize(displaySize);
+        else display.getRealSize(displaySize);
+        return displaySize;'''
     if old not in text:
         raise RuntimeError("Cannot adapt AndroidX WindowMetrics access")
     view_utils.write_text(text.replace(old, new, 1))
