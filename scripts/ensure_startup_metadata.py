@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ensure AndroidX Startup declares the ProcessLifecycle initializer."""
+"""Ensure AndroidX Startup metadata and native-library extraction are explicit."""
 from pathlib import Path
 import sys
 import xml.etree.ElementTree as ET
@@ -21,6 +21,10 @@ def main():
     app = next((node for node in root if node.tag.rsplit("}", 1)[-1] == "application"), None)
     if app is None:
         raise SystemExit("AndroidManifest.xml has no <application>")
+
+    # apkc compresses native libraries unless the manifest explicitly requests
+    # extraction. Android must extract them so System.loadLibrary can find them.
+    app.set(android("extractNativeLibs"), "true")
 
     provider_name = "androidx.startup.InitializationProvider"
     initializer_name = "androidx.lifecycle.ProcessLifecycleInitializer"
