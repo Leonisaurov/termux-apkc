@@ -250,8 +250,8 @@ def copy_bootstraps(upstream: Path, lock: dict, ndk_build: str) -> None:
         # otherwise produces liblibtermux*.so and breaks System.loadLibrary().
         makefile_text = makefile.read_text()
         fixed_makefile_text = re.sub(
-            r"(?m)^(\\s*LOCAL_MODULE\\s*:?=\\s*)lib(termux(?:-bootstrap)?)\\s*$",
-            r"\\1\\2",
+            r"(?m)^(\s*LOCAL_MODULE\s*:?=\s*)lib(termux(?:-bootstrap)?)\s*$",
+            r"\1\2",
             makefile_text,
         )
         if fixed_makefile_text != makefile_text:
