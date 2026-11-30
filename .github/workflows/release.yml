@@ -65,9 +65,11 @@ jobs:
           test -x "$runner_sdk/build-tools/36.0.0/aapt2"
           test -x "$runner_sdk/ndk/29.0.14206865/ndk-build"
           sdk="$RUNNER_TEMP/android-sdk"
-          mkdir -p "$sdk/platforms" "$sdk/build-tools"
+          mkdir -p "$sdk/platforms" "$sdk/build-tools/36.0.0"
           ln -s "$runner_sdk/platforms/android-36" "$sdk/platforms/android-36"
-          ln -s "$runner_sdk/build-tools/36.0.0" "$sdk/build-tools/36.0.0"
+          for tool in "$runner_sdk"/build-tools/36.0.0/*; do
+            ln -s "$tool" "$sdk/build-tools/36.0.0/$(basename "$tool")"
+          done
           ln -s "$runner_sdk/platform-tools" "$sdk/platform-tools"
           echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_HOME=$runner_sdk/ndk/29.0.14206865" >> "$GITHUB_ENV"
