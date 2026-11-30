@@ -490,7 +490,8 @@ def patch_app_compatibility(root: Path) -> None:
         if (activitySize)
             windowMetrics = windowManager.getCurrentWindowMetrics();
         else
-            windowMetrics = windowManager.getMaximumWindowMetrics();'''
+            windowMetrics = windowManager.getMaximumWindowMetrics();
+        return new Point(windowMetrics.getBounds().width(), windowMetrics.getBounds().height());'''
     new = '''        android.app.Activity activity = (android.app.Activity) context;
         android.view.WindowManager windowManager = activity.getWindowManager();
         if (android.os.Build.VERSION.SDK_INT >= 30) {
