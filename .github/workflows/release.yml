@@ -132,17 +132,7 @@ jobs:
           TARGET_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
-          notes=
-          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            gh release upload "$RELEASE_TAG" "$APK_PATH" --clobber
-          else
-            gh release create "$RELEASE_TAG" "$APK_PATH" \
-              --target "$TARGET_SHA" \
-              --title "Termux apkc $RELEASE_TAG" \
-              --notes "$notes" \
-              --prerelease
-          fi
-Experimental Termux port built with apkc.\\n\\nFixes the missing AndroidX ProcessLifecycle startup metadata.\n\nSigned with Termux upstream’s published untrusted test key for GitHub builds. This is not an official Termux release; anyone can forge updates signed with this shared key. It cannot update or coexist with the official Termux app (same package name). Back up data before replacing an existing installation.'
+          notes=$'Experimental Termux port built with apkc.\n\nFixes the missing AndroidX ProcessLifecycle startup metadata.\n\nSigned with Termux upstream’s published untrusted test key for GitHub builds. This is not an official Termux release; anyone can forge updates signed with this shared key. It cannot update or coexist with the official Termux app (same package name). Back up data before replacing an existing installation.'
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release upload "$RELEASE_TAG" "$APK_PATH" --clobber
           else
