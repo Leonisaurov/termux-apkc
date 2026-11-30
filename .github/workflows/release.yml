@@ -70,7 +70,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          source . <(grep -E '^(APKC_REPOSITORY|APKC_COMMIT)=' UPSTREAMS.lock)
+          APKC_REPOSITORY=$(sed -n 's/^APKC_REPOSITORY=//p' UPSTREAMS.lock)
+          APKC_COMMIT=$(sed -n 's/^APKC_COMMIT=//p' UPSTREAMS.lock)
+          test -n "$APKC_REPOSITORY" && test -n "$APKC_COMMIT"
           git clone "$APKC_REPOSITORY" "$RUNNER_TEMP/apkc"
           git -C "$RUNNER_TEMP/apkc" checkout --detach "$APKC_COMMIT"
           mkdir -p "$HOME/.local/bin"
@@ -81,7 +83,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          source . <(grep -E '^(APKC_DEPS_REPOSITORY|APKC_DEPS_COMMIT)=' UPSTREAMS.lock)
+          APKC_DEPS_REPOSITORY=$(sed -n 's/^APKC_DEPS_REPOSITORY=//p' UPSTREAMS.lock)
+          APKC_DEPS_COMMIT=$(sed -n 's/^APKC_DEPS_COMMIT=//p' UPSTREAMS.lock)
+          test -n "$APKC_DEPS_REPOSITORY" && test -n "$APKC_DEPS_COMMIT"
           git clone "$APKC_DEPS_REPOSITORY" "$RUNNER_TEMP/apkc-deps"
           git -C "$RUNNER_TEMP/apkc-deps" checkout --detach "$APKC_DEPS_COMMIT"
           cat > "$RUNNER_TEMP/apkc-deps-wrapper" <<'EOF'
