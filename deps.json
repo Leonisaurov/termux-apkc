@@ -59,6 +59,12 @@
       "coord": "io.noties.markwon:recycler:4.6.2"
     },
     {
+      "coord": "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22"
+    },
+    {
+      "coord": "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22"
+    },
+    {
       "coord": "org.lsposed.hiddenapibypass:hiddenapibypass:6.1"
     }
   ],
