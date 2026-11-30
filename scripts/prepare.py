@@ -262,7 +262,9 @@ def copy_bootstraps(upstream: Path, lock: dict, ndk_build: str) -> None:
         application_mk = folder / "Application.mk"
         if application_mk.exists():
             command.append(f"NDK_APPLICATION_MK={application_mk}")
-        run(command)
+        output = run(command)
+        if output:
+            print(f"[ndk:{label}] {output}", file=sys.stderr)
     native_root = ROOT / ".termux-apkc/native-libs"
     staged = ROOT / "lib"
     for file in sorted(native_root.rglob("*.so")):
