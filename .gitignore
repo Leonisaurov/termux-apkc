@@ -1,0 +1,8 @@
+.apkc-deps/
+.termux-apkc/
+build/
+jar/
+lib/
+assets/
+res/
+src/
