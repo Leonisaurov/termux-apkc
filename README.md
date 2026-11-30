@@ -19,7 +19,7 @@ La construcción completa todavía no se ha ejecutado: este entorno no trae Andr
 Desde la raíz de este repositorio, ejecuta:
 
 ```sh
-scripts/build.sh
+sh scripts/build.sh
 ```
 
 El script descarga y comprueba los SHA-256 de los cuatro ZIP bootstrap del variant `apt-android-7`, compila los `.so` para arm64-v8a, armeabi-v7a, x86_64 y x86, sincroniza las dependencias y genera `build/app.apk`. Puedes indicar las rutas con las variables `APKC`, `APKC_DEPS` y `NDK_BUILD`.
