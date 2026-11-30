@@ -17,4 +17,5 @@ fi
 
 "$PYTHON" "$ROOT/scripts/prepare.py" --native
 "$APKC_DEPS" --project "$ROOT" sync
+"$PYTHON" "$ROOT/scripts/ensure_startup_metadata.py" "$ROOT/AndroidManifest.xml"
 "$APKC" build --keystore "$APK_KEYSTORE" --storepass "$APK_STOREPASS" --keyalias "$APK_KEYALIAS"
