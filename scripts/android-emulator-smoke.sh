@@ -91,6 +91,31 @@ done
 read -r button_x button_y <<< "$new_session_point"
 adb shell input tap "$button_x" "$button_y"
 
+# Confirm that the drawer actually contains a second top-level session before checking its screen.
+adb shell input swipe 1 600 600 600 300
+second_session_row_point=""
+for _ in $(seq 1 10); do
+    sleep 1
+    capture_window || true
+    second_session_row_point=$(python3 - "$window_file" <<'PY'
+import sys
+import xml.etree.ElementTree as ET
+import re
+
+root = ET.parse(sys.argv[1]).getroot()
+for node in root.iter("node"):
+    if node.attrib.get("resource-id", "").endswith(":id/session_title") and "[2]" in node.attrib.get("text", ""):
+        left, top, right, bottom = map(int, re.findall(r"\d+", node.attrib["bounds"]))
+        print((left + right) // 2, (top + bottom) // 2)
+        break
+PY
+    ) || true
+    [ -n "$second_session_row_point" ] && break
+done
+[ -n "$second_session_row_point" ] || fail_with_diagnostics
+read -r second_row_x second_row_y <<< "$second_session_row_point"
+adb shell input tap "$second_row_x" "$second_row_y"
+
 # A successful second terminal must render and execute shell input, not just create a session row.
 second_ready=false
 for _ in $(seq 1 30); do
