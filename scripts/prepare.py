@@ -561,6 +561,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.os.SystemClock;
+import android.util.AttributeSet;
 import android.view.Choreographer;
 import android.view.View;
 
@@ -581,7 +582,11 @@ public final class CursorTrailOverlayView extends View implements TerminalView.C
     private boolean framePosted;
 
     public CursorTrailOverlayView(Context context) {
-        super(context);
+        this(context, null);
+    }
+
+    public CursorTrailOverlayView(Context context, AttributeSet attrs) {
+        super(context, attrs);
         setWillNotDraw(false);
         setLayerType(View.LAYER_TYPE_HARDWARE, null);
         paint.setColor(0xA672D7FF);
