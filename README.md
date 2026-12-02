@@ -34,9 +34,24 @@ En `~/.termux/termux.properties` se pueden definir, por ejemplo:
 terminal-font-size = 14
 shortcut.next-session-key = CTRL+ALT+RIGHT
 shortcut.previous-session-key = CTRL+ALT+LEFT
+shortcut.split-pane-vertical-key = CTRL+ALT+SHIFT+V
+shortcut.split-pane-horizontal-key = CTRL+ALT+SHIFT+H
+shortcut.close-pane-key = CTRL+ALT+W
+shortcut.focus-pane-left-key = ALT+LEFT
+shortcut.focus-pane-right-key = ALT+RIGHT
+shortcut.focus-pane-up-key = ALT+UP
+shortcut.focus-pane-down-key = ALT+DOWN
+shortcut.move-pane-left-key = ALT+SHIFT+LEFT
+shortcut.move-pane-right-key = ALT+SHIFT+RIGHT
+shortcut.move-pane-up-key = ALT+SHIFT+UP
+shortcut.move-pane-down-key = ALT+SHIFT+DOWN
+shortcut.resize-pane-left-key = CTRL+ALT+SHIFT+LEFT
+shortcut.resize-pane-right-key = CTRL+ALT+SHIFT+RIGHT
+shortcut.resize-pane-up-key = CTRL+ALT+SHIFT+UP
+shortcut.resize-pane-down-key = CTRL+ALT+SHIFT+DOWN
 ```
 
-Ctrl+Alt+Derecha/Izquierda cambia de sesión por defecto. Los paneles divididos tipo tmux no forman parte de esta versión; se conserva el selector de sesiones de Termux.
+Ctrl+Alt+Derecha avanza de sesión y desde la última vuelve a la primera; Ctrl+Alt+Izquierda retrocede y desde la primera vuelve a la última. Las sesiones pueden contener paneles anidados en horizontal o vertical: toca un panel para enfocarlo, arrastra el divisor para ajustar su tamaño, usa Alt+flechas para cambiar el foco, Alt+Shift+flechas para intercambiar el panel activo con el vecino y Ctrl+Alt+Shift+flechas para redimensionarlo. Ctrl+Alt+Shift+V/H divide el panel y Ctrl+Alt+W cierra el panel activo. Cada panel ejecuta su propio shell y los secundarios no aparecen como sesiones separadas en el selector. El límite de sesiones de Termux también se aplica a los paneles.
 
 El APK se firma con la clave de prueba pública y no confiable que Termux incluye para sus builds de GitHub. Es una firma compartida, no una clave oficial privada: cualquier persona puede crear APKs y actualizaciones que Android acepte con esa identidad. No instales APKs de fuentes desconocidas.
 

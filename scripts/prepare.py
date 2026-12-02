@@ -351,32 +351,63 @@ def patch_pacman_support(path: Path) -> None:
 
 def patch_terminal_shortcuts(path: Path) -> None:
     text = path.read_text()
-    old = '''            if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN || unicodeChar == 'n'/* next */) {
+    marker = '''        if (keyCode == KeyEvent.KEYCODE_ENTER && !currentSession.isRunning()) {'''
+    pane_shortcuts = '''        if (!mActivity.getProperties().areHardwareKeyboardShortcutsDisabled()) {
+            if (e.getRepeatCount() == 0 && matchesConfiguredShortcut(e, "shortcut.next-session-key", "CTRL+ALT+RIGHT")) {
                 mTermuxTerminalSessionActivityClient.switchToSession(true);
-            } else if (keyCode == KeyEvent.KEYCODE_DPAD_UP || unicodeChar == 'p' /* previous */) {
+                return true;
+            } else if (e.getRepeatCount() == 0 && matchesConfiguredShortcut(e, "shortcut.previous-session-key", "CTRL+ALT+LEFT")) {
                 mTermuxTerminalSessionActivityClient.switchToSession(false);
-            } else if (keyCode == KeyEvent.KEYCODE_DPAD_RIGHT) {
-                mActivity.getDrawer().openDrawer(Gravity.LEFT);
-            } else if (keyCode == KeyEvent.KEYCODE_DPAD_LEFT) {
-                mActivity.getDrawer().closeDrawers();
+                return true;
+            }
+            com.termux.app.terminal.TerminalPaneController panes = mActivity.getTerminalPaneController();
+            if (panes != null) {
+                if (e.getRepeatCount() == 0 && matchesConfiguredShortcut(e, "shortcut.split-pane-vertical-key", "CTRL+ALT+SHIFT+V")) {
+                    mTermuxTerminalSessionActivityClient.splitPane(android.widget.LinearLayout.HORIZONTAL);
+                    return true;
+                } else if (e.getRepeatCount() == 0 && matchesConfiguredShortcut(e, "shortcut.split-pane-horizontal-key", "CTRL+ALT+SHIFT+H")) {
+                    mTermuxTerminalSessionActivityClient.splitPane(android.widget.LinearLayout.VERTICAL);
+                    return true;
+                } else if (e.getRepeatCount() == 0 && matchesConfiguredShortcut(e, "shortcut.close-pane-key", "CTRL+ALT+W")) {
+                    mTermuxTerminalSessionActivityClient.closeActivePane();
+                    return true;
+                } else if (matchesConfiguredShortcut(e, "shortcut.focus-pane-left-key", "ALT+LEFT")) {
+                    return panes.focusDirection(KeyEvent.KEYCODE_DPAD_LEFT);
+                } else if (matchesConfiguredShortcut(e, "shortcut.focus-pane-right-key", "ALT+RIGHT")) {
+                    return panes.focusDirection(KeyEvent.KEYCODE_DPAD_RIGHT);
+                } else if (matchesConfiguredShortcut(e, "shortcut.focus-pane-up-key", "ALT+UP")) {
+                    return panes.focusDirection(KeyEvent.KEYCODE_DPAD_UP);
+                } else if (matchesConfiguredShortcut(e, "shortcut.focus-pane-down-key", "ALT+DOWN")) {
+                    return panes.focusDirection(KeyEvent.KEYCODE_DPAD_DOWN);
+                } else if (e.getRepeatCount() == 0 && matchesConfiguredShortcut(e, "shortcut.move-pane-left-key", "ALT+SHIFT+LEFT")) {
+                    return panes.moveActivePane(KeyEvent.KEYCODE_DPAD_LEFT);
+                } else if (e.getRepeatCount() == 0 && matchesConfiguredShortcut(e, "shortcut.move-pane-right-key", "ALT+SHIFT+RIGHT")) {
+                    return panes.moveActivePane(KeyEvent.KEYCODE_DPAD_RIGHT);
+                } else if (e.getRepeatCount() == 0 && matchesConfiguredShortcut(e, "shortcut.move-pane-up-key", "ALT+SHIFT+UP")) {
+                    return panes.moveActivePane(KeyEvent.KEYCODE_DPAD_UP);
+                } else if (e.getRepeatCount() == 0 && matchesConfiguredShortcut(e, "shortcut.move-pane-down-key", "ALT+SHIFT+DOWN")) {
+                    return panes.moveActivePane(KeyEvent.KEYCODE_DPAD_DOWN);
+                } else if (matchesConfiguredShortcut(e, "shortcut.resize-pane-left-key", "CTRL+ALT+SHIFT+LEFT")) {
+                    return panes.resizeActive(KeyEvent.KEYCODE_DPAD_LEFT);
+                } else if (matchesConfiguredShortcut(e, "shortcut.resize-pane-right-key", "CTRL+ALT+SHIFT+RIGHT")) {
+                    return panes.resizeActive(KeyEvent.KEYCODE_DPAD_RIGHT);
+                } else if (matchesConfiguredShortcut(e, "shortcut.resize-pane-up-key", "CTRL+ALT+SHIFT+UP")) {
+                    return panes.resizeActive(KeyEvent.KEYCODE_DPAD_UP);
+                } else if (matchesConfiguredShortcut(e, "shortcut.resize-pane-down-key", "CTRL+ALT+SHIFT+DOWN")) {
+                    return panes.resizeActive(KeyEvent.KEYCODE_DPAD_DOWN);
+                }
+            }
+        }
+
 '''
-    new = '''            if (matchesConfiguredShortcut(e, "shortcut.next-session-key", KeyEvent.KEYCODE_DPAD_RIGHT) || unicodeChar == 'n'/* next */) {
-                mTermuxTerminalSessionActivityClient.switchToSession(true);
-            } else if (matchesConfiguredShortcut(e, "shortcut.previous-session-key", KeyEvent.KEYCODE_DPAD_LEFT) || unicodeChar == 'p' /* previous */) {
-                mTermuxTerminalSessionActivityClient.switchToSession(false);
-            } else if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN) {
-                mActivity.getDrawer().openDrawer(Gravity.LEFT);
-            } else if (keyCode == KeyEvent.KEYCODE_DPAD_UP) {
-                mActivity.getDrawer().closeDrawers();
-'''
-    if old not in text:
-        raise RuntimeError(f"Cannot patch Ctrl+Alt session navigation in {path}")
-    text = text.replace(old, new, 1)
+    if marker not in text:
+        raise RuntimeError(f"Cannot locate terminal key dispatch in {path}")
+    text = text.replace(marker, pane_shortcuts + marker, 1)
     marker = "    public void changeFontSize(boolean increase) {"
-    helper = '''    private boolean matchesConfiguredShortcut(KeyEvent event, String property, int defaultKeyCode) {
+    helper = '''    private boolean matchesConfiguredShortcut(KeyEvent event, String property, String defaultBinding) {
         String binding = mActivity.getProperties().getPropertyValue(property, null, true);
-        if (binding == null || binding.trim().isEmpty())
-            return event.isCtrlPressed() && event.isAltPressed() && event.getKeyCode() == defaultKeyCode;
+        if (binding == null || binding.trim().isEmpty()) binding = defaultBinding;
+        if (binding == null || binding.trim().isEmpty()) return false;
         String[] parts = binding.toUpperCase(java.util.Locale.ROOT).replace("KEYCODE_", "").split("\\\\+");
         boolean ctrl = false, alt = false, shift = false;
         String key = null;
@@ -400,7 +431,9 @@ def patch_terminal_shortcuts(path: Path) -> None:
         if (value == null) return;
         try {
             int size = Integer.parseInt(value.trim());
-            if (size >= 4 && size <= 72) mActivity.getTerminalView().setTextSize(size);
+            if (size >= 4 && size <= 72) {
+                for (com.termux.view.TerminalView view : mActivity.getTerminalViews()) view.setTextSize(size);
+            }
         } catch (NumberFormatException ignored) { }
     }
 
@@ -409,7 +442,7 @@ def patch_terminal_shortcuts(path: Path) -> None:
         raise RuntimeError(f"Cannot add terminal settings helpers in {path}")
     text = text.replace(marker, helper + marker, 1)
     text = text.replace("        mActivity.getTerminalView().setTextSize(mActivity.getPreferences().getFontSize());",
-                        "        mActivity.getTerminalView().setTextSize(mActivity.getPreferences().getFontSize());\n        applyConfiguredDefaultFontSize();", 1)
+                        "        for (com.termux.view.TerminalView view : mActivity.getTerminalViews()) view.setTextSize(mActivity.getPreferences().getFontSize());\n        applyConfiguredDefaultFontSize();", 1)
     path.write_text(text)
 
 
@@ -419,6 +452,21 @@ def patch_terminal_properties(constants_path: Path, shared_path: Path) -> None:
     new = old + '''
     public static final String KEY_SHORTCUT_NEXT_SESSION_KEY = "shortcut.next-session-key";
     public static final String KEY_SHORTCUT_PREVIOUS_SESSION_KEY = "shortcut.previous-session-key";
+    public static final String KEY_SHORTCUT_SPLIT_PANE_VERTICAL_KEY = "shortcut.split-pane-vertical-key";
+    public static final String KEY_SHORTCUT_SPLIT_PANE_HORIZONTAL_KEY = "shortcut.split-pane-horizontal-key";
+    public static final String KEY_SHORTCUT_CLOSE_PANE_KEY = "shortcut.close-pane-key";
+    public static final String KEY_SHORTCUT_FOCUS_PANE_LEFT_KEY = "shortcut.focus-pane-left-key";
+    public static final String KEY_SHORTCUT_FOCUS_PANE_RIGHT_KEY = "shortcut.focus-pane-right-key";
+    public static final String KEY_SHORTCUT_FOCUS_PANE_UP_KEY = "shortcut.focus-pane-up-key";
+    public static final String KEY_SHORTCUT_FOCUS_PANE_DOWN_KEY = "shortcut.focus-pane-down-key";
+    public static final String KEY_SHORTCUT_MOVE_PANE_LEFT_KEY = "shortcut.move-pane-left-key";
+    public static final String KEY_SHORTCUT_MOVE_PANE_RIGHT_KEY = "shortcut.move-pane-right-key";
+    public static final String KEY_SHORTCUT_MOVE_PANE_UP_KEY = "shortcut.move-pane-up-key";
+    public static final String KEY_SHORTCUT_MOVE_PANE_DOWN_KEY = "shortcut.move-pane-down-key";
+    public static final String KEY_SHORTCUT_RESIZE_PANE_LEFT_KEY = "shortcut.resize-pane-left-key";
+    public static final String KEY_SHORTCUT_RESIZE_PANE_RIGHT_KEY = "shortcut.resize-pane-right-key";
+    public static final String KEY_SHORTCUT_RESIZE_PANE_UP_KEY = "shortcut.resize-pane-up-key";
+    public static final String KEY_SHORTCUT_RESIZE_PANE_DOWN_KEY = "shortcut.resize-pane-down-key";
     public static final String KEY_TERMINAL_FONT_SIZE = "terminal-font-size";'''
     if old not in constants:
         raise RuntimeError("Cannot add terminal properties to TermuxPropertyConstants")
@@ -428,6 +476,21 @@ def patch_terminal_properties(constants_path: Path, shared_path: Path) -> None:
     new = '''        KEY_VOLUME_KEYS_BEHAVIOUR,
         KEY_SHORTCUT_NEXT_SESSION_KEY,
         KEY_SHORTCUT_PREVIOUS_SESSION_KEY,
+        KEY_SHORTCUT_SPLIT_PANE_VERTICAL_KEY,
+        KEY_SHORTCUT_SPLIT_PANE_HORIZONTAL_KEY,
+        KEY_SHORTCUT_CLOSE_PANE_KEY,
+        KEY_SHORTCUT_FOCUS_PANE_LEFT_KEY,
+        KEY_SHORTCUT_FOCUS_PANE_RIGHT_KEY,
+        KEY_SHORTCUT_FOCUS_PANE_UP_KEY,
+        KEY_SHORTCUT_FOCUS_PANE_DOWN_KEY,
+        KEY_SHORTCUT_MOVE_PANE_LEFT_KEY,
+        KEY_SHORTCUT_MOVE_PANE_RIGHT_KEY,
+        KEY_SHORTCUT_MOVE_PANE_UP_KEY,
+        KEY_SHORTCUT_MOVE_PANE_DOWN_KEY,
+        KEY_SHORTCUT_RESIZE_PANE_LEFT_KEY,
+        KEY_SHORTCUT_RESIZE_PANE_RIGHT_KEY,
+        KEY_SHORTCUT_RESIZE_PANE_UP_KEY,
+        KEY_SHORTCUT_RESIZE_PANE_DOWN_KEY,
         KEY_TERMINAL_FONT_SIZE
     ));'''
     if old not in constants:
@@ -440,6 +503,21 @@ def patch_terminal_properties(constants_path: Path, shared_path: Path) -> None:
     new = old + '''
             case TermuxPropertyConstants.KEY_SHORTCUT_NEXT_SESSION_KEY:
             case TermuxPropertyConstants.KEY_SHORTCUT_PREVIOUS_SESSION_KEY:
+            case TermuxPropertyConstants.KEY_SHORTCUT_SPLIT_PANE_VERTICAL_KEY:
+            case TermuxPropertyConstants.KEY_SHORTCUT_SPLIT_PANE_HORIZONTAL_KEY:
+            case TermuxPropertyConstants.KEY_SHORTCUT_CLOSE_PANE_KEY:
+            case TermuxPropertyConstants.KEY_SHORTCUT_FOCUS_PANE_LEFT_KEY:
+            case TermuxPropertyConstants.KEY_SHORTCUT_FOCUS_PANE_RIGHT_KEY:
+            case TermuxPropertyConstants.KEY_SHORTCUT_FOCUS_PANE_UP_KEY:
+            case TermuxPropertyConstants.KEY_SHORTCUT_FOCUS_PANE_DOWN_KEY:
+            case TermuxPropertyConstants.KEY_SHORTCUT_MOVE_PANE_LEFT_KEY:
+            case TermuxPropertyConstants.KEY_SHORTCUT_MOVE_PANE_RIGHT_KEY:
+            case TermuxPropertyConstants.KEY_SHORTCUT_MOVE_PANE_UP_KEY:
+            case TermuxPropertyConstants.KEY_SHORTCUT_MOVE_PANE_DOWN_KEY:
+            case TermuxPropertyConstants.KEY_SHORTCUT_RESIZE_PANE_LEFT_KEY:
+            case TermuxPropertyConstants.KEY_SHORTCUT_RESIZE_PANE_RIGHT_KEY:
+            case TermuxPropertyConstants.KEY_SHORTCUT_RESIZE_PANE_UP_KEY:
+            case TermuxPropertyConstants.KEY_SHORTCUT_RESIZE_PANE_DOWN_KEY:
             case TermuxPropertyConstants.KEY_TERMINAL_FONT_SIZE:
                 return value;'''
     if old not in shared:
@@ -522,6 +600,7 @@ def patch_cursor_trail(layout_path: Path, activity_path: Path, source_path: Path
                 android:scrollbars="vertical"
                 tools:ignore="UnusedAttribute" />'''
     wrapped = '''            <FrameLayout
+                android:id="@+id/terminal_pane_host"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
                 <com.termux.view.TerminalView
@@ -533,13 +612,14 @@ def patch_cursor_trail(layout_path: Path, activity_path: Path, source_path: Path
                     android:scrollbarThumbVertical="@drawable/terminal_scroll_shape"
                     android:scrollbars="vertical"
                     tools:ignore="UnusedAttribute" />
-                <com.termux.app.terminal.CursorTrailOverlayView
-                    android:id="@+id/cursor_trail_overlay"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:clickable="false"
-                    android:focusable="false" />
             </FrameLayout>'''
+    wrapped = wrapped + '''
+            <com.termux.app.terminal.CursorTrailOverlayView
+                android:id="@+id/cursor_trail_overlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clickable="false"
+                android:focusable="false" />'''
     if original not in layout:
         raise RuntimeError(f"Cannot install cursor trail overlay in {layout_path}")
     layout_path.write_text(layout.replace(original, wrapped, 1))
@@ -547,8 +627,8 @@ def patch_cursor_trail(layout_path: Path, activity_path: Path, source_path: Path
     activity = activity_path.read_text()
     marker = "        mTerminalView = findViewById(R.id.terminal_view);"
     replacement = marker + '''
-        com.termux.app.terminal.CursorTrailOverlayView trailOverlay = findViewById(R.id.cursor_trail_overlay);
-        trailOverlay.attach(mTerminalView);'''
+        mCursorTrailOverlay = findViewById(R.id.cursor_trail_overlay);
+        mCursorTrailOverlay.attach(mTerminalView);'''
     if marker not in activity:
         raise RuntimeError(f"Cannot connect cursor trail overlay in {activity_path}")
     activity_path.write_text(activity.replace(marker, replacement, 1))
@@ -641,6 +721,394 @@ public final class CursorTrailOverlayView extends View implements TerminalView.C
 ''')
 
 
+def patch_terminal_panes(root: Path) -> None:
+    shutil.copy2(ROOT / "patches/TerminalPaneController.java",
+                 root / "src/com/termux/app/terminal/TerminalPaneController.java")
+    shutil.copy2(ROOT / "patches/view_terminal_pane.xml",
+                 root / "res/layout/view_terminal_pane.xml")
+
+    activity_path = root / "src/com/termux/app/TermuxActivity.java"
+    activity = activity_path.read_text()
+    marker = "    TerminalView mTerminalView;"
+    replacement = marker + '''
+    private com.termux.app.terminal.TerminalPaneController mTerminalPaneController;
+    private com.termux.app.terminal.CursorTrailOverlayView mCursorTrailOverlay;
+    private final java.util.List<com.termux.shared.termux.shell.command.runner.terminal.TermuxSession> mDrawerSessions = new java.util.ArrayList<>();'''
+    if marker not in activity:
+        raise RuntimeError("Cannot add pane state to TermuxActivity")
+    activity = activity.replace(marker, replacement, 1)
+
+    marker = '''        if (mTermuxTerminalViewClient != null)
+            mTermuxTerminalViewClient.onCreate();'''
+    controller = '''        mTerminalPaneController = new com.termux.app.terminal.TerminalPaneController(
+            new com.termux.app.terminal.TerminalPaneController.Host() {
+                @Override public TerminalSession createShell(String cwd) {
+                    return mTermuxTerminalSessionActivityClient.createPaneSession(cwd);
+                }
+                @Override public void configurePaneView(TerminalView view) {
+                    view.setTerminalViewClient(mTermuxTerminalViewClient);
+                    mTermuxTerminalSessionActivityClient.configureTerminalView(view);
+                    view.setKeepScreenOn(mTerminalView.getKeepScreenOn());
+                    registerForContextMenu(view);
+                }
+                @Override public void removeShell(TerminalSession session) {
+                    mTermuxTerminalSessionActivityClient.closePaneSession(session);
+                }
+                @Override public void onActivePaneChanged() {
+                    TerminalView active = mTerminalPaneController.getActivePaneView();
+                    if (active == null) return;
+                    mTerminalView = active;
+                    if (mTermuxTerminalExtraKeys != null)
+                        mTermuxTerminalExtraKeys.setTerminalView(active);
+                    if (mCursorTrailOverlay != null) {
+                        if (mTerminalPaneController.getVisiblePaneViews().size() == 1) {
+                            mCursorTrailOverlay.setVisibility(View.VISIBLE);
+                            mCursorTrailOverlay.attach(active);
+                        } else {
+                            mCursorTrailOverlay.attach(null);
+                            mCursorTrailOverlay.setVisibility(View.GONE);
+                        }
+                    }
+                    mTermuxTerminalSessionActivityClient.updateBackgroundColor();
+                }
+                @Override public void onTreesChanged() { termuxSessionListNotifyUpdated(); }
+                @Override public String defaultCwd() { return mProperties.getDefaultWorkingDirectory(); }
+            },
+            (android.widget.FrameLayout) findViewById(R.id.terminal_pane_host), getLayoutInflater(), mTerminalView);
+
+'''
+    if marker not in activity:
+        raise RuntimeError("Cannot initialize terminal pane controller")
+    activity = activity.replace(marker, controller + marker, 1)
+
+    activity = activity.replace(
+        "mTermuxSessionListViewController = new TermuxSessionsListViewController(this, mTermuxService.getTermuxSessions());",
+        "mTermuxSessionListViewController = new TermuxSessionsListViewController(this, mDrawerSessions);\n        termuxSessionListNotifyUpdated();", 1)
+    old = '''    public void termuxSessionListNotifyUpdated() {
+        mTermuxSessionListViewController.notifyDataSetChanged();
+    }'''
+    new = '''    public void termuxSessionListNotifyUpdated() {
+        if (mTermuxService != null) {
+            if (mTermuxTerminalSessionActivityClient != null)
+                mTermuxTerminalSessionActivityClient.pruneClosedPaneSessions();
+            mDrawerSessions.clear();
+            for (com.termux.shared.termux.shell.command.runner.terminal.TermuxSession session : mTermuxService.getTermuxSessions()) {
+                TerminalSession terminalSession = session.getTerminalSession();
+                boolean hiddenPane = mTerminalPaneController != null && mTerminalPaneController.isSecondaryPane(terminalSession);
+                boolean closingPane = mTermuxTerminalSessionActivityClient != null &&
+                    mTermuxTerminalSessionActivityClient.isClosingPaneSession(terminalSession);
+                if (!hiddenPane && !closingPane) mDrawerSessions.add(session);
+            }
+        }
+        if (mTermuxSessionListViewController != null) mTermuxSessionListViewController.notifyDataSetChanged();
+    }'''
+    if old not in activity:
+        raise RuntimeError("Cannot filter pane shells from the sessions drawer")
+    activity = activity.replace(old, new, 1)
+
+    old = '''    public TerminalView getTerminalView() {
+        return mTerminalView;
+    }'''
+    new = '''    public TerminalView getTerminalView() {
+        if (mTerminalPaneController != null && mTerminalPaneController.getActivePaneView() != null)
+            return mTerminalPaneController.getActivePaneView();
+        return mTerminalView;
+    }
+
+    public com.termux.app.terminal.TerminalPaneController getTerminalPaneController() {
+        return mTerminalPaneController;
+    }
+
+    public java.util.List<TerminalView> getTerminalViews() {
+        if (mTerminalPaneController != null && !mTerminalPaneController.getAllPaneViews().isEmpty())
+            return mTerminalPaneController.getAllPaneViews();
+        java.util.List<TerminalView> views = new java.util.ArrayList<>();
+        if (mTerminalView != null) views.add(mTerminalView);
+        return views;
+    }
+
+    public java.util.List<com.termux.shared.termux.shell.command.runner.terminal.TermuxSession> getDrawerSessions() {
+        return mDrawerSessions;
+    }'''
+    if old not in activity:
+        raise RuntimeError("Cannot expose the active terminal pane")
+    activity = activity.replace(old, new, 1)
+    activity = activity.replace("if (mTerminalView != null)\n            return mTerminalView.getCurrentSession();",
+                                "if (getTerminalView() != null)\n            return getTerminalView().getCurrentSession();", 1)
+    activity_path.write_text(activity)
+
+    extras_path = root / "src/com/termux/shared/termux/terminal/io/TerminalExtraKeys.java"
+    extras = extras_path.read_text()
+    extras = extras.replace("private final TerminalView mTerminalView;", "private TerminalView mTerminalView;", 1)
+    marker = "    @Override\n    public void onExtraKeyButtonClick"
+    setter = '''    public void setTerminalView(@NonNull TerminalView terminalView) {
+        mTerminalView = terminalView;
+    }
+
+'''
+    if marker not in extras:
+        raise RuntimeError("Cannot make extra keys follow pane focus")
+    extras_path.write_text(extras.replace(marker, setter + marker, 1))
+
+    session_path = root / "src/com/termux/app/terminal/TermuxTerminalSessionActivityClient.java"
+    session = session_path.read_text()
+    old = '''        if (mActivity.getTerminalView().attachSession(session)) {
+            // notify about switched session if not already displaying the session
+            notifyOfSessionChange();
+        }'''
+    new = '''        com.termux.app.terminal.TerminalPaneController panes = mActivity.getTerminalPaneController();
+        TerminalSession current = mActivity.getCurrentSession();
+        if (panes != null) {
+            if (panes.getActiveTab() != session) panes.showTab(session);
+            else if (panes.getActiveSession() != session) panes.focusSession(session);
+            if (current != mActivity.getCurrentSession()) notifyOfSessionChange();
+        } else if (mActivity.getTerminalView().attachSession(session)) {
+            notifyOfSessionChange();
+        }'''
+    if old not in session:
+        raise RuntimeError("Cannot route selected sessions through the pane controller")
+    session = session.replace(old, new, 1)
+
+    old = '''    public void switchToSession(boolean forward) {
+        TermuxService service = mActivity.getTermuxService();
+        if (service == null) return;
+
+        TerminalSession currentTerminalSession = mActivity.getCurrentSession();
+        int index = service.getIndexOfSession(currentTerminalSession);
+        int size = service.getTermuxSessionsSize();
+        if (forward) {
+            if (++index >= size) index = 0;
+        } else {
+            if (--index < 0) index = size - 1;
+        }
+
+        TermuxSession termuxSession = service.getTermuxSession(index);
+        if (termuxSession != null)
+            setCurrentSession(termuxSession.getTerminalSession());
+    }
+
+    public void switchToSession(int index) {
+        TermuxService service = mActivity.getTermuxService();
+        if (service == null) return;
+
+        TermuxSession termuxSession = service.getTermuxSession(index);
+        if (termuxSession != null)
+            setCurrentSession(termuxSession.getTerminalSession());
+    }'''
+    new = '''    public void switchToSession(boolean forward) {
+        java.util.List<TermuxSession> sessions = mActivity.getDrawerSessions();
+        if (sessions.isEmpty()) return;
+        com.termux.app.terminal.TerminalPaneController panes = mActivity.getTerminalPaneController();
+        TerminalSession currentTab = panes == null ? mActivity.getCurrentSession() : panes.getActiveTab();
+        int index = -1;
+        for (int i = 0; i < sessions.size(); i++) {
+            if (sessions.get(i).getTerminalSession() == currentTab) { index = i; break; }
+        }
+        if (index < 0) index = forward ? -1 : 0;
+        index = forward ? (index + 1) % sessions.size() : (index - 1 + sessions.size()) % sessions.size();
+        setCurrentSession(sessions.get(index).getTerminalSession());
+    }
+
+    public void switchToSession(int index) {
+        java.util.List<TermuxSession> sessions = mActivity.getDrawerSessions();
+        if (index >= 0 && index < sessions.size()) setCurrentSession(sessions.get(index).getTerminalSession());
+    }
+
+    @Nullable public TerminalSession createPaneSession(String cwd) {
+        TermuxService service = mActivity.getTermuxService();
+        if (service == null) return null;
+        if (service.getTermuxSessionsSize() >= MAX_SESSIONS) {
+            new AlertDialog.Builder(mActivity).setTitle(R.string.title_max_terminals_reached)
+                .setMessage(R.string.msg_max_terminals_reached).setPositiveButton(android.R.string.ok, null).show();
+            return null;
+        }
+        TermuxSession created = service.createTermuxSession(null, null, null, cwd,
+            false, null);
+        return created == null ? null : created.getTerminalSession();
+    }
+
+    public void closeActivePane() {
+        com.termux.app.terminal.TerminalPaneController panes = mActivity.getTerminalPaneController();
+        if (panes == null) return;
+        TerminalSession closing = panes.closeActivePane();
+        if (closing != null) closePaneSession(closing);
+    }
+
+    public void splitPane(int orientation) {
+        com.termux.app.terminal.TerminalPaneController panes = mActivity.getTerminalPaneController();
+        if (panes != null) panes.split(orientation);
+    }
+
+    public void closePaneSession(TerminalSession session) {
+        if (session == null) return;
+        boolean firstCloseRequest = mClosingPaneSessions.add(session);
+        TermuxService service = mActivity.getTermuxService();
+        if (firstCloseRequest && service != null && service.getIndexOfSession(session) >= 0)
+            service.removeTermuxSession(session);
+        termuxSessionListNotifyUpdated();
+    }
+
+    public boolean isClosingPaneSession(TerminalSession session) {
+        return mClosingPaneSessions.contains(session);
+    }'''
+    if old not in session:
+        raise RuntimeError("Cannot update session navigation for pane tabs")
+    session = session.replace(old, new, 1)
+
+    marker = "    public boolean isClosingPaneSession(TerminalSession session) {\n        return mClosingPaneSessions.contains(session);\n    }"
+    prune = marker + '''
+
+    public void pruneClosedPaneSessions() {
+        TermuxService service = mActivity.getTermuxService();
+        if (service == null) return;
+        java.util.Iterator<TerminalSession> iterator = mClosingPaneSessions.iterator();
+        while (iterator.hasNext()) {
+            if (service.getIndexOfSession(iterator.next()) < 0) iterator.remove();
+        }
+    }'''
+    if marker not in session:
+        raise RuntimeError("Cannot prune closed pane sessions")
+    session = session.replace(marker, prune, 1)
+
+    old = '''        if (mActivity.getCurrentSession() == changedSession) mActivity.getTerminalView().onScreenUpdated();'''
+    new = '''        com.termux.app.terminal.TerminalPaneController panes = mActivity.getTerminalPaneController();
+        com.termux.view.TerminalView paneView = panes == null ? null : panes.getViewForSession(changedSession);
+        if (paneView != null) paneView.onScreenUpdated();
+        else if (mActivity.getCurrentSession() == changedSession) mActivity.getTerminalView().onScreenUpdated();'''
+    if old not in session:
+        raise RuntimeError("Cannot refresh output in the matching pane")
+    session = session.replace(old, new, 1)
+
+    marker = "    private SoundPool mBellSoundPool;"
+    if marker not in session:
+        raise RuntimeError("Cannot add pane-close tracking")
+    session = session.replace(marker, marker + "\n\n    private final java.util.Set<TerminalSession> mClosingPaneSessions = new java.util.HashSet<>();", 1)
+
+    old = '''        int index = service.getIndexOfSession(finishedSession);
+
+        // For plugin commands that expect the result back, we should immediately close the session'''
+    new = '''        com.termux.app.terminal.TerminalPaneController panes = mActivity.getTerminalPaneController();
+        if ((panes != null && panes.onSessionFinished(finishedSession)) || mClosingPaneSessions.contains(finishedSession)) {
+            closePaneSession(finishedSession);
+            return;
+        }
+
+        int index = service.getIndexOfSession(finishedSession);
+
+        // For plugin commands that expect the result back, we should immediately close the session'''
+    if old not in session:
+        raise RuntimeError("Cannot route pane shell exits")
+    session = session.replace(old, new, 1)
+
+    old = '''        int index = service.removeTermuxSession(finishedSession);
+
+        int size = service.getTermuxSessionsSize();
+        if (size == 0) {
+            // There are no sessions to show, so finish the activity.
+            mActivity.finishActivityIfNotFinishing();
+        } else {
+            if (index >= size) {
+                index = size - 1;
+            }
+            TermuxSession termuxSession = service.getTermuxSession(index);
+            if (termuxSession != null)
+                setCurrentSession(termuxSession.getTerminalSession());
+        }'''
+    new = '''        int index = service.getIndexOfSession(finishedSession);
+        com.termux.app.terminal.TerminalPaneController panes = mActivity.getTerminalPaneController();
+        if (panes != null) panes.removeTab(finishedSession);
+        service.removeTermuxSession(finishedSession);
+        termuxSessionListNotifyUpdated();
+
+        java.util.List<TermuxSession> sessions = mActivity.getDrawerSessions();
+        TermuxSession next = null;
+        int start = sessions.isEmpty() ? 0 : Math.min(Math.max(index, 0), sessions.size() - 1);
+        for (int offset = 0; offset < sessions.size(); offset++) {
+            int candidate = (start + offset) % sessions.size();
+            TermuxSession item = sessions.get(candidate);
+            if (item.getTerminalSession() != finishedSession) { next = item; break; }
+        }
+        if (next == null) {
+            TermuxSession last = service.getLastTermuxSession();
+            if (last != null && last.getTerminalSession() != finishedSession) next = last;
+        }
+        if (next == null) mActivity.finishActivityIfNotFinishing();
+        else setCurrentSession(next.getTerminalSession());'''
+    if old not in session:
+        raise RuntimeError("Cannot keep session removal on visible tabs")
+    session = session.replace(old, new, 1)
+
+    old = '''        final int indexOfSession = service.getIndexOfSession(session);
+        if (indexOfSession < 0) return;'''
+    new = '''        TerminalSession selectedTab = session;
+        com.termux.app.terminal.TerminalPaneController panes = mActivity.getTerminalPaneController();
+        if (panes != null && panes.getActiveTab() != null) selectedTab = panes.getActiveTab();
+        int indexOfSession = -1;
+        java.util.List<TermuxSession> visibleSessions = mActivity.getDrawerSessions();
+        for (int i = 0; i < visibleSessions.size(); i++) {
+            if (visibleSessions.get(i).getTerminalSession() == selectedTab) { indexOfSession = i; break; }
+        }
+        if (indexOfSession < 0) return;
+        final int selectedIndex = indexOfSession;'''
+    if old not in session:
+        raise RuntimeError("Cannot scroll to the selected pane tab")
+    session = session.replace(old, new, 1)
+    session = session.replace("termuxSessionsListView.setItemChecked(indexOfSession, true);",
+                              "termuxSessionsListView.setItemChecked(selectedIndex, true);", 1)
+    session = session.replace("smoothScrollToPosition(indexOfSession)",
+                              "smoothScrollToPosition(selectedIndex)", 1)
+
+    marker = "    public void checkForFontAndColors() {"
+    configure = '''    public void configureTerminalView(com.termux.view.TerminalView view) {
+        try {
+            File fontFile = TermuxConstants.TERMUX_FONT_FILE;
+            Typeface typeface = (fontFile.exists() && fontFile.length() > 0)
+                ? Typeface.createFromFile(fontFile) : Typeface.MONOSPACE;
+            view.setTypeface(typeface, typeface, typeface, typeface);
+            view.setTextSize(mActivity.getPreferences().getFontSize());
+            String configuredSize = mActivity.getProperties().getPropertyValue("terminal-font-size", null, true);
+            if (configuredSize != null) {
+                int size = Integer.parseInt(configuredSize.trim());
+                if (size >= 4 && size <= 72) view.setTextSize(size);
+            }
+        } catch (Exception e) {
+            Logger.logStackTraceWithMessage(LOG_TAG, "Error configuring terminal pane", e);
+        }
+    }
+
+'''
+    if marker not in session:
+        raise RuntimeError("Cannot configure pane fonts")
+    session = session.replace(marker, configure + marker, 1)
+    old = '''            final Typeface newTypeface = (fontFile.exists() && fontFile.length() > 0) ? Typeface.createFromFile(fontFile) : Typeface.MONOSPACE;
+            mActivity.getTerminalView().setTypeface(newTypeface, newTypeface, newTypeface, newTypeface);'''
+    new = '''            for (com.termux.view.TerminalView view : mActivity.getTerminalViews())
+                configureTerminalView(view);'''
+    if old not in session:
+        raise RuntimeError("Cannot apply font changes to every pane")
+    session = session.replace(old, new, 1)
+
+    session_path.write_text(session)
+
+    overlay_path = root / "src/com/termux/app/terminal/CursorTrailOverlayView.java"
+    overlay = overlay_path.read_text()
+    overlay = overlay.replace("import androidx.annotation.NonNull;", "import androidx.annotation.NonNull;\nimport androidx.annotation.Nullable;", 1)
+    old = '''    public void attach(TerminalView view) {
+        terminal = view;
+        view.setCursorTrailListener(this);
+    }'''
+    new = '''    public void attach(@Nullable TerminalView view) {
+        if (terminal != null) terminal.setCursorTrailListener(null);
+        terminal = view;
+        trail.reset();
+        if (view != null) view.setCursorTrailListener(this);
+        invalidate();
+    }'''
+    if old not in overlay:
+        raise RuntimeError("Cannot retarget cursor overlay when focus changes")
+    overlay_path.write_text(overlay.replace(old, new, 1))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--native", action="store_true", help="descargar bootstrap y compilar .so con NDK")
@@ -699,11 +1167,14 @@ public final class BuildConfig {{
     patch_cursor_trail(ROOT / "res/layout/activity_termux.xml",
                        ROOT / "src/com/termux/app/TermuxActivity.java",
                        ROOT / "src/com/termux/app/terminal/CursorTrailOverlayView.java")
+    patch_terminal_panes(ROOT)
     (ROOT / "THIRD_PARTY_NOTICES-TERMUX-LAUNCHER.md").write_text(
         "# Atribuciones del motor de terminal\n\n"
         "El código de `terminal-emulator` y `terminal-view` se adapta de "
         "[PickleHik3/termux-launcher](https://github.com/PickleHik3/termux-launcher), "
         f"commit `{pins['TERMUX_TERMINAL_COMMIT']}`. El proyecto se distribuye bajo GPL-3.0-only.\n\n"
+        "El árbol de paneles se basa en la implementación de paneles de PickleHik3/termux-launcher, "
+        "commit `9018c8be69a36ad3b8e7b1cabe5700363eb47a6d`, adaptada al selector de sesiones de Termux.\n\n"
         "El emulador deriva de Terminal Emulator for Android (Apache-2.0). El soporte de Kitty "
         "Graphics y la estela del cursor incluyen adaptaciones de kitty (GPL-3.0-only). "
         "Se conservan Sixel y el código de licencias correspondiente.\n")
