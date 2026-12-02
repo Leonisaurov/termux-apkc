@@ -490,10 +490,37 @@ public class TerminalPaneController {
             if (view.getCurrentSession() != session) view.attachSession(session);
             mPaneFrames.put(session, frame);
             mPaneViews.put(session, view);
+            refreshTerminalAfterLayout(view);
         } else if (frame.getParent() instanceof ViewGroup) {
             ((ViewGroup) frame.getParent()).removeView(frame);
         }
         return frame;
+    }
+
+    /**
+     * A shell can print its first prompt before a newly inflated pane has been attached and
+     * measured. In that order its onTextChanged callback has no view to invalidate yet. Once the
+     * pane has real bounds, size its PTY and repaint its current screen to pick up that output.
+     */
+    private void refreshTerminalAfterLayout(TerminalView view) {
+        Runnable refresh = () -> {
+            if (view.getWidth() <= 0 || view.getHeight() <= 0) return;
+            view.updateSize();
+            view.onScreenUpdated();
+        };
+        if (view.getWidth() > 0 && view.getHeight() > 0) {
+            view.post(refresh);
+            return;
+        }
+        View.OnLayoutChangeListener listener = new View.OnLayoutChangeListener() {
+            @Override public void onLayoutChange(View v, int left, int top, int right, int bottom,
+                                                int oldLeft, int oldTop, int oldRight, int oldBottom) {
+                if (right <= left || bottom <= top) return;
+                v.removeOnLayoutChangeListener(this);
+                refresh.run();
+            }
+        };
+        view.addOnLayoutChangeListener(listener);
     }
 
     private void detachPaneView(TerminalSession session) {

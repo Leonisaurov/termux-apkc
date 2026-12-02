@@ -140,6 +140,30 @@ jobs:
           cp build/app.apk "$apk"
           echo "path=$apk" >> "$GITHUB_OUTPUT"
 
+      - name: Test first and second sessions in Android emulator
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: |
+            adb install build/app.apk
+            sh scripts/android-emulator-smoke.sh
+        env:
+          ANDROID_SMOKE_ARTIFACT_DIR: ${{ runner.temp }}/termux-android-smoke
+
+      - name: Upload Android emulator diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-emulator-smoke-${{ github.run_number }}
+          path: ${{ runner.temp }}/termux-android-smoke
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Publish prerelease
         shell: bash
         env:
