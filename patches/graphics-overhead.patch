@@ -1,0 +1,134 @@
+--- a/com/termux/terminal/KittyGraphicsProtocol.java
++++ b/com/termux/terminal/KittyGraphicsProtocol.java
+@@ -95,6 +95,7 @@
+     private int streamBits;
+     private int streamUseful;
+     private boolean streamPadding;
++    private byte[] streamBatch;
+ 
+     /**
+      * Start a streamed direct transmission for one APC whose control data ended at ';'. Streaming
+@@ -159,6 +160,10 @@
+     boolean streamFeed(byte[] buffer, int offset, int length) {
+         if (!streamOpen) return false;
+         ByteArrayOutputStream data = streamUpload.data;
++        if (streamBatch == null) streamBatch = new byte[4096];
++        final byte[] batch = streamBatch;
++        int batchSize = 0;
++        int remaining = MAX_TRANSMITTED_BYTES - data.size();
+         int accumulator = streamAccumulator;
+         int bits = streamBits;
+         for (int i = offset; i < offset + length; i++) {
+@@ -179,14 +184,20 @@
+             streamUseful++;
+             if (bits >= 8) {
+                 bits -= 8;
+-                if (data.size() >= MAX_TRANSMITTED_BYTES) {
++                if (remaining == 0) {
+                     streamAccumulator = accumulator;
+                     streamBits = bits;
+                     return streamFail("ENOSPC:image exceeds transmission limit");
+                 }
+-                data.write((accumulator >> bits) & 0xff);
+-            }
+-        }
++                remaining--;
++                batch[batchSize++] = (byte) (accumulator >> bits);
++                if (batchSize == batch.length) {
++                    data.write(batch, 0, batchSize);
++                    batchSize = 0;
++                }
++            }
++        }
++        if (batchSize != 0) data.write(batch, 0, batchSize);
+         streamAccumulator = accumulator;
+         streamBits = bits;
+         return true;
+--- a/com/termux/terminal/ITermImage.java
++++ b/com/termux/terminal/ITermImage.java
+@@ -210,7 +210,7 @@
+                 if (colonIndex >= 0 && colonIndex + 1 < oscArgs.length()) {
+                     setState(ImageState.IMAGE_READING);
+                     try {
+-                        mEncodedImage.append(oscArgs.substring(colonIndex + 1));
++                        mEncodedImage.append(oscArgs, colonIndex + 1, oscArgs.length());
+                     } catch (Throwable t) {
+                         if (t instanceof OutOfMemoryError) System.gc();
+                         setStateFailed("Collecting singlepart image in osc argument string failed: " + t.getMessage());
+@@ -234,7 +234,7 @@
+         setState(ImageState.IMAGE_READING);
+         if (index < oscArgs.length()) {
+             try {
+-                mEncodedImage.append(oscArgs.substring(index));
++                mEncodedImage.append(oscArgs, index, oscArgs.length());
+             } catch (Throwable t) {
+                 if (t instanceof OutOfMemoryError) System.gc();
+                 setStateFailed("Collecting multipart image in osc argument string failed: " + t.getMessage());
+--- a/com/termux/terminal/TerminalBuffer.java
++++ b/com/termux/terminal/TerminalBuffer.java
+@@ -1169,6 +1169,16 @@
+         return r;
+     }
+ 
++    /** Resolve the bitmap and fill its source rectangle without allocating per cell. */
++    public Bitmap getBitmapCell(long style, Rect source) {
++        TerminalBitmap image = bitmaps.get(TextStyle.bitmapNum(style));
++        if (image == null || image.bitmap == null) return null;
++        int left = TextStyle.bitmapX(style) * image.cellWidth;
++        int top = TextStyle.bitmapY(style) * image.cellHeight;
++        source.set(left, top, left + image.cellWidth, top + image.cellHeight);
++        return image.bitmap;
++    }
++
+     public void sixelStart(int width, int height) {
+         terminalSixel = TerminalSixel.build(mClient, width, height);
+     }
+--- a/com/termux/view/TerminalRenderer.java
++++ b/com/termux/view/TerminalRenderer.java
+@@ -514,6 +514,7 @@
+      * same: the 508 measurements were 8.6 ms of a new pane's construction on Pong (2026-09-09).
+      */
+     private final float[][] mAsciiMeasures;
++    private final Rect mBitmapSource = new Rect();
+     private final RectF mSixelRect = new RectF();
+ 
+     /** Reused by the Unicode-placeholder image path so drawing a cell allocates nothing. */
+@@ -1491,7 +1492,7 @@
+                         lastRunSymbolVariations, false);
+                 }
+                 if (!imagesRecordedSeparately)
+-                    drawBitmapCell(canvas, mEmulator, codePoint, style, column, heightOffset,
++                    drawBitmapCell(canvas, mEmulator, style, column, heightOffset,
+                         horizontalOffset);
+                 column += 1;
+                 currentCharIndex += charsForCodePoint;
+@@ -2094,7 +2095,7 @@
+             if (TextStyle.isBitmap(style)) {
+                 previousPlaceholder = null;
+                 previousPlaceholderColumn = -2;
+-                drawBitmapCell(canvas, mEmulator, codePoint, style, column, heightOffset,
++                drawBitmapCell(canvas, mEmulator, style, column, heightOffset,
+                     horizontalOffset);
+                 column += 1;
+                 currentCharIndex += charsForCodePoint;
+@@ -2182,17 +2183,16 @@
+     }
+ 
+     /** Draw the sixel or legacy bitmap slice one image cell holds. */
+-    private void drawBitmapCell(Canvas canvas, TerminalEmulator mEmulator, int codePoint,
+-                                long style, int column, float heightOffset,
++    private void drawBitmapCell(Canvas canvas, TerminalEmulator mEmulator, long style, int column, float heightOffset,
+                                 float horizontalOffset) {
+         final TerminalBuffer screen = mEmulator.getScreen();
+-        final Bitmap bitmap = screen.getSixelBitmap(codePoint, style);
++        final Bitmap bitmap = screen.getBitmapCell(style, mBitmapSource);
+         if (bitmap == null) return;
+         final float left = horizontalOffset + column * mFontWidth;
+         final float top = heightOffset - mFontLineSpacing;
+         mSixelRect.set(left, top, left + mFontWidth, top + mFontLineSpacing);
+         // Filtered: the slice is scaled from the whole-pixel cell it was cut for to the real one.
+-        canvas.drawBitmap(bitmap, screen.getSixelRect(codePoint, style), mSixelRect, mKittyImagePaint);
++        canvas.drawBitmap(bitmap, mBitmapSource, mSixelRect, mKittyImagePaint);
+     }
+ 
+     /** Draw the image slice addressed by one placeholder cell, clipped to that cell. */

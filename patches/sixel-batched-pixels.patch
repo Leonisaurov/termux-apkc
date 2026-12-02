@@ -1,0 +1,108 @@
+--- a/com/termux/terminal/TerminalSixel.java
++++ b/com/termux/terminal/TerminalSixel.java
+@@ -2,6 +2,8 @@
+ 
+ import android.graphics.Bitmap;
+ 
++import java.util.Arrays;
++
+ public class TerminalSixel {
+ 
+     public static final String LOG_TAG = "TerminalSixel";
+@@ -24,6 +26,12 @@
+     protected final int[] mColorMap;
+     protected int mColor;
+ 
++    // A sixel band can be drawn in several color passes separated by '$'.
++    private int[] mBandPixels = new int[0];
++    private int mBandStride;
++    private int mBandWidth;
++    private boolean mBandDirty;
++
+     protected TerminalSixel(TerminalSessionClient client, Bitmap bitmap) {
+         mClient = client;
+         mBitmap = bitmap;
+@@ -46,6 +54,7 @@
+     }
+ 
+     public Bitmap getBitmap() {
++        flushBand();
+         return mBitmap;
+     }
+ 
+@@ -74,6 +83,14 @@
+         }
+ 
+         if (codePoint == '-') {
++            flushBand();
++            if (mBandWidth > 0) {
++                for (int row = 0; row < SIXEL__LINE_LEN; row++) {
++                    int start = row * mBandStride;
++                    Arrays.fill(mBandPixels, start, start + mBandWidth, 0);
++                }
++                mBandWidth = 0;
++            }
+             mCurX = 0;
+             mCurY += SIXEL__LINE_LEN;
+             return true;
+@@ -121,23 +138,51 @@
+                 mHeight = mCurY + SIXEL__LINE_LEN;
+             }
+ 
+-            while (repeat-- > 0) {
+-                for (int i = 0; i < SIXEL__LINE_LEN; i++) {
+-                    if ((b & (1 << i)) != 0) {
+-                        mBitmap.setPixel(mCurX, mCurY + i, mColor);
+-                    }
++            int endX = mCurX + repeat;
++            if (b != 0) {
++                if (endX > mBandStride && !growBand(mBitmap.getWidth())) {
++                    return false;
+                 }
+-
+-                mCurX += 1;
+-                if (mCurX > mWidth) {
+-                    mWidth = mCurX;
++                for (int mask = b; mask != 0; mask &= mask - 1) {
++                    int row = Integer.numberOfTrailingZeros(mask);
++                    int start = row * mBandStride + mCurX;
++                    Arrays.fill(mBandPixels, start, start + repeat, mColor);
+                 }
++                mBandWidth = Math.max(mBandWidth, endX);
++                mBandDirty = true;
+             }
++            mCurX = endX;
++            mWidth = Math.max(mWidth, mCurX);
+         }
+ 
+         return true;
+     }
+ 
++    private boolean growBand(int stride) {
++        final int[] pixels;
++        try {
++            pixels = new int[stride * SIXEL__LINE_LEN];
++        } catch (OutOfMemoryError e) {
++            Logger.logWarn(mClient, LOG_TAG, "Out of memory growing sixel band");
++            return false;
++        }
++        if (mBandWidth > 0) {
++            for (int row = 0; row < SIXEL__LINE_LEN; row++) {
++                System.arraycopy(mBandPixels, row * mBandStride, pixels, row * stride, mBandWidth);
++            }
++        }
++        mBandPixels = pixels;
++        mBandStride = stride;
++        return true;
++    }
++
++    private void flushBand() {
++        if (mBandDirty && mBitmap != null) {
++            mBitmap.setPixels(mBandPixels, 0, mBandStride, 0, mCurY, mBandWidth, SIXEL__LINE_LEN);
++            mBandDirty = false;
++        }
++    }
++
+     public boolean resize(int sixelWidth, int sixelHeight) {
+         if (mBitmap == null || sixelWidth < 1 || sixelHeight < 1) {
+             return false;

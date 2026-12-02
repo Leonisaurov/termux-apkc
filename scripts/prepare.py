@@ -664,6 +664,8 @@ def main() -> int:
     for module, _package in MODULES:
         source_project = terminal_upstream if module in ("terminal-emulator", "terminal-view") else upstream
         copy_tree(source_project / module / "src/main/java", ROOT / "src", overwrite=True)
+    run(["git", "apply", "--directory=src", str(ROOT / "patches/sixel-batched-pixels.patch"),
+         str(ROOT / "patches/graphics-overhead.patch")], cwd=ROOT)
     copy_tree(upstream / "app/src/main/res", ROOT / "res")
     for module, _package in MODULES:
         copy_tree(upstream / module / "src/main/assets", ROOT / "assets")

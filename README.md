@@ -24,7 +24,9 @@ sh scripts/build.sh
 
 El script descarga y comprueba los SHA-256 de los cuatro ZIP bootstrap del variant `pacman-android-7`, compila los `.so` para arm64-v8a, armeabi-v7a, x86_64 y x86, sincroniza las dependencias y genera `build/app.apk`. Este variant requiere Android 7 (API 24) o posterior. Puedes indicar las rutas con las variables `APKC`, `APKC_DEPS` y `NDK_BUILD`.
 
-El APK combina Termux `v0.119.0-beta.3` con el motor de terminal del proyecto Termux Launcher fijado en `UPSTREAMS.lock`. Conserva Sixel e incorpora Kitty Graphics Protocol; `kitten icat` usa transferencia por archivo en Android. Kitty shared memory (`t=s`) no está disponible en Android. El motor nuevo incluye soporte de imágenes animadas, pero reproducción de vídeo depende del emisor, su método de transporte y el consumo de memoria del dispositivo.
+El APK combina Termux `v0.119.0-beta.3` con el motor de terminal del proyecto Termux Launcher fijado en `UPSTREAMS.lock`. Este motor admite Sixel, imágenes inline de iTerm2 (`OSC 1337`, también multipart) y Kitty Graphics Protocol.
+
+El decodificador Sixel escribe el bitmap por bandas de seis filas, agrupando todas las pasadas de color de cada banda. Sixel e iTerm2 reutilizan el rectángulo de origen al dibujar cada celda. Kitty admite imágenes animadas, escribe por bloques los bytes de las transmisiones directas y decodifica los bitmaps fuera del hilo de la terminal. En Android, para mostrar un archivo local con Kitty se puede usar `kitten icat --transfer-mode=file foto.png`. El modo de memoria compartida de Kitty (`t=s`) no está disponible. La fluidez del vídeo depende del emisor, la resolución, el transporte y el dispositivo.
 
 En `~/.termux/termux.properties` se pueden definir, por ejemplo:
 
