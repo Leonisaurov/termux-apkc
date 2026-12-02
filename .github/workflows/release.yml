@@ -54,6 +54,13 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Cache Maven artifacts
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('UPSTREAMS.lock', 'deps.lock.json') }}
+          restore-keys: maven-${{ runner.os }}-
+
       - name: Set up Go
         uses: actions/setup-go@v7
         with:
@@ -103,8 +110,31 @@ jobs:
           git -C "$RUNNER_TEMP/apkc-deps" checkout --detach "$APKC_DEPS_COMMIT"
           python3 scripts/patch_apkc_deps.py "$RUNNER_TEMP/apkc-deps/apkc-deps"
           cat > "$RUNNER_TEMP/apkc-deps-wrapper" <<'EOF'
-          #!/usr/bin/env sh
-          exec python3 "$RUNNER_TEMP/apkc-deps/apkc-deps" "$@"
+          #!/usr/bin/env bash
+          set -u
+          attempt=1
+          log_file="$RUNNER_TEMP/apkc-deps-sync.log"
+          while [ "$attempt" -le 4 ]; do
+            python3 "$RUNNER_TEMP/apkc-deps/apkc-deps" "$@" 2>&1 | tee "$log_file"
+            status=${PIPESTATUS[0]}
+            rate_limited=false
+            if grep -Eqi 'HTTP 429|Too Many Requests' "$log_file"; then
+              rate_limited=true
+              if [ "$status" -eq 0 ]; then status=75; fi
+            fi
+            if [ "$status" -eq 0 ] && [ "$rate_limited" = false ]; then
+              rm -f "$log_file"
+              exit 0
+            fi
+            if [ "$attempt" -eq 4 ]; then
+              rm -f "$log_file"
+              exit "$status"
+            fi
+            delay=$((attempt * 30))
+            echo "apkc-deps failed (attempt $attempt/4); retrying in ${delay}s" >&2
+            sleep "$delay"
+            attempt=$((attempt + 1))
+          done
           EOF
           chmod +x "$RUNNER_TEMP/apkc-deps-wrapper"
           echo "APKC_DEPS=$RUNNER_TEMP/apkc-deps-wrapper" >> "$GITHUB_ENV"
