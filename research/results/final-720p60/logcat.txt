@@ -1,0 +1,1283 @@
+--------- beginning of main
+12-03 02:12:36.377 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:12:36.379 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:12:36.400  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.03478197]
+12-03 02:12:36.401  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.023383262]
+12-03 02:12:36.401  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.83287734]
+12-03 02:12:36.401  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 0.75573 msecs
+12-03 02:12:36.403  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 1.429896 msecs
+12-03 02:12:36.404  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 1.085417 msecs
+--------- beginning of system
+12-03 02:12:36.549  1225  2459 I Pageboost: Launcher App Execution
+12-03 02:12:36.556   722   722 E android.hardware.atrace@1.0-service: Failed to enable tracing on: /sys/kernel/debug/tracing/events/mdss/enable
+12-03 02:12:36.557   722   722 E android.hardware.atrace@1.0-service: Failed to enable tracing on: /sys/kernel/debug/tracing/events/mali_systrace/enable
+12-03 02:12:36.647   626   626 I lmkd    : cached 0, sandbox(not0) 3
+12-03 02:12:36.651  1225  3531 D FreecessController: UFZ : com.facebook.stella(12101)
+12-03 02:12:36.652  1225  2337 I ChimeraAggressivePolicyHandler: executePolicy() - triggerSource: TRIGGER_SOURCE_LMKD
+12-03 02:12:36.653  1225  2337 I ChimeraAggressivePolicyHandler: available memory: 1916200, free memory target: 1126400, quit chimera
+12-03 02:12:36.653   626   626 I lmkd    : Reclaim 'com.facebook.stella' (12101), uid 10538, oom_score_adj 985, state 19 to free 110552kB rss, 29828kB swap; reason: low watermark is breached and swap is low (1611488kB < 1677720kB)
+12-03 02:12:36.653  1225  3550 W LocationManagerService: onFreezeStateChanged, uid[10538]=false
+12-03 02:12:36.654  1225  3531 D FreecessController: UFZ : com.facebook.stella(0), reason: Signal
+12-03 02:12:36.654  1225  3531 D FreecessController: com.facebook.stella(state: Initial -> Freezeable, Reason: Signal)
+12-03 02:12:36.655  1225  3550 I PowerManagerService: [PWL] SetWakeLockEnableDisable uid = 10538 , disable= false
+12-03 02:12:36.655  1225  3550 I PowerManagerService: [PWL] can not change uid =  10538
+12-03 02:12:36.682  1225  2289 D ConnectivityService: releasing NetworkRequest [ REQUEST id=11469, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10538 RequestorUid: 10538 RequestorPkg: com.facebook.stella UnderlyingNetworks: Null] ] (release request)
+12-03 02:12:36.682  1225  2289 D ConnectivityService:  Removing from current network [103 WIFI], leaving 186 requests.
+12-03 02:12:36.682  1225  4935 I ActivityManager: Process com.facebook.stella (pid 12101) has died: cch+85 CEM (166,1821)
+12-03 02:12:36.682  1225  1673 I libprocessgroup: Successfully killed process cgroup uid 10538 pid 12101 in 0ms
+12-03 02:12:36.682  1225  2289 D ConnectivityService: releasing NetworkRequest [ REQUEST id=11467, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10538 RequestorUid: 10538 RequestorPkg: com.facebook.stella UnderlyingNetworks: Null] ] (release request)
+12-03 02:12:36.682  1225  2289 D ConnectivityService:  Removing from current network [103 WIFI], leaving 183 requests.
+12-03 02:12:36.683   916   916 I Zygote  : Process 12101 exited due to signal 9 (Killed)
+12-03 02:12:36.694 28897 28897 I SCS@AiSearch user 0: (SearchProvider) onTrimMemory(): 80
+12-03 02:12:36.699 11645 12062 W [ACDC]ACDCSecureRegistrarDelegate: Remote process died, clearing cached service
+12-03 02:12:36.699 11645 11931 W [ACDC]ACDCSecureRegistrarDelegate: Remote process died, clearing cached service
+12-03 02:12:36.813  1225  4205 D SemWifiUsabilityStatsMonitor: onWifiUsabilityStats - seqNum 22525, isSameBssidAndFreq true
+12-03 02:12:36.814  1225  2348 I SemWifiLinkQualityMonitor: Link Qos Query: 0.008 ms / 1037.594 Mbps (1200 / 0.001 / 1.000)
+12-03 02:12:36.848   696   696 D io_stats: !@ 179,0 r 19179 880718 w 397 56553 d 0 0 f 0 0 iot 47916 0 th 0 0 0 pt 0 inp 0 0 91542.394
+12-03 02:12:36.849   696   696 D io_stats: !@   8,0 r 51852712 875695160 w 6985463 88662608 d 4080086 73658924 f 0 0 iot 7005132 0 th 0 0 0 pt 0 inp 0 6 91542.394
+12-03 02:12:36.875  1225  2346 I SemWifiServiceDetector: Traff. tracking stopped
+12-03 02:12:37.280  1032 13134 I HYPER-HAL: [ResourceManager.cpp]removeResource(): [CPUMaxFreq] RemoveResource Request ID : 11628267
+12-03 02:12:37.281  1032 13134 I HYPER-HAL: [RequestManager.cpp]releaseLocked(): Released ID : 11628267
+12-03 02:12:37.380 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:12:37.381 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:12:37.387  1225  4935 D InputDispatcher: Inject key (13207/2000): action=0, f=0x0, d=-1, time=91542932634452
+12-03 02:12:37.387  1225  4935 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:37.387  1225  2242 D PowerManagerService: [api] userActivityFromNative :  (event: 1 flags: 0 displayId: 0) eventTime = 91542932
+12-03 02:12:37.388  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:37.392 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: setInTouchMode(false), android.view.ViewRootImpl.checkForLeavingTouchModeAndConsume:9383 android.view.ViewRootImpl.-$$Nest$mcheckForLeavingTouchModeAndConsume:0 android.view.ViewRootImpl$EarlyPostImeInputStage.processKeyEvent:7707 android.view.ViewRootImpl$EarlyPostImeInputStage.onProcess:7691 android.view.ViewRootImpl$InputStage.deliver:7213 android.view.ViewRootImpl$InputStage.onDeliverToNext:7270 android.view.ViewRootImpl$InputStage.forward:7236 android.view.ViewRootImpl$AsyncInputStage.forward:7467 android.view.ViewRootImpl$ImeInputStage.onFinishedInputEvent:7676 android.view.inputmethod.InputMethodManager$PendingEvent.run:3897 
+12-03 02:12:37.393 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:37.393  1225  3027 D InputDispatcher: Touch mode switch rejected, caller (pid=0, uid=10774) doesn't own the focused window nor none of the previously interacted window
+12-03 02:12:37.394  1225  4935 D InputDispatcher: Inject key (13207/2000): action=1, f=0x0, d=-1, time=91542932634452
+12-03 02:12:37.394  1225  4935 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:37.396  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:37.396 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:37.397  1225  4935 D InputDispatcher: Inject key (13207/2000): action=0, f=0x0, d=-1, time=91542932634452
+12-03 02:12:37.397  1225  4935 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:37.398  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:37.398 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:37.400  1225  4935 D InputDispatcher: Inject key (13207/2000): action=1, f=0x0, d=-1, time=91542932634452
+12-03 02:12:37.400  1225  4935 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:37.401  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:37.401 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:37.402  1225  4935 D InputDispatcher: Inject key (13207/2000): action=0, f=0x0, d=-1, time=91542932634452
+12-03 02:12:37.402  1225  4935 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:37.402  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:37.403 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:37.403  1225  4935 D InputDispatcher: Inject key (13207/2000): action=1, f=0x0, d=-1, time=91542932634452
+12-03 02:12:37.403  1225  4935 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:37.406  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:37.408 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:37.410  1225  4935 D InputDispatcher: Inject key (13207/2000): action=0, f=0x0, d=-1, time=91542932634452
+12-03 02:12:37.410  1225  4935 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:37.410  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:37.411 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:37.411  1225  4935 D InputDispatcher: Inject key (13207/2000): action=1, f=0x0, d=-1, time=91542932634452
+12-03 02:12:37.411  1225  4935 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:37.412  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:37.412 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:37.414 26476 12635 I NetworkScheduler.Stats: (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+12-03 02:12:37.422 26476 12635 I NetworkScheduler.Stats: (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+12-03 02:12:37.451  1225  1631 E Watchdog: !@Sync: 3049 heap: 164 / 168 FD: 1134 [2026-12-03 02:12:37.450]
+12-03 02:12:37.463  1225  4991 D InputDispatcher: Inject key (13217/2000): action=0, f=0x0, d=-1, time=91543009000000
+12-03 02:12:37.463  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:37.464  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:37.464 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:37.465  1225  4991 D InputDispatcher: Inject key (13217/2000): action=1, f=0x0, d=-1, time=91543009000000
+12-03 02:12:37.465  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:37.466  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:37.466 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:37.657  1225  1592 W WindowManager: Unable to start animation, surface is null or no children.
+12-03 02:12:37.766  1024  1024 I android.hardware.health@2.1-service-samsung: updateLrpSysfs: write: 322
+12-03 02:12:38.068  1225  1653 I AppOps  : commitUidPendingStateLocked() :: UID - 10774, 200 > 200, 15 > 15
+12-03 02:12:38.382 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:12:38.383 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:12:38.510  2590  3247 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 33 up
+12-03 02:12:38.536  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.536  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.536  1225  2242 D PowerManagerService: [api] userActivityFromNative :  (event: 1 flags: 0 displayId: 0) eventTime = 91544081
+12-03 02:12:38.537  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.539 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.540  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.540  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.540  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.541 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.541  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.542  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.542  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.543 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.544  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.544  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.544  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.545 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.545  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.546  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.546  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.547 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.548  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.548  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.548  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.549 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.549  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.549  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.550  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.550 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.551  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.551  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.552  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.553 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.553  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.553  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.554  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.555 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.555  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.555  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.556  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.557 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.557  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.557  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.558  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.560 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.561  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.561  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.562  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.562 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.563  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.563  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.563  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.564 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.565  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.565  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.565  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.566 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.566  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.566  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.567  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.567 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.568  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.568  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.568  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.569 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.569  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.569  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.570  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.571 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.571  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.571  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.572  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.572 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.573  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.573  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.573  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.574 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.576  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.576  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.576  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.577 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.578  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.578  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.578  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.579 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.580  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.580  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.581  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.582 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.582  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.582  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.583  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.583 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.584  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.584  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.584  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.585 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.585  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.586  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.586  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.587 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.588  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.588  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.588  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.589 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.589  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.589  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.589  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x41, d=0, 'f6eb191'
+12-03 02:12:38.590 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.591  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.591  1225  4991 D SingleKeyGesture: reset counter=0 mActiveRule=null Callers(5)=com.android.server.policy.SingleKeyGestureDetector.interceptKeyDown:453 com.android.server.policy.SingleKeyGestureDetector.interceptKey:399 com.android.server.policy.PhoneWindowManager.handleKeyGesture:5034 com.android.server.policy.PhoneWindowManager.interceptKeyBeforeQueueing:4564 com.android.server.wm.InputManagerCallback.interceptKeyBeforeQueueing:156 
+12-03 02:12:38.592  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.592  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x41, d=0, 'f6eb191'
+12-03 02:12:38.595 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.596  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.596  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.596  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x41, d=0, 'f6eb191'
+12-03 02:12:38.597 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.598  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.598  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.598  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.599 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.599  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.599  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.600  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.601 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.601  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.601  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.602  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.602 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.602  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.603  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.603  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.603 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.604  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.604  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.604  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.604 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.605  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.605  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.605  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.605 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.606  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.606  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.606  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.607 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.609  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.609  1106  1181 I VSyncReactor: Current= 60, TransitioningTo= 0, hwcPeriod= 60, Distance= 0
+12-03 02:12:38.609  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.610  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.611 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.612  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.612  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.612  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.613 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.614  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.614  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.615  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.615 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.616  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.616  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.616  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.617 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.617  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.617  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.618  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.619 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.619  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.619  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.620  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.620 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.620  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.620  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.621  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.621 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.622  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.622  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.623  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.623 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.624  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.624  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.624  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.627 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.627  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.627  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.628  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.629 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.629  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.629  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.630  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.630 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.631  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.631  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.631  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.632 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.632  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.632  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.633  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.633 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.634  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.634  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.634  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.635 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.635  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.635  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.636  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.636 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.637  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.637  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.637  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.637 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.638  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.638  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.638  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.639 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.639  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.639  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.640  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.640 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.642  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.642  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.643  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.644 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.644  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.644  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.645  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.645 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.646  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.646  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.647  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.648 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.648  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.648  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.649  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.649 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.649  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.649  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.650  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.650 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.651  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.651  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.651  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.652 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.652  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.652  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.653  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.653 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.653  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.653  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.654  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.654 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.655  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.655  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.655  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.656 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.656  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.656  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.656  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.657 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.657  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.657  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.658  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.660 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.661  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.661  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.662  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.663 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.663  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.664  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.664  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.664 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.665  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.665  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.665  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.666 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.666  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.666  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.666  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.667 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.667  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.667  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.668  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.668 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.668  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.668  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.669  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.669 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.669  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.669  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.670  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.670 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.670  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.670  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.671  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.671 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.671  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.672  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.672  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.672 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.672  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.673  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.673  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.673 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.674  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.674  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.675  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.677 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.677  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.677  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.678  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.679 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.680  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.680  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.680  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.681 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.681  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.681  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.681  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.682 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.682  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.683  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.683  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.683 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.683  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.684  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.684  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.684 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.685  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.685  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.685  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.685 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.685  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.686  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.686  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.686 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.686  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.687  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.687  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.687 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.687  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.687  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.688  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.688 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.688  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.688  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.689  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.689 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.689  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.689  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.690  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.690 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.690  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.691  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.691  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.693 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.693  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.693  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.693  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.695 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.696  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.696  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.696  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.697 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.697  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.697  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.697  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.697 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.698  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.698  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.698  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.698 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.699  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.699  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.699  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.699 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.700  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.700  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.700  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.701 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.701  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.701  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.701  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.702 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.702  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.702  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.702  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.703 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.703  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.703  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.703  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.704 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.704  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.704  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.704  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.705 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.705  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.705  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.705  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.705 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.706  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.706  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.706  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.707 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.707  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.707  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.707  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.709 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.709  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.709  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.710  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.712 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.712  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.713  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.713  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.714 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.714  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.714  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.715  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.715 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.715  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.715  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.715  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.716 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.716  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.716  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.716  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.717 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.717  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.717  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.717  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.718 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.718  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.718  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.718  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.719 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.719  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.719  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.719  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.719 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.720  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.720  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.720  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.721 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.721  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.721  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.721  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.722 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.722  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.722  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.722  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.723 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.723  1225  4991 D InputDispatcher: Inject key (13225/2000): action=0, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.723  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.723  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.723 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.724  1225  4991 D InputDispatcher: Inject key (13225/2000): action=1, f=0x0, d=-1, time=91544081559608
+12-03 02:12:38.724  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.724  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.724 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.725  1029 31091 I sensors-hal: handle_sns_std_sensor_event:276, [SSC_LIGHT] P: 0(0),m:0,a:0,b:0,c:0,d:0,ag:0,dg:0,it:1824,br:17
+12-03 02:12:38.777  1225  4991 D InputDispatcher: Inject key (13230/2000): action=0, f=0x0, d=-1, time=91544323000000
+12-03 02:12:38.777  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.778  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x0 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.779 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:38.780  1225  4991 D InputDispatcher: Inject key (13230/2000): action=1, f=0x0, d=-1, time=91544323000000
+12-03 02:12:38.780  1225  4991 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:38.780  1225  2242 I InputDispatcher: Delivering key to (13135): action: 0x1 (0), f=0x0, m=0x0, d=0, 'f6eb191'
+12-03 02:12:38.781 13135 13135 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:38.849   696   696 D io_stats: !@   8,0 r 51852816 875696684 w 6985583 88664388 d 4088261 73692096 f 0 0 iot 7005852 0 th 0 0 0 pt 0 inp 0 0 91544.395
+12-03 02:12:38.859 13135 13238 D TermuxTsSecure: accept seq=1 bytes=2764808
+12-03 02:12:38.877 13135 13238 D TermuxTsSecure: accept seq=2 bytes=2764808
+12-03 02:12:38.880 13135 13135 D TermuxTsSecure: ack ok seq=1
+12-03 02:12:38.892 13135 13238 D TermuxTsSecure: accept seq=3 bytes=2764808
+12-03 02:12:38.897 13135 13135 D TermuxTsSecure: ack ok seq=2
+12-03 02:12:38.909 13135 13238 D TermuxTsSecure: accept seq=4 bytes=2764808
+12-03 02:12:38.914 13135 13135 D TermuxTsSecure: ack ok seq=3
+12-03 02:12:38.926 13135 13238 D TermuxTsSecure: accept seq=5 bytes=2764808
+12-03 02:12:38.931 13135 13135 D TermuxTsSecure: ack ok seq=4
+12-03 02:12:38.944 13135 13238 D TermuxTsSecure: accept seq=6 bytes=2764808
+12-03 02:12:38.948 13135 13135 D TermuxTsSecure: ack ok seq=5
+12-03 02:12:38.962 13135 13238 D TermuxTsSecure: accept seq=7 bytes=2764808
+12-03 02:12:38.965 13135 13135 D TermuxTsSecure: ack ok seq=6
+12-03 02:12:38.971 13135 13158 D OpenGLRenderer: setSurface called with nullptr
+12-03 02:12:38.979 13135 13238 D TermuxTsSecure: accept seq=8 bytes=2764808
+12-03 02:12:38.982 13135 13135 D TermuxTsSecure: ack ok seq=7
+12-03 02:12:38.991 13135 13238 D TermuxTsSecure: accept seq=9 bytes=2764808
+12-03 02:12:38.998 13135 13135 D TermuxTsSecure: ack ok seq=9
+12-03 02:12:39.007 13135 13238 D TermuxTsSecure: accept seq=10 bytes=2764808
+12-03 02:12:39.016 13135 13135 D TermuxTsSecure: ack ok seq=10
+12-03 02:12:39.024 13135 13238 D TermuxTsSecure: accept seq=11 bytes=2764808
+12-03 02:12:39.027  1029 31120 I sensors-hal: handle_sns_client_event:252, auto_rotation_debug_2 mode,255, type,1,0 acc,-0.199,0.249,9.665, ar,0, ver,10
+12-03 02:12:39.033 13135 13135 D TermuxTsSecure: ack ok seq=11
+12-03 02:12:39.040 13135 13238 D TermuxTsSecure: accept seq=12 bytes=2764808
+12-03 02:12:39.049 13135 13135 D TermuxTsSecure: ack ok seq=12
+12-03 02:12:39.057 13135 13238 D TermuxTsSecure: accept seq=13 bytes=2764808
+12-03 02:12:39.067 13135 13135 D TermuxTsSecure: ack ok seq=13
+12-03 02:12:39.075 13135 13238 D TermuxTsSecure: accept seq=14 bytes=2764808
+12-03 02:12:39.083 13135 13135 D TermuxTsSecure: ack ok seq=14
+12-03 02:12:39.090 13135 13238 D TermuxTsSecure: accept seq=15 bytes=2764808
+12-03 02:12:39.100 13135 13135 D TermuxTsSecure: ack ok seq=15
+12-03 02:12:39.105 13135 13239 D TermuxTsSecure: coalesced ack seq=8
+12-03 02:12:39.111 13135 13238 D TermuxTsSecure: accept seq=16 bytes=2764808
+12-03 02:12:39.126 13135 13238 D TermuxTsSecure: accept seq=17 bytes=2764808
+12-03 02:12:39.134 13135 13135 D TermuxTsSecure: ack ok seq=17
+12-03 02:12:39.140 13135 13238 D TermuxTsSecure: accept seq=18 bytes=2764808
+12-03 02:12:39.151 13135 13135 D TermuxTsSecure: ack ok seq=18
+12-03 02:12:39.158 13135 13238 D TermuxTsSecure: accept seq=19 bytes=2764808
+12-03 02:12:39.169 13135 13135 D TermuxTsSecure: ack ok seq=19
+12-03 02:12:39.176 13135 13238 D TermuxTsSecure: accept seq=20 bytes=2764808
+12-03 02:12:39.184 13135 13135 D TermuxTsSecure: ack ok seq=20
+12-03 02:12:39.205 13135 13238 D TermuxTsSecure: accept seq=21 bytes=2764808
+12-03 02:12:39.217 13135 13238 D TermuxTsSecure: accept seq=22 bytes=2764808
+12-03 02:12:39.219 13135 13135 D TermuxTsSecure: ack ok seq=21
+12-03 02:12:39.238 13135 13238 D TermuxTsSecure: accept seq=23 bytes=2764808
+12-03 02:12:39.244 13135 13239 D TermuxTsSecure: coalesced ack seq=16
+12-03 02:12:39.249 13135 13238 D TermuxTsSecure: accept seq=24 bytes=2764808
+12-03 02:12:39.252 13135 13135 D TermuxTsSecure: ack ok seq=23
+12-03 02:12:39.271 13135 13238 D TermuxTsSecure: accept seq=25 bytes=2764808
+12-03 02:12:39.282 13135 13238 D TermuxTsSecure: accept seq=26 bytes=2764808
+12-03 02:12:39.288 13135 13135 D TermuxTsSecure: ack ok seq=25
+12-03 02:12:39.306 13135 13238 D TermuxTsSecure: accept seq=27 bytes=2764808
+12-03 02:12:39.314 13135 13238 D TermuxTsSecure: accept seq=28 bytes=2764808
+12-03 02:12:39.320 13135 13135 D TermuxTsSecure: ack ok seq=27
+12-03 02:12:39.337 13135 13135 D TermuxTsSecure: ack ok seq=28
+12-03 02:12:39.344 13135 13238 D TermuxTsSecure: accept seq=29 bytes=2764808
+12-03 02:12:39.351 13135 13239 D TermuxTsSecure: coalesced ack seq=22
+12-03 02:12:39.357 13135 13238 D TermuxTsSecure: accept seq=30 bytes=2764808
+12-03 02:12:39.371 13135 13135 D TermuxTsSecure: ack ok seq=29
+12-03 02:12:39.374 13135 13238 D TermuxTsSecure: accept seq=31 bytes=2764808
+12-03 02:12:39.376 13135 13239 D TermuxTsSecure: coalesced ack seq=24
+12-03 02:12:39.385 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:12:39.386 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:12:39.388 13135 13135 D TermuxTsSecure: ack ok seq=30
+12-03 02:12:39.391 13135 13238 D TermuxTsSecure: accept seq=32 bytes=2764808
+12-03 02:12:39.405 13135 13135 D TermuxTsSecure: ack ok seq=31
+12-03 02:12:39.408 13135 13238 D TermuxTsSecure: accept seq=33 bytes=2764808
+12-03 02:12:39.411 13135 13239 D TermuxTsSecure: coalesced ack seq=26
+12-03 02:12:39.422 13135 13135 D TermuxTsSecure: ack ok seq=32
+12-03 02:12:39.425 13135 13238 D TermuxTsSecure: accept seq=34 bytes=2764808
+12-03 02:12:39.433 13135 13238 D TermuxTsSecure: accept seq=35 bytes=2764808
+12-03 02:12:39.439 13135 13135 D TermuxTsSecure: ack ok seq=33
+12-03 02:12:39.455 13135 13135 D TermuxTsSecure: ack ok seq=34
+12-03 02:12:39.458 13135 13238 D TermuxTsSecure: accept seq=36 bytes=2764808
+12-03 02:12:39.466 13135 13238 D TermuxTsSecure: accept seq=37 bytes=2764808
+12-03 02:12:39.473 13135 13135 D TermuxTsSecure: ack ok seq=35
+12-03 02:12:39.477  1225  1784 E MARsVersionManager: Package name: com.sec.android.app.shealth cannot be found.android.content.pm.PackageManager$NameNotFoundException: com.sec.android.app.shealth
+12-03 02:12:39.490 13135 13135 D TermuxTsSecure: ack ok seq=36
+12-03 02:12:39.493 13135 13238 D TermuxTsSecure: accept seq=38 bytes=2764808
+12-03 02:12:39.501 13135 13238 D TermuxTsSecure: accept seq=39 bytes=2764808
+12-03 02:12:39.507 13135 13135 D TermuxTsSecure: ack ok seq=37
+12-03 02:12:39.510 13135 13238 D TermuxTsSecure: accept seq=40 bytes=2764808
+12-03 02:12:39.523 13135 13135 D TermuxTsSecure: ack ok seq=38
+12-03 02:12:39.526 13135 13238 D TermuxTsSecure: accept seq=41 bytes=2764808
+12-03 02:12:39.540 13135 13135 D TermuxTsSecure: ack ok seq=40
+12-03 02:12:39.543 13135 13238 D TermuxTsSecure: accept seq=42 bytes=2764808
+12-03 02:12:39.557 13135 13135 D TermuxTsSecure: ack ok seq=41
+12-03 02:12:39.561 13135 13238 D TermuxTsSecure: accept seq=43 bytes=2764808
+12-03 02:12:39.574 13135 13135 D TermuxTsSecure: ack ok seq=42
+12-03 02:12:39.577 13135 13238 D TermuxTsSecure: accept seq=44 bytes=2764808
+12-03 02:12:39.592 13135 13135 D TermuxTsSecure: ack ok seq=43
+12-03 02:12:39.595 13135 13238 D TermuxTsSecure: accept seq=45 bytes=2764808
+12-03 02:12:39.608 13135 13135 D TermuxTsSecure: ack ok seq=44
+12-03 02:12:39.611 13135 13238 D TermuxTsSecure: accept seq=46 bytes=2764808
+12-03 02:12:39.625 13135 13135 D TermuxTsSecure: ack ok seq=45
+12-03 02:12:39.627 13135 13239 D TermuxTsSecure: coalesced ack seq=39
+12-03 02:12:39.642 13135 13135 D TermuxTsSecure: ack ok seq=46
+12-03 02:12:39.646 13135 13238 D TermuxTsSecure: accept seq=47 bytes=2764808
+12-03 02:12:39.656 13135 13238 D TermuxTsSecure: accept seq=48 bytes=2764808
+12-03 02:12:39.665 13135 13238 D TermuxTsSecure: accept seq=49 bytes=2764808
+12-03 02:12:39.676 13135 13135 D TermuxTsSecure: ack ok seq=47
+12-03 02:12:39.679 13135 13238 D TermuxTsSecure: accept seq=50 bytes=2764808
+12-03 02:12:39.693 13135 13135 D TermuxTsSecure: ack ok seq=49
+12-03 02:12:39.696 13135 13238 D TermuxTsSecure: accept seq=51 bytes=2764808
+12-03 02:12:39.710 13135 13135 D TermuxTsSecure: ack ok seq=50
+12-03 02:12:39.713 13135 13238 D TermuxTsSecure: accept seq=52 bytes=2764808
+12-03 02:12:39.727 13135 13135 D TermuxTsSecure: ack ok seq=51
+12-03 02:12:39.730 13135 13238 D TermuxTsSecure: accept seq=53 bytes=2764808
+12-03 02:12:39.744 13135 13135 D TermuxTsSecure: ack ok seq=52
+12-03 02:12:39.749 13135 13238 D TermuxTsSecure: accept seq=54 bytes=2764808
+12-03 02:12:39.760 13135 13135 D TermuxTsSecure: ack ok seq=53
+12-03 02:12:39.764 13135 13238 D TermuxTsSecure: accept seq=55 bytes=2764808
+12-03 02:12:39.777 13135 13135 D TermuxTsSecure: ack ok seq=54
+12-03 02:12:39.783 13135 13239 D TermuxTsSecure: coalesced ack seq=48
+12-03 02:12:39.794 13135 13135 D TermuxTsSecure: ack ok seq=55
+12-03 02:12:39.799 13135 13238 D TermuxTsSecure: accept seq=56 bytes=2764808
+12-03 02:12:39.809 13135 13238 D TermuxTsSecure: accept seq=57 bytes=2764808
+12-03 02:12:39.810  2496  2595 D MobileStatusTracker(0/1): onSignalStrengthsChanged level=4, vendorLevel=5
+12-03 02:12:39.812  2496  2595 D MobileSignalController(0/1): notifyListener: enabled=true, connected=true, dataConnected=false, networkType=LTE (LTE_TMO), emergencyOnly=false, roaming=false, isDefault=false, dataActivity=, level=5, ca=false, mmWave=false, disabledDataIcon=false, simCard=ETC
+12-03 02:12:39.812  2496  2595 D NetworkController: SignalStrength from intent slotId=0
+12-03 02:12:39.820 13135 13238 D TermuxTsSecure: accept seq=58 bytes=2764808
+12-03 02:12:39.829 13135 13135 D TermuxTsSecure: ack ok seq=56
+12-03 02:12:39.834 13135 13238 D TermuxTsSecure: accept seq=59 bytes=2764808
+12-03 02:12:39.841  1225  4205 D SemWifiUsabilityStatsMonitor: onWifiUsabilityStats - seqNum 22526, isSameBssidAndFreq true
+12-03 02:12:39.842  1225  2348 I SemWifiLinkQualityMonitor: Link Qos Query: 0.008 ms / 941.363 Mbps (1080 / 0.001 / 1.000)
+12-03 02:12:39.845 13135 13135 D TermuxTsSecure: ack ok seq=58
+12-03 02:12:39.848 13135 13238 D TermuxTsSecure: accept seq=60 bytes=2764808
+12-03 02:12:39.862 13135 13135 D TermuxTsSecure: ack ok seq=59
+12-03 02:12:39.866 13135 13238 D TermuxTsSecure: accept seq=61 bytes=2764808
+12-03 02:12:39.879 13135 13135 D TermuxTsSecure: ack ok seq=60
+12-03 02:12:39.882 13135 13238 D TermuxTsSecure: accept seq=62 bytes=2764808
+12-03 02:12:39.896 13135 13135 D TermuxTsSecure: ack ok seq=61
+12-03 02:12:39.901 13135 13238 D TermuxTsSecure: accept seq=63 bytes=2764808
+12-03 02:12:39.913 13135 13135 D TermuxTsSecure: ack ok seq=62
+12-03 02:12:39.916 13135 13238 D TermuxTsSecure: accept seq=64 bytes=2764808
+12-03 02:12:39.930 13135 13135 D TermuxTsSecure: ack ok seq=63
+12-03 02:12:39.939 13135 13239 D TermuxTsSecure: coalesced ack seq=57
+12-03 02:12:39.947 13135 13135 D TermuxTsSecure: ack ok seq=64
+12-03 02:12:39.951 13135 13238 D TermuxTsSecure: accept seq=65 bytes=2764808
+12-03 02:12:39.960 13135 13238 D TermuxTsSecure: accept seq=66 bytes=2764808
+12-03 02:12:39.969 13135 13238 D TermuxTsSecure: accept seq=67 bytes=2764808
+12-03 02:12:39.981 13135 13135 D TermuxTsSecure: ack ok seq=65
+12-03 02:12:39.985 13135 13238 D TermuxTsSecure: accept seq=68 bytes=2764808
+12-03 02:12:39.998 13135 13135 D TermuxTsSecure: ack ok seq=67
+12-03 02:12:40.001 13135 13238 D TermuxTsSecure: accept seq=69 bytes=2764808
+12-03 02:12:40.015 13135 13135 D TermuxTsSecure: ack ok seq=68
+12-03 02:12:40.018 13135 13238 D TermuxTsSecure: accept seq=70 bytes=2764808
+12-03 02:12:40.031 13135 13135 D TermuxTsSecure: ack ok seq=69
+12-03 02:12:40.035 13135 13238 D TermuxTsSecure: accept seq=71 bytes=2764808
+12-03 02:12:40.049 13135 13135 D TermuxTsSecure: ack ok seq=70
+12-03 02:12:40.052 13135 13238 D TermuxTsSecure: accept seq=72 bytes=2764808
+12-03 02:12:40.065 13135 13135 D TermuxTsSecure: ack ok seq=71
+12-03 02:12:40.069 13135 13238 D TermuxTsSecure: accept seq=73 bytes=2764808
+12-03 02:12:40.082 13135 13135 D TermuxTsSecure: ack ok seq=72
+12-03 02:12:40.087 13135 13239 D TermuxTsSecure: coalesced ack seq=66
+12-03 02:12:40.099 13135 13135 D TermuxTsSecure: ack ok seq=73
+12-03 02:12:40.104 13135 13238 D TermuxTsSecure: accept seq=74 bytes=2764808
+12-03 02:12:40.116 13135 13238 D TermuxTsSecure: accept seq=75 bytes=2764808
+12-03 02:12:40.126 13135 13238 D TermuxTsSecure: accept seq=76 bytes=2764808
+12-03 02:12:40.133 13135 13135 D TermuxTsSecure: ack ok seq=74
+12-03 02:12:40.141 13135 13238 D TermuxTsSecure: accept seq=77 bytes=2764808
+12-03 02:12:40.150 13135 13135 D TermuxTsSecure: ack ok seq=76
+12-03 02:12:40.153 13135 13238 D TermuxTsSecure: accept seq=78 bytes=2764808
+12-03 02:12:40.167 13135 13135 D TermuxTsSecure: ack ok seq=77
+12-03 02:12:40.170 13135 13238 D TermuxTsSecure: accept seq=79 bytes=2764808
+12-03 02:12:40.184 13135 13135 D TermuxTsSecure: ack ok seq=78
+12-03 02:12:40.187 13135 13238 D TermuxTsSecure: accept seq=80 bytes=2764808
+12-03 02:12:40.201 13135 13135 D TermuxTsSecure: ack ok seq=79
+12-03 02:12:40.204 13135 13238 D TermuxTsSecure: accept seq=81 bytes=2764808
+12-03 02:12:40.218 13135 13135 D TermuxTsSecure: ack ok seq=80
+12-03 02:12:40.221 13135 13238 D TermuxTsSecure: accept seq=82 bytes=2764808
+12-03 02:12:40.235 13135 13135 D TermuxTsSecure: ack ok seq=81
+12-03 02:12:40.245 13135 13239 D TermuxTsSecure: coalesced ack seq=75
+12-03 02:12:40.252 13135 13135 D TermuxTsSecure: ack ok seq=82
+12-03 02:12:40.257 13135 13238 D TermuxTsSecure: accept seq=83 bytes=2764808
+12-03 02:12:40.266 13135 13238 D TermuxTsSecure: accept seq=84 bytes=2764808
+12-03 02:12:40.274 13135 13238 D TermuxTsSecure: accept seq=85 bytes=2764808
+12-03 02:12:40.286 13135 13135 D TermuxTsSecure: ack ok seq=83
+12-03 02:12:40.291 13135 13238 D TermuxTsSecure: accept seq=86 bytes=2764808
+12-03 02:12:40.293  1225  3550 D FreecessController: org.breezyweather(10395) is important[!isUidIdle]
+12-03 02:12:40.294  1225  3550 D FreecessController: me.velc.devqs(10397) is important[!isUidIdle]
+12-03 02:12:40.299 13135 13238 D TermuxTsSecure: accept seq=87 bytes=2764808
+12-03 02:12:40.303 13135 13135 D TermuxTsSecure: ack ok seq=85
+12-03 02:12:40.307 13135 13238 D TermuxTsSecure: accept seq=88 bytes=2764808
+12-03 02:12:40.320 13135 13135 D TermuxTsSecure: ack ok seq=86
+12-03 02:12:40.336 13135 13135 D TermuxTsSecure: ack ok seq=88
+12-03 02:12:40.342 13135 13238 D TermuxTsSecure: accept seq=89 bytes=2764808
+12-03 02:12:40.356 13135 13238 D TermuxTsSecure: accept seq=90 bytes=2764808
+12-03 02:12:40.370 13135 13135 D TermuxTsSecure: ack ok seq=89
+12-03 02:12:40.374 13135 13238 D TermuxTsSecure: accept seq=91 bytes=2764808
+12-03 02:12:40.387 13135 13135 D TermuxTsSecure: ack ok seq=90
+12-03 02:12:40.389 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:12:40.389 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:12:40.394 13135 13239 D TermuxTsSecure: coalesced ack seq=84
+12-03 02:12:40.404 13135 13135 D TermuxTsSecure: ack ok seq=91
+12-03 02:12:40.407 13135 13238 D TermuxTsSecure: accept seq=92 bytes=2764808
+12-03 02:12:40.415 13135 13238 D TermuxTsSecure: accept seq=93 bytes=2764808
+12-03 02:12:40.425 13135 13238 D TermuxTsSecure: accept seq=94 bytes=2764808
+12-03 02:12:40.426 13135 13239 D TermuxTsSecure: coalesced ack seq=87
+12-03 02:12:40.438 13135 13135 D TermuxTsSecure: ack ok seq=92
+12-03 02:12:40.442 13135 13238 D TermuxTsSecure: accept seq=95 bytes=2764808
+12-03 02:12:40.450 13135 13238 D TermuxTsSecure: accept seq=96 bytes=2764808
+12-03 02:12:40.455 13135 13135 D TermuxTsSecure: ack ok seq=94
+12-03 02:12:40.458 13135 13238 D TermuxTsSecure: accept seq=97 bytes=2764808
+12-03 02:12:40.472 13135 13135 D TermuxTsSecure: ack ok seq=95
+12-03 02:12:40.475 13135 13238 D TermuxTsSecure: accept seq=98 bytes=2764808
+12-03 02:12:40.481  1225  4991 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_RESTARTED dat=package: flg=0x10 (has extras) } to android/com.kddi.android.CpaNotiReceiver
+12-03 02:12:40.489 13135 13135 D TermuxTsSecure: ack ok seq=97
+12-03 02:12:40.492 13135 13238 D TermuxTsSecure: accept seq=99 bytes=2764808
+12-03 02:12:40.495  1225  1784 E MARsVersionManager: Package name: com.sec.android.app.shealth cannot be found.android.content.pm.PackageManager$NameNotFoundException: com.sec.android.app.shealth
+12-03 02:12:40.506 13135 13135 D TermuxTsSecure: ack ok seq=98
+12-03 02:12:40.509 13135 13238 D TermuxTsSecure: accept seq=100 bytes=2764808
+12-03 02:12:40.523 13135 13135 D TermuxTsSecure: ack ok seq=99
+12-03 02:12:40.540 13135 13135 D TermuxTsSecure: ack ok seq=100
+12-03 02:12:40.542 13135 13239 D TermuxTsSecure: coalesced ack seq=93
+12-03 02:12:40.559 13135 13238 D TermuxTsSecure: accept seq=101 bytes=2764808
+12-03 02:12:40.568 13135 13238 D TermuxTsSecure: accept seq=102 bytes=2764808
+12-03 02:12:40.574 13135 13135 D TermuxTsSecure: ack ok seq=101
+12-03 02:12:40.576 13135 13238 D TermuxTsSecure: accept seq=103 bytes=2764808
+12-03 02:12:40.577 13135 13239 D TermuxTsSecure: coalesced ack seq=96
+12-03 02:12:40.592 13135 13238 D TermuxTsSecure: accept seq=104 bytes=2764808
+12-03 02:12:40.600 13135 13238 D TermuxTsSecure: accept seq=105 bytes=2764808
+12-03 02:12:40.608 13135 13135 D TermuxTsSecure: ack ok seq=104
+12-03 02:12:40.613 13135 13238 D TermuxTsSecure: accept seq=106 bytes=2764808
+12-03 02:12:40.626 13135 13238 D TermuxTsSecure: accept seq=107 bytes=2764808
+12-03 02:12:40.640 13135 13238 D TermuxTsSecure: accept seq=108 bytes=2764808
+12-03 02:12:40.641 13135 13135 D TermuxTsSecure: ack ok seq=107
+12-03 02:12:40.660 13135 13238 D TermuxTsSecure: accept seq=109 bytes=2764808
+12-03 02:12:40.676 13135 13135 D TermuxTsSecure: ack ok seq=109
+12-03 02:12:40.694 13135 13239 D TermuxTsSecure: coalesced ack seq=102
+12-03 02:12:40.701 13135 13238 D TermuxTsSecure: accept seq=110 bytes=2764808
+12-03 02:12:40.702 13135 13239 D TermuxTsSecure: coalesced ack seq=103
+12-03 02:12:40.713 13135 13238 D TermuxTsSecure: accept seq=111 bytes=2764808
+12-03 02:12:40.732 13135 13239 D TermuxTsSecure: coalesced ack seq=105
+12-03 02:12:40.733 13135 13238 D TermuxTsSecure: accept seq=112 bytes=2764808
+12-03 02:12:40.740 13135 13239 D TermuxTsSecure: coalesced ack seq=106
+12-03 02:12:40.743 13135 13135 D TermuxTsSecure: ack ok seq=111
+12-03 02:12:40.747 13135 13238 D TermuxTsSecure: accept seq=113 bytes=2764808
+12-03 02:12:40.762 13135 13238 D TermuxTsSecure: accept seq=114 bytes=2764808
+12-03 02:12:40.767 13135 13239 D TermuxTsSecure: coalesced ack seq=108
+12-03 02:12:40.771 13135 13238 D TermuxTsSecure: accept seq=115 bytes=2764808
+12-03 02:12:40.777 13135 13135 D TermuxTsSecure: ack ok seq=114
+12-03 02:12:40.779 13135 13238 D TermuxTsSecure: accept seq=116 bytes=2764808
+12-03 02:12:40.794 13135 13135 D TermuxTsSecure: ack ok seq=115
+12-03 02:12:40.799 13135 13238 D TermuxTsSecure: accept seq=117 bytes=2764808
+12-03 02:12:40.811 13135 13135 D TermuxTsSecure: ack ok seq=116
+12-03 02:12:40.828 13135 13135 D TermuxTsSecure: ack ok seq=117
+12-03 02:12:40.831 13135 13239 D TermuxTsSecure: coalesced ack seq=110
+12-03 02:12:40.848 13135 13238 D TermuxTsSecure: accept seq=118 bytes=2764808
+12-03 02:12:40.852   696   696 D io_stats: !@   8,0 r 51853698 875714852 w 6985583 88664388 d 4088261 73692096 f 0 0 iot 7005980 0 th 0 0 0 pt 0 inp 0 0 91546.397
+12-03 02:12:40.857 13135 13238 D TermuxTsSecure: accept seq=119 bytes=2764808
+12-03 02:12:40.862 13135 13135 D TermuxTsSecure: ack ok seq=118
+12-03 02:12:40.866 13135 13239 D TermuxTsSecure: coalesced ack seq=112
+12-03 02:12:40.874 13135 13239 D TermuxTsSecure: coalesced ack seq=113
+12-03 02:12:40.880 13135 13238 D TermuxTsSecure: accept seq=120 bytes=2764808
+12-03 02:12:40.888 13135 13238 D TermuxTsSecure: accept seq=121 bytes=2764808
+12-03 02:12:40.895 13135 13135 D TermuxTsSecure: ack ok seq=121
+12-03 02:12:40.896 13135 13238 D TermuxTsSecure: accept seq=122 bytes=2764808
+12-03 02:12:40.905 13135 13238 D TermuxTsSecure: accept seq=123 bytes=2764808
+12-03 02:12:40.915 13135 13238 D TermuxTsSecure: accept seq=124 bytes=2764808
+12-03 02:12:40.928 13135 13238 D TermuxTsSecure: accept seq=125 bytes=2764808
+12-03 02:12:40.929 13135 13135 D TermuxTsSecure: ack ok seq=124
+12-03 02:12:40.949 13135 13238 D TermuxTsSecure: accept seq=126 bytes=2764808
+12-03 02:12:40.964 13135 13135 D TermuxTsSecure: ack ok seq=126
+12-03 02:12:40.984 13135 13239 D TermuxTsSecure: coalesced ack seq=119
+12-03 02:12:40.996 13135 13238 D TermuxTsSecure: accept seq=127 bytes=2764808
+12-03 02:12:41.007 13135 13239 D TermuxTsSecure: coalesced ack seq=120
+12-03 02:12:41.016 13135 13238 D TermuxTsSecure: accept seq=128 bytes=2764808
+12-03 02:12:41.023 13135 13239 D TermuxTsSecure: coalesced ack seq=122
+12-03 02:12:41.028 13135 13238 D TermuxTsSecure: accept seq=129 bytes=2764808
+12-03 02:12:41.031 13135 13135 D TermuxTsSecure: ack ok seq=128
+12-03 02:12:41.031 13135 13239 D TermuxTsSecure: coalesced ack seq=123
+12-03 02:12:41.036 13135 13238 D TermuxTsSecure: accept seq=130 bytes=2764808
+12-03 02:12:41.051 13135 13238 D TermuxTsSecure: accept seq=131 bytes=2764808
+12-03 02:12:41.055 13135 13239 D TermuxTsSecure: coalesced ack seq=125
+12-03 02:12:41.063 13135 13238 D TermuxTsSecure: accept seq=132 bytes=2764808
+12-03 02:12:41.065 13135 13135 D TermuxTsSecure: ack ok seq=131
+12-03 02:12:41.071 13135 13238 D TermuxTsSecure: accept seq=133 bytes=2764808
+12-03 02:12:41.084 13135 13238 D TermuxTsSecure: accept seq=134 bytes=2764808
+12-03 02:12:41.099 13135 13135 D TermuxTsSecure: ack ok seq=134
+12-03 02:12:41.126 13135 13239 D TermuxTsSecure: coalesced ack seq=127
+12-03 02:12:41.136 13135 13238 D TermuxTsSecure: accept seq=135 bytes=2764808
+12-03 02:12:41.146 13135 13238 D TermuxTsSecure: accept seq=136 bytes=2764808
+12-03 02:12:41.150 13135 13135 D TermuxTsSecure: ack ok seq=135
+12-03 02:12:41.154 13135 13239 D TermuxTsSecure: coalesced ack seq=129
+12-03 02:12:41.167 13135 13239 D TermuxTsSecure: coalesced ack seq=130
+12-03 02:12:41.169 13135 13238 D TermuxTsSecure: accept seq=137 bytes=2764808
+12-03 02:12:41.177 13135 13238 D TermuxTsSecure: accept seq=138 bytes=2764808
+12-03 02:12:41.184 13135 13135 D TermuxTsSecure: ack ok seq=137
+12-03 02:12:41.186 13135 13238 D TermuxTsSecure: accept seq=139 bytes=2764808
+12-03 02:12:41.189 13135 13239 D TermuxTsSecure: coalesced ack seq=132
+12-03 02:12:41.198 13135 13239 D TermuxTsSecure: coalesced ack seq=133
+12-03 02:12:41.200 13135 13135 D TermuxTsSecure: ack ok seq=138
+12-03 02:12:41.206 13135 13238 D TermuxTsSecure: accept seq=140 bytes=2764808
+12-03 02:12:41.217 13135 13135 D TermuxTsSecure: ack ok seq=139
+12-03 02:12:41.221 13135 13238 D TermuxTsSecure: accept seq=141 bytes=2764808
+12-03 02:12:41.229 13135 13238 D TermuxTsSecure: accept seq=142 bytes=2764808
+12-03 02:12:41.235 13135 13135 D TermuxTsSecure: ack ok seq=140
+12-03 02:12:41.240 13135 13238 D TermuxTsSecure: accept seq=143 bytes=2764808
+12-03 02:12:41.251 13135 13135 D TermuxTsSecure: ack ok seq=141
+12-03 02:12:41.268 13135 13135 D TermuxTsSecure: ack ok seq=143
+12-03 02:12:41.273 13135 13239 D TermuxTsSecure: coalesced ack seq=136
+12-03 02:12:41.289 13135 13238 D TermuxTsSecure: accept seq=144 bytes=2764808
+12-03 02:12:41.298 13135 13238 D TermuxTsSecure: accept seq=145 bytes=2764808
+12-03 02:12:41.302 13135 13135 D TermuxTsSecure: ack ok seq=144
+12-03 02:12:41.308 13135 13238 D TermuxTsSecure: accept seq=146 bytes=2764808
+12-03 02:12:41.316 13135 13238 D TermuxTsSecure: accept seq=147 bytes=2764808
+12-03 02:12:41.324 13135 13238 D TermuxTsSecure: accept seq=148 bytes=2764808
+12-03 02:12:41.333 13135 13238 D TermuxTsSecure: accept seq=149 bytes=2764808
+12-03 02:12:41.336 13135 13135 D TermuxTsSecure: ack ok seq=148
+12-03 02:12:41.338  1225  1651 I ActivityManager: Changes in 10096 5 to 15, 8 to 0
+12-03 02:12:41.359 13135 13239 D TermuxTsSecure: coalesced ack seq=142
+12-03 02:12:41.370 13135 13135 D TermuxTsSecure: ack ok seq=149
+12-03 02:12:41.375 13135 13238 D TermuxTsSecure: accept seq=150 bytes=2764808
+12-03 02:12:41.390 13135 13238 D TermuxTsSecure: accept seq=151 bytes=2764808
+12-03 02:12:41.391 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:12:41.393 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:12:41.399 13135 13238 D TermuxTsSecure: accept seq=152 bytes=2764808
+12-03 02:12:41.404 13135 13135 D TermuxTsSecure: ack ok seq=151
+12-03 02:12:41.426 13135 13239 D TermuxTsSecure: coalesced ack seq=145
+12-03 02:12:41.432 13135 13238 D TermuxTsSecure: accept seq=153 bytes=2764808
+12-03 02:12:41.435 13135 13239 D TermuxTsSecure: coalesced ack seq=146
+12-03 02:12:41.438 13135 13135 D TermuxTsSecure: ack ok seq=152
+12-03 02:12:41.443 13135 13239 D TermuxTsSecure: coalesced ack seq=147
+12-03 02:12:41.459 13135 13238 D TermuxTsSecure: accept seq=154 bytes=2764808
+12-03 02:12:41.471 13135 13238 D TermuxTsSecure: accept seq=155 bytes=2764808
+12-03 02:12:41.471 13135 13135 D TermuxTsSecure: ack ok seq=154
+12-03 02:12:41.479 13135 13238 D TermuxTsSecure: accept seq=156 bytes=2764808
+12-03 02:12:41.487 13135 13238 D TermuxTsSecure: accept seq=157 bytes=2764808
+12-03 02:12:41.504  1225  1784 E MARsVersionManager: Package name: com.sec.android.app.shealth cannot be found.android.content.pm.PackageManager$NameNotFoundException: com.sec.android.app.shealth
+12-03 02:12:41.505 13135 13135 D TermuxTsSecure: ack ok seq=157
+12-03 02:12:41.508 13135 13239 D TermuxTsSecure: coalesced ack seq=150
+12-03 02:12:41.524 13135 13238 D TermuxTsSecure: accept seq=158 bytes=2764808
+12-03 02:12:41.532 13135 13238 D TermuxTsSecure: accept seq=159 bytes=2764808
+12-03 02:12:41.539 13135 13135 D TermuxTsSecure: ack ok seq=158
+12-03 02:12:41.541 13135 13238 D TermuxTsSecure: accept seq=160 bytes=2764808
+12-03 02:12:41.556 13135 13135 D TermuxTsSecure: ack ok seq=159
+12-03 02:12:41.566 13135 13239 D TermuxTsSecure: coalesced ack seq=153
+12-03 02:12:41.573 13135 13135 D TermuxTsSecure: ack ok seq=160
+12-03 02:12:41.578 13135 13238 D TermuxTsSecure: accept seq=161 bytes=2764808
+12-03 02:12:41.593 13135 13238 D TermuxTsSecure: accept seq=162 bytes=2764808
+12-03 02:12:41.597 13135 13239 D TermuxTsSecure: coalesced ack seq=155
+12-03 02:12:41.606 13135 13239 D TermuxTsSecure: coalesced ack seq=156
+12-03 02:12:41.607 13135 13135 D TermuxTsSecure: ack ok seq=161
+12-03 02:12:41.610 13135 13238 D TermuxTsSecure: accept seq=163 bytes=2764808
+12-03 02:12:41.624 13135 13135 D TermuxTsSecure: ack ok seq=162
+12-03 02:12:41.627 13135 13238 D TermuxTsSecure: accept seq=164 bytes=2764808
+12-03 02:12:41.635 13135 13238 D TermuxTsSecure: accept seq=165 bytes=2764808
+12-03 02:12:41.641 13135 13135 D TermuxTsSecure: ack ok seq=163
+12-03 02:12:41.644 13135 13238 D TermuxTsSecure: accept seq=166 bytes=2764808
+12-03 02:12:41.653 13135 13238 D TermuxTsSecure: accept seq=167 bytes=2764808
+12-03 02:12:41.658 13135 13135 D TermuxTsSecure: ack ok seq=164
+12-03 02:12:41.661 13135 13238 D TermuxTsSecure: accept seq=168 bytes=2764808
+12-03 02:12:41.670 13135 13238 D TermuxTsSecure: accept seq=169 bytes=2764808
+12-03 02:12:41.672  1225  3550 D FreecessController: com.sec.android.app.myfiles(10113) is important[!isUidIdle]
+12-03 02:12:41.675 13135 13135 D TermuxTsSecure: ack ok seq=166
+12-03 02:12:41.680 13135 13238 D TermuxTsSecure: accept seq=170 bytes=2764808
+12-03 02:12:41.692 13135 13135 D TermuxTsSecure: ack ok seq=168
+12-03 02:12:41.696 13135 13238 D TermuxTsSecure: accept seq=171 bytes=2764808
+12-03 02:12:41.708 13135 13135 D TermuxTsSecure: ack ok seq=170
+12-03 02:12:41.712 13135 13238 D TermuxTsSecure: accept seq=172 bytes=2764808
+12-03 02:12:41.725 13135 13135 D TermuxTsSecure: ack ok seq=171
+12-03 02:12:41.743 13135 13135 D TermuxTsSecure: ack ok seq=172
+12-03 02:12:41.762 13135 13239 D TermuxTsSecure: coalesced ack seq=165
+12-03 02:12:41.765  1029 31091 I sensors-hal: handle_sns_std_sensor_event:276, [SSC_LIGHT] P: 0(0),m:0,a:0,b:0,c:0,d:0,ag:0,dg:0,it:1824,br:17
+12-03 02:12:41.775 13135 13238 D TermuxTsSecure: accept seq=173 bytes=2764808
+12-03 02:12:41.779 13135 13239 D TermuxTsSecure: coalesced ack seq=167
+12-03 02:12:41.787 13135 13238 D TermuxTsSecure: accept seq=174 bytes=2764808
+12-03 02:12:41.796 13135 13238 D TermuxTsSecure: accept seq=175 bytes=2764808
+12-03 02:12:41.796 13135 13239 D TermuxTsSecure: coalesced ack seq=169
+12-03 02:12:41.807 13135 13238 D TermuxTsSecure: accept seq=176 bytes=2764808
+12-03 02:12:41.812 13135 13135 D TermuxTsSecure: ack ok seq=175
+12-03 02:12:41.815 13135 13238 D TermuxTsSecure: accept seq=177 bytes=2764808
+12-03 02:12:41.823 13135 13238 D TermuxTsSecure: accept seq=178 bytes=2764808
+12-03 02:12:41.832 13135 13238 D TermuxTsSecure: accept seq=179 bytes=2764808
+12-03 02:12:41.845 13135 13135 D TermuxTsSecure: ack ok seq=179
+12-03 02:12:41.850 13135 13238 D TermuxTsSecure: accept seq=180 bytes=2764808
+12-03 02:12:41.879 13135 13135 D TermuxTsSecure: ack ok seq=180
+12-03 02:12:41.906 13135 13239 D TermuxTsSecure: coalesced ack seq=173
+12-03 02:12:41.914 13135 13239 D TermuxTsSecure: coalesced ack seq=174
+12-03 02:12:41.918 13135 13238 D TermuxTsSecure: accept seq=181 bytes=2764808
+12-03 02:12:41.931 13135 13238 D TermuxTsSecure: accept seq=182 bytes=2764808
+12-03 02:12:41.933 13135 13239 D TermuxTsSecure: coalesced ack seq=176
+12-03 02:12:41.939 13135 13238 D TermuxTsSecure: accept seq=183 bytes=2764808
+12-03 02:12:41.942 13135 13239 D TermuxTsSecure: coalesced ack seq=177
+12-03 02:12:41.946 13135 13135 D TermuxTsSecure: ack ok seq=181
+12-03 02:12:41.950 13135 13238 D TermuxTsSecure: accept seq=184 bytes=2764808
+12-03 02:12:41.950 13135 13239 D TermuxTsSecure: coalesced ack seq=178
+12-03 02:12:41.958 13135 13238 D TermuxTsSecure: accept seq=185 bytes=2764808
+12-03 02:12:41.963 13135 13135 D TermuxTsSecure: ack ok seq=182
+12-03 02:12:41.967 13135 13238 D TermuxTsSecure: accept seq=186 bytes=2764808
+12-03 02:12:41.975 13135 13238 D TermuxTsSecure: accept seq=187 bytes=2764808
+12-03 02:12:41.980 13135 13135 D TermuxTsSecure: ack ok seq=184
+12-03 02:12:41.985 13135 13238 D TermuxTsSecure: accept seq=188 bytes=2764808
+12-03 02:12:41.997 13135 13135 D TermuxTsSecure: ack ok seq=186
+12-03 02:12:42.003 13135 13238 D TermuxTsSecure: accept seq=189 bytes=2764808
+12-03 02:12:42.014 13135 13135 D TermuxTsSecure: ack ok seq=188
+12-03 02:12:42.020 13135 13238 D TermuxTsSecure: accept seq=190 bytes=2764808
+12-03 02:12:42.030 13135 13135 D TermuxTsSecure: ack ok seq=189
+12-03 02:12:42.049 13135 13135 D TermuxTsSecure: ack ok seq=190
+12-03 02:12:42.068 13135 13239 D TermuxTsSecure: coalesced ack seq=183
+12-03 02:12:42.081 13135 13238 D TermuxTsSecure: accept seq=191 bytes=2764808
+12-03 02:12:42.086 13135 13239 D TermuxTsSecure: coalesced ack seq=185
+12-03 02:12:42.101 13135 13238 D TermuxTsSecure: accept seq=192 bytes=2764808
+12-03 02:12:42.103 13135 13239 D TermuxTsSecure: coalesced ack seq=187
+12-03 02:12:42.111 13135 13238 D TermuxTsSecure: accept seq=193 bytes=2764808
+12-03 02:12:42.115 13135 13135 D TermuxTsSecure: ack ok seq=192
+12-03 02:12:42.124 13135 13238 D TermuxTsSecure: accept seq=194 bytes=2764808
+12-03 02:12:42.131 13135 13238 D TermuxTsSecure: accept seq=195 bytes=2764808
+12-03 02:12:42.140 13135 13238 D TermuxTsSecure: accept seq=196 bytes=2764808
+12-03 02:12:42.148 13135 13238 D TermuxTsSecure: accept seq=197 bytes=2764808
+12-03 02:12:42.149 13135 13135 D TermuxTsSecure: ack ok seq=196
+12-03 02:12:42.156 13135 13238 D TermuxTsSecure: accept seq=198 bytes=2764808
+12-03 02:12:42.183 13135 13135 D TermuxTsSecure: ack ok seq=198
+12-03 02:12:42.214 13135 13239 D TermuxTsSecure: coalesced ack seq=191
+12-03 02:12:42.226 13135 13238 D TermuxTsSecure: accept seq=199 bytes=2764808
+12-03 02:12:42.235 13135 13238 D TermuxTsSecure: accept seq=200 bytes=2764808
+12-03 02:12:42.242 13135 13239 D TermuxTsSecure: coalesced ack seq=193
+12-03 02:12:42.251 13135 13239 D TermuxTsSecure: coalesced ack seq=194
+12-03 02:12:42.251 13135 13135 D TermuxTsSecure: ack ok seq=199
+12-03 02:12:42.256 13135 13238 D TermuxTsSecure: accept seq=201 bytes=2764808
+12-03 02:12:42.258 13135 13239 D TermuxTsSecure: coalesced ack seq=195
+12-03 02:12:42.264 13135 13238 D TermuxTsSecure: accept seq=202 bytes=2764808
+12-03 02:12:42.268 13135 13135 D TermuxTsSecure: ack ok seq=200
+12-03 02:12:42.275 13135 13239 D TermuxTsSecure: coalesced ack seq=197
+12-03 02:12:42.276 13135 13238 D TermuxTsSecure: accept seq=203 bytes=2764808
+12-03 02:12:42.285 13135 13135 D TermuxTsSecure: ack ok seq=201
+12-03 02:12:42.285 13135 13238 D TermuxTsSecure: accept seq=204 bytes=2764808
+12-03 02:12:42.293 13135 13238 D TermuxTsSecure: accept seq=205 bytes=2764808
+12-03 02:12:42.302 13135 13238 D TermuxTsSecure: accept seq=206 bytes=2764808
+12-03 02:12:42.303 13135 13135 D TermuxTsSecure: ack ok seq=203
+12-03 02:12:42.310 13135 13238 D TermuxTsSecure: accept seq=207 bytes=2764808
+12-03 02:12:42.319 13135 13135 D TermuxTsSecure: ack ok seq=205
+12-03 02:12:42.324 13135 13238 D TermuxTsSecure: accept seq=208 bytes=2764808
+12-03 02:12:42.335 13135 13135 D TermuxTsSecure: ack ok seq=207
+12-03 02:12:42.338 13135 13238 D TermuxTsSecure: accept seq=209 bytes=2764808
+12-03 02:12:42.341  2496  2595 D MobileStatusTracker(0/1): onSignalStrengthsChanged level=4, vendorLevel=5
+12-03 02:12:42.341  2496  2595 D MobileSignalController(0/1): notifyListener: enabled=true, connected=true, dataConnected=false, networkType=LTE (LTE_TMO), emergencyOnly=false, roaming=false, isDefault=false, dataActivity=, level=5, ca=false, mmWave=false, disabledDataIcon=false, simCard=ETC
+12-03 02:12:42.343  2496  2595 D NetworkController: SignalStrength from intent slotId=0
+12-03 02:12:42.352 13135 13135 D TermuxTsSecure: ack ok seq=208
+12-03 02:12:42.374 13135 13135 D TermuxTsSecure: ack ok seq=209
+12-03 02:12:42.394 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:12:42.395 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:12:42.396 13135 13239 D TermuxTsSecure: coalesced ack seq=202
+12-03 02:12:42.411 13135 13238 D TermuxTsSecure: accept seq=210 bytes=2764808
+12-03 02:12:42.411 13135 13239 D TermuxTsSecure: coalesced ack seq=204
+12-03 02:12:42.426 13135 13238 D TermuxTsSecure: accept seq=211 bytes=2764808
+12-03 02:12:42.429 13135 13239 D TermuxTsSecure: coalesced ack seq=206
+12-03 02:12:42.438 13135 13238 D TermuxTsSecure: accept seq=212 bytes=2764808
+12-03 02:12:42.447 13135 13238 D TermuxTsSecure: accept seq=213 bytes=2764808
+12-03 02:12:42.454 13135 13135 D TermuxTsSecure: ack ok seq=211
+12-03 02:12:42.456 13135 13238 D TermuxTsSecure: accept seq=214 bytes=2764808
+12-03 02:12:42.465 13135 13238 D TermuxTsSecure: accept seq=215 bytes=2764808
+12-03 02:12:42.471 13135 13135 D TermuxTsSecure: ack ok seq=213
+12-03 02:12:42.473 13135 13238 D TermuxTsSecure: accept seq=216 bytes=2764808
+12-03 02:12:42.482 13135 13238 D TermuxTsSecure: accept seq=217 bytes=2764808
+12-03 02:12:42.488 13135 13135 D TermuxTsSecure: ack ok seq=215
+12-03 02:12:42.505 13135 13135 D TermuxTsSecure: ack ok seq=216
+12-03 02:12:42.522 13135 13135 D TermuxTsSecure: ack ok seq=217
+12-03 02:12:42.544 13135 13239 D TermuxTsSecure: coalesced ack seq=210
+12-03 02:12:42.557 13135 13238 D TermuxTsSecure: accept seq=218 bytes=2764808
+12-03 02:12:42.566 13135 13239 D TermuxTsSecure: coalesced ack seq=212
+12-03 02:12:42.578 13135 13238 D TermuxTsSecure: accept seq=219 bytes=2764808
+12-03 02:12:42.583 13135 13239 D TermuxTsSecure: coalesced ack seq=214
+12-03 02:12:42.588 13135 13238 D TermuxTsSecure: accept seq=220 bytes=2764808
+12-03 02:12:42.589 13135 13135 D TermuxTsSecure: ack ok seq=219
+12-03 02:12:42.597 13135 13238 D TermuxTsSecure: accept seq=221 bytes=2764808
+12-03 02:12:42.605 13135 13238 D TermuxTsSecure: accept seq=222 bytes=2764808
+12-03 02:12:42.614 13135 13238 D TermuxTsSecure: accept seq=223 bytes=2764808
+12-03 02:12:42.622 13135 13238 D TermuxTsSecure: accept seq=224 bytes=2764808
+12-03 02:12:42.623 13135 13135 D TermuxTsSecure: ack ok seq=223
+12-03 02:12:42.630 13135 13238 D TermuxTsSecure: accept seq=225 bytes=2764808
+12-03 02:12:42.639  1106  1106 I SurfaceFlinger: SFWD update time=91548185117940
+12-03 02:12:42.657 13135 13135 D TermuxTsSecure: ack ok seq=225
+12-03 02:12:42.684 13135 13239 D TermuxTsSecure: coalesced ack seq=218
+12-03 02:12:42.698 13135 13238 D TermuxTsSecure: accept seq=226 bytes=2764808
+12-03 02:12:42.708 13135 13238 D TermuxTsSecure: accept seq=227 bytes=2764808
+12-03 02:12:42.708 13135 13135 D TermuxTsSecure: ack ok seq=226
+12-03 02:12:42.715 13135 13239 D TermuxTsSecure: coalesced ack seq=220
+12-03 02:12:42.723 13135 13239 D TermuxTsSecure: coalesced ack seq=221
+12-03 02:12:42.728 13135 13238 D TermuxTsSecure: accept seq=228 bytes=2764808
+12-03 02:12:42.732 13135 13239 D TermuxTsSecure: coalesced ack seq=222
+12-03 02:12:42.742 13135 13238 D TermuxTsSecure: accept seq=229 bytes=2764808
+12-03 02:12:42.742 13135 13135 D TermuxTsSecure: ack ok seq=228
+12-03 02:12:42.748 13135 13239 D TermuxTsSecure: coalesced ack seq=224
+12-03 02:12:42.752 13135 13238 D TermuxTsSecure: accept seq=230 bytes=2764808
+12-03 02:12:42.760 13135 13238 D TermuxTsSecure: accept seq=231 bytes=2764808
+12-03 02:12:42.769 13135 13238 D TermuxTsSecure: accept seq=232 bytes=2764808
+12-03 02:12:42.776 13135 13135 D TermuxTsSecure: ack ok seq=231
+12-03 02:12:42.778 13135 13238 D TermuxTsSecure: accept seq=233 bytes=2764808
+12-03 02:12:42.786 13135 13238 D TermuxTsSecure: accept seq=234 bytes=2764808
+12-03 02:12:42.809 13135 13135 D TermuxTsSecure: ack ok seq=234
+12-03 02:12:42.835 13135 13239 D TermuxTsSecure: coalesced ack seq=227
+12-03 02:12:42.845 13135 13238 D TermuxTsSecure: accept seq=235 bytes=2764808
+12-03 02:12:42.853   696   696 D io_stats: !@   8,0 r 51853707 875715076 w 6986443 88686340 d 4088261 73692096 f 0 0 iot 7006100 0 th 0 0 0 pt 0 inp 0 0 91548.399
+12-03 02:12:42.854 13135 13238 D TermuxTsSecure: accept seq=236 bytes=2764808
+12-03 02:12:42.860 13135 13135 D TermuxTsSecure: ack ok seq=235
+12-03 02:12:42.863  1225  4205 D SemWifiUsabilityStatsMonitor: onWifiUsabilityStats - seqNum 22527, isSameBssidAndFreq true
+12-03 02:12:42.864  2496  2496 D NetworkController.WifiSignalController: notifyListener: visible=true, connected=true, inetCondition=1, isDefault=true, wifiTestReported=true, receivedInetCondition=-1, hideDuringMobileSwitching=false
+12-03 02:12:42.867  1225  2348 I SemWifiLinkQualityMonitor: Link Qos Query: 0.008 ms / 1030.182 Mbps (1080 / 0.000 / 1.000)
+12-03 02:12:42.870 13135 13239 D TermuxTsSecure: coalesced ack seq=229
+12-03 02:12:42.878 13135 13135 D TermuxTsSecure: ack ok seq=236
+12-03 02:12:42.878 13135 13239 D TermuxTsSecure: coalesced ack seq=230
+12-03 02:12:42.881 13135 13238 D TermuxTsSecure: accept seq=237 bytes=2764808
+12-03 02:12:42.897 13135 13239 D TermuxTsSecure: coalesced ack seq=232
+12-03 02:12:42.897 13135 13238 D TermuxTsSecure: accept seq=238 bytes=2764808
+12-03 02:12:42.905 13135 13239 D TermuxTsSecure: coalesced ack seq=233
+12-03 02:12:42.905 13135 13238 D TermuxTsSecure: accept seq=239 bytes=2764808
+12-03 02:12:42.912 13135 13135 D TermuxTsSecure: ack ok seq=237
+12-03 02:12:42.915 13135 13238 D TermuxTsSecure: accept seq=240 bytes=2764808
+12-03 02:12:42.929 13135 13135 D TermuxTsSecure: ack ok seq=239
+12-03 02:12:42.936  1225  4935 I EDMNativeHelperService: isScreenCaptureEnabled
+12-03 02:12:42.936  1225  4935 D RestrictionPolicy: isScreenCaptureEnabled : ret=true userId=0
+12-03 02:12:42.936 13246 13246 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-03 02:12:42.945 13135 13135 D TermuxTsSecure: ack ok seq=240
+12-03 02:12:42.973   627   639 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-03 02:12:43.024 13135 13239 D TermuxTsSecure: coalesced ack seq=238
+12-03 02:12:43.397 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:12:43.398 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:12:43.558  4808  4808 I SDHMS:LOAD: type: LoadsFreqs, value: 0:69:1:1507200:2841600:844800:1534463:2419200:710400:305:305:305
+12-03 02:12:43.756  1225  3550 D FreecessController: ch.protonmail.android(state: Freezeable -> Frozen, Reason: uidIdle)
+12-03 02:12:43.756  1225  3550 D FreecessController: com.instagram.android(state: Freezeable -> Frozen, Reason: uidIdle)
+12-03 02:12:43.758  1225  3550 D FreecessController: FZ : ch.protonmail.android(11381)
+12-03 02:12:43.760  1225  3550 D FreecessController: FZ : ch.protonmail.android(0), reason: Bg
+12-03 02:12:43.764  1225  3550 D FreecessController: FZ : com.instagram.android(11645)
+12-03 02:12:43.766  1225  3550 D FreecessController: FZ : com.instagram.android(0), reason: Bg
+12-03 02:12:43.769  1225  3550 I PowerManagerService: [PWL] SetWakeLockEnableDisable uid = 10354 , disable= true
+12-03 02:12:43.769  1225  3550 I PowerManagerService: [PWL] can not change uid =  10354
+12-03 02:12:43.769  1225  3550 W LocationManagerService: onFreezeStateChanged, uid[10354]=true
+12-03 02:12:43.769  1225  3550 I PowerManagerService: [PWL] SetWakeLockEnableDisable uid = 10844 , disable= true
+12-03 02:12:43.769  1225  3550 I PowerManagerService: [PWL] can not change uid =  10844
+12-03 02:12:43.769  1225  3550 W LocationManagerService: onFreezeStateChanged, uid[10844]=true
+12-03 02:12:44.177  1225  4935 D CustomizedBinderCallsStatsInternal: reportCpuUsage() : 2%
+12-03 02:12:44.177  1225  1651 I BinderCallsStats: Collected cpu time : 0us, collected call count : 0 for 180251 ms
+12-03 02:12:44.192  1225  3027 W ProcessStats: Tracking association SourceState{27d06e3 system/1000 BTopFgs #340805} whose proc state 2 is better than process ProcessState{99edd7b com.kms.free/10413 pkg=com.kms.free} proc state 3 (19 skipped)
+12-03 02:12:44.401 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:12:44.402 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:12:44.809  1029 31091 I sensors-hal: handle_sns_std_sensor_event:276, [SSC_LIGHT] P: 0(0),m:0,a:0,b:0,c:0,d:0,ag:0,dg:0,it:1824,br:17
+12-03 02:12:44.855   696   696 D io_stats: !@   8,0 r 51853737 875715564 w 6986465 88686796 d 4088261 73692096 f 0 0 iot 7006124 0 th 0 0 0 pt 0 inp 0 0 91550.401
+12-03 02:12:44.907  2496  2595 D MobileStatusTracker(0/1): onSignalStrengthsChanged level=4, vendorLevel=5
+12-03 02:12:44.909  2496  2595 D MobileSignalController(0/1): notifyListener: enabled=true, connected=true, dataConnected=false, networkType=LTE (LTE_TMO), emergencyOnly=false, roaming=false, isDefault=false, dataActivity=, level=5, ca=false, mmWave=false, disabledDataIcon=false, simCard=ETC
+12-03 02:12:44.912  2496  2595 D NetworkController: SignalStrength from intent slotId=0
+12-03 02:12:45.266  2442  2442 I wpa_supplicant: Heartbeat 11936
+12-03 02:12:45.406 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:12:45.407 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:12:45.631 26476 12635 D ConnectivityManager: StackLog: [android.net.ConnectivityManager.reportNetworkConnectivity(ConnectivityManager.java:3687)] [cotn.a(:com.google.android.gms@264531029@26.45.31 (190400-1020418964):15)] [cowg.m(:com.google.android.gms@264531029@26.45.31 (190400-1020418964):6)] [couq.b(:com.google.android.gms@264531029@26.45.31 (190400-1020418964):517)] [covt.run(:com.google.android.gms@264531029@26.45.31 (190400-1020418964):13)] [cowr.run(:com.google.android.gms@264531029@26.45.31 (190400-1020418964):6)] [icaf.run(:com.google.android.gms@264531029@26.45.31 (190400-1020418964):23)] [bshk.d(:com.google.android.gms@264531029@26.45.31 (190400-1020418964):50)] [bshk.c(:com.google.android.gms@264531029@26.45.31 (190400-1020418964):5)] [bshk.run(:com.google.android.gms@264531029@26.45.31 (190400-1020418964):32)] [java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1154)] [java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:652)] [bsnl.run(:com.google.android.gms@264531029@26.45.31 (190400-1020418964):8)] [java.lang.Thread.run(Thread.java:1564)]
+12-03 02:12:45.658 26476 26476 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.common.telemetry.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-03 02:12:45.676 26476 13042 I AlarmManager: setExactAndAllowWhileIdle [name: FcmRetry type: 2 triggerAtMillis: 202493976]
+12-03 02:12:45.685  1225  2300 W DeviceStorageMonitorService: check(/data) oldLevel:1, newLevel:1 (usableBytes=2378231808)
+12-03 02:12:45.686  1225  2300 W DeviceStorageMonitorService: updateBroadcasts(/data) oldLevel:1, newLevel:1, seq:1
+12-03 02:12:45.689  1225  2300 D DeviceStorageMonitorService: Available File Node Number is [13118191]
+12-03 02:12:45.689  1225  2300 W DeviceStorageMonitorService: updateBroadcasts_filenode(/data) fn_oldLevel:0, fn_newLevel:0, seq:1
+12-03 02:12:45.889  1225  4205 D SemWifiUsabilityStatsMonitor: onWifiUsabilityStats - seqNum 22528, isSameBssidAndFreq true
+12-03 02:12:45.892  2496  2496 D NetworkController.WifiSignalController: notifyListener: visible=true, connected=true, inetCondition=1, isDefault=true, wifiTestReported=true, receivedInetCondition=-1, hideDuringMobileSwitching=false
+12-03 02:12:45.895  1225  2348 I SemWifiLinkQualityMonitor: Link Qos Query: 0.008 ms / 947.016 Mbps (1200 / 0.002 / 1.000)
+12-03 02:12:45.906  1106  1181 I VSyncReactor: Current= 60, TransitioningTo= 60, hwcPeriod= 60, Distance= 0
+12-03 02:12:45.911  1225  2346 I SemWifiServiceDetector: Traff. tracking started
+12-03 02:12:46.409 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:12:46.411 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:12:46.413  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.030278742]
+12-03 02:12:46.414  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.027500875]
+12-03 02:12:46.414  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.9518556]
+12-03 02:12:46.414  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 1.19375 msecs
+12-03 02:12:46.416  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 2.254062 msecs
+12-03 02:12:46.418  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 1.846198 msecs
+12-03 02:12:46.511  1225  3027 D FreecessController: UFZ : com.instagram.android(11645)
+12-03 02:12:46.516  1225  3550 W LocationManagerService: onFreezeStateChanged, uid[10844]=false
+12-03 02:12:46.517  1225  3027 D FreecessController: UFZ : com.instagram.android(0), reason: broadcast
+12-03 02:12:46.517  1225  3027 D FreecessController: com.instagram.android(state: Initial -> Freezeable, Reason: broadcast)
+12-03 02:12:46.517  1225  3550 I PowerManagerService: [PWL] SetWakeLockEnableDisable uid = 10844 , disable= false
+12-03 02:12:46.517  1225  3550 I PowerManagerService: [PWL] can not change uid =  10844
+12-03 02:12:46.518  1225  3027 D BaseRestrictionMgr: Package: com.instagram.android, userid: 0, hostingType: broadcast is allowed by freecess, caller is: com.instagram.android
+12-03 02:12:46.526  1225  1784 E MARsVersionManager: Package name: com.sec.android.app.shealth cannot be found.android.content.pm.PackageManager$NameNotFoundException: com.sec.android.app.shealth
+12-03 02:12:46.556 11645 12243 E msys    : E[N MQTT]readErr(151)=>TCPStreamTransport readErr
+12-03 02:12:46.557 11645 12243 E msys    : E[N MQTT]onReadError(657)=>Read Error: AsyncSocketException: recv() failed (peer=[2a03:2880:f37d:90:face:b00c:0:8e]:443), type = Internal error, errno = 103 (Software caused connection abort)
+12-03 02:12:46.602 11645 11974 W RealtimeClientManager: Channel state: MqttChannelState{mConnectionState=DISCONNECTED, mDisconnectionReason=null, mLastConnectionMs=202275172, mLastDisconnectMs=202374901}
+12-03 02:12:46.616 11645 11974 W RealtimeClientManager: Channel state: MqttChannelState{mConnectionState=CONNECTING, mDisconnectionReason=null, mLastConnectionMs=202275172, mLastDisconnectMs=202374901}
+12-03 02:12:46.620  1225  1225 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@8c445f5
+12-03 02:12:46.659 11645 11974 W RealtimeClientManager: Channel state: MqttChannelState{mConnectionState=CONNECTED, mDisconnectionReason=null, mLastConnectionMs=202275172, mLastDisconnectMs=202374901}
+12-03 02:12:46.708 11645 11974 W RealtimeClientManager: Channel state: MqttChannelState{mConnectionState=CONNECTED_AND_ACKED, mDisconnectionReason=null, mLastConnectionMs=202375010, mLastDisconnectMs=202374901}
+12-03 02:12:46.857   696   696 D io_stats: !@ 179,0 r 19179 880718 w 397 56553 d 0 0 f 0 0 iot 47916 0 th 0 0 0 pt 0 inp 0 0 91552.402
+12-03 02:12:46.857   696   696 D io_stats: !@   8,0 r 51855013 875735576 w 6986472 88686828 d 4088261 73692096 f 0 0 iot 7006272 0 th 0 0 0 pt 0 inp 0 0 91552.403
+12-03 02:12:46.919  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.11517237]
+12-03 02:12:46.920  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.03924371]
+12-03 02:12:46.920  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.9452713]
+12-03 02:12:46.920  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 1.289479 msecs
+12-03 02:12:46.923  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 2.889687 msecs
+12-03 02:12:46.925  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 1.648178 msecs
+12-03 02:12:47.056  4808  5559 I SDHMS:D : SIOP:: AP:315 BAT:287 USB:262 CHG:325 PA:-777 CP:306 WIFI:312 CF:308 BLK:0 SUBBAT:0 SKIN:320 SKINF:-777 SKINB:-777 LRP:320 LRF:-777 LRB:-777 BLRF:313 BLRB:320 APT:-777 APR:-777 
+12-03 02:12:47.056  4808  5559 I SDHMS:D : MODEMQ:: 
+12-03 02:12:47.113  1225  3027 D SGM:GameManager: identifyForegroundApp. com.termux, mCurrentUserId: 0, callerUserId: 0
+12-03 02:12:47.114  1225  3027 D SGM:PkgDataHelper: getGamePkgData(). com.termux
+12-03 02:12:47.114 23151 23219 I PolicyManager: [#CMH#] Is foreground game app: false
+12-03 02:12:47.403  1225  1255 I system_server: Background concurrent copying GC freed 15MB AllocSpace bytes, 47(7696KB) LOS objects, 14% free, 143MB/167MB, paused 101us,127us total 348.551ms
+12-03 02:12:47.412 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:12:47.414 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:12:47.426  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.11374433]
+12-03 02:12:47.426  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.10602218]
+12-03 02:12:47.427  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.92920476]
+12-03 02:12:47.427  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 1.03302 msecs
+12-03 02:12:47.428  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 1.848385 msecs
+12-03 02:12:47.430  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 1.4975 msecs
+12-03 02:12:47.530  1225  3027 D FreecessController: UFZ : com.openai.chatgpt(31287)
+12-03 02:12:47.540  1225  3550 W LocationManagerService: onFreezeStateChanged, uid[10569]=false
+12-03 02:12:47.544  1225  3027 D FreecessController: UFZ : com.openai.chatgpt(0), reason: broadcast
+12-03 02:12:47.545  1225  3027 D FreecessController: com.openai.chatgpt(state: Initial -> Freezeable, Reason: broadcast)
+12-03 02:12:47.545  1225  3550 I PowerManagerService: [PWL] SetWakeLockEnableDisable uid = 10569 , disable= false
+12-03 02:12:47.545  1225  3550 I PowerManagerService: [PWL] can not change uid =  10569
+12-03 02:12:47.545  1225  3027 D BaseRestrictionMgr: Package: com.openai.chatgpt, userid: 0, hostingType: broadcast is allowed by freecess, caller is: com.google.android.gms
+12-03 02:12:47.554  1299  7381 I CameraService: onUidStateChanged: uid=10569, procState is changed. (15 -> 11)
+12-03 02:12:47.557  1225  1784 E MARsVersionManager: Package name: com.sec.android.app.shealth cannot be found.android.content.pm.PackageManager$NameNotFoundException: com.sec.android.app.shealth
+12-03 02:12:47.638  1225  1784 E MARsVersionManager: Package name: com.sec.android.app.shealth cannot be found.android.content.pm.PackageManager$NameNotFoundException: com.sec.android.app.shealth
+12-03 02:12:47.715  1225  1784 E MARsVersionManager: Package name: com.sec.android.app.shealth cannot be found.android.content.pm.PackageManager$NameNotFoundException: com.sec.android.app.shealth
+12-03 02:12:47.718  1225  2394 D NetdEventListenerService: DNS Requested by : 103, 10844
+12-03 02:12:47.719  1299  7381 I CameraService: onUidStateChanged: uid=10569, procState is changed. (11 -> 15)
+12-03 02:12:47.737  1225  4935 W PackageConfigPersister: App-specific configuration not found for packageName: com.openai.chatgpt and userId: 0
+12-03 02:12:47.756   728   728 W keymaster_tee: [WRN]begin req PARAMS: A3 D4 
+12-03 02:12:47.772   728   728 D keymaster_swd: keymaster_swd [WRN] (km_usage_expire_datetime_valid:223) for purpose 2 we shuldn't check KM_TAG_USAGE_EXPIRE_DATETIME
+12-03 02:12:47.772   728   728 D keymaster_swd: keymaster_swd [WRN] (asymm_pad_to_openssl:46) unknown padding mode: 0
+12-03 02:12:47.772   728   728 D keymaster_swd: keymaster_swd [WRN] (swd_run_cb:260) swd_begin() returns 0
+12-03 02:12:47.773   721 17146 I keystore2: keystore2::security_level: In create_operation. Success to create IKeystoreOperation. 10569, None
+12-03 02:12:47.778   728   728 D keymaster_swd: keymaster_swd [WRN] (swd_run_cb:260) swd_finish() returns 0
+12-03 02:12:47.799  1225  2394 D NetdEventListenerService: DNS Requested by : 103, 10569
+12-03 02:12:47.809  1024  1024 I android.hardware.health@2.1-service-samsung: updateLrpSysfs: write: 320
+12-03 02:12:47.845  1029 31091 I sensors-hal: handle_sns_std_sensor_event:276, [SSC_LIGHT] P: 0(0),m:0,a:0,b:1,c:0,d:0,ag:0,dg:60,it:1824,br:17
+12-03 02:12:47.862  1225  4935 D ApplicationPolicy: isStatusBarNotificationAllowedAsUser: packageName = com.openai.chatgpt,userId = 0
+12-03 02:12:47.866  1225  4935 D ApplicationPolicy: isStatusBarNotificationAllowedAsUser: packageName = com.openai.chatgpt,userId = 0
+12-03 02:12:47.883  3086  7229 D androidtc: Initializing SystemTextClassifier, type = System
+12-03 02:12:47.920  4678 13280 I SSS:TextClassifierDelegateFactory: getTextClassifierDelegate textLanguage
+12-03 02:12:47.931  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.10828259]
+12-03 02:12:47.931  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.33920535]
+12-03 02:12:47.931  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.9744522]
+12-03 02:12:47.931  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 0.756197 msecs
+12-03 02:12:47.933  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 1.32375 msecs
+12-03 02:12:47.934  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 1.125781 msecs
+12-03 02:12:48.052  4678 13281 I SSS:TextClassifierDelegateFactory: getTextClassifierDelegate textLanguage
+12-03 02:12:48.075  1225  1225 I Telecom:SamsungTelecomServiceImpl: isInManagedCall - callingPackage : android
+12-03 02:12:48.080  1225  1225 D NotificationService: MultiStar Ghost Floatiog on, List = [com.saggitt.omega]
+12-03 02:12:48.083  1225  1225 D EdgeLightingManager: isCallingUserSupported : callingUserId=0, mUserId=0, isDualAppId=false, isKnoxId=false
+12-03 02:12:48.084  1225  1225 D EdgeLightingManager: showForNotification : isInteractive=true, isHeadUp=true, color=0, canBypassDnd=false, sbn = StatusBarNotification(pkg=com.openai.chatgpt user=UserHandle{0} id=0 tag=calpico-message6b0b7d4dc26c83e9944cd18c1faf8fad key=0|com.openai.chatgpt|0|calpico-message6b0b7d4dc26c83e9944cd18c1faf8fad|10569: Notification(channel=chatgpt_messaging shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0x00000000 groupKey=calpico-message actions=3 vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0))
+12-03 02:12:48.084  1225  1225 D EdgeLightingManager: showForNotification : return false by isIntercepted
+12-03 02:12:48.096  2458  2458 I FreeformContainer: [SmartPopupViewService] onNotificationPosted: StatusBarNotification(pkg=com.openai.chatgpt user=UserHandle{0} id=0 tag=calpico-message6b0b7d4dc26c83e9944cd18c1faf8fad key=0|com.openai.chatgpt|0|calpico-message6b0b7d4dc26c83e9944cd18c1faf8fad|10569: Notification(channel=chatgpt_messaging shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0x00000000 groupKey=calpico-message actions=3 vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0))
+12-03 02:12:48.097  5038  5038 I Edge.badge: updateBadge item = com.openai.chatgpt:0 1
+12-03 02:12:48.100  2496  2496 D InterruptionStateProvider: Group alert behavior is suppressed but we want to alert bubble
+12-03 02:12:48.100  2496  2496 D InterruptionStateProvider: Group alert behavior is suppressed but we want to alert bubble
+12-03 02:12:48.105  3091  3091 I Launcher.NotificationListener: onNotificationPosted : com.openai.chatgpt number : 0
+12-03 02:12:48.108  1106  1181 I VSyncReactor: Current= 60, TransitioningTo= 60, hwcPeriod= 60, Distance= 0
+12-03 02:12:48.108  3091  3270 I Launcher.NotificationListener: notificationIsValidForUI : com.openai.chatgpt missingTitleAndText : false isGroupHeader : false
+12-03 02:12:48.301  2496  2496 D BubblesManager: onEntryUpdated : shouldBubbleUp=false ,key=0|com.openai.chatgpt|0|calpico-message6b0b7d4dc26c83e9944cd18c1faf8fad|10569
+12-03 02:12:48.321  2496  2496 I FaceWidgetPositionAlgorithm: getClockContainerHeight() supplier = 309, bottom margin = 0, real height = 381
+12-03 02:12:48.321  2496  2496 I FaceWidgetPositionAlgorithm: getClockContainerHeight() supplier = 309, bottom margin = 72, real height = 381
+12-03 02:12:48.322  2496  2496 I FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 0 container Visibility = 8, isValid = false, mIsDozing = false, fraction = 1.0, source = 0, target = 0
+12-03 02:12:48.322  2496  2496 I FaceWidgetPositionAlgorithm: getMediaContainerHeight() supplier = 0
+12-03 02:12:48.341  2496  2595 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 02:12:48.382  2496  2496 I FaceWidgetPositionAlgorithm: getClockContainerHeight() supplier = 309, bottom margin = 0, real height = 381
+12-03 02:12:48.382  2496  2496 I FaceWidgetPositionAlgorithm: getClockContainerHeight() supplier = 309, bottom margin = 72, real height = 381
+12-03 02:12:48.382  2496  2496 I FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 0 container Visibility = 8, isValid = false, mIsDozing = false, fraction = 1.0, source = 0, target = 0
+12-03 02:12:48.382  2496  2496 I FaceWidgetPositionAlgorithm: getMediaContainerHeight() supplier = 0
+12-03 02:12:48.410  2496  2496 I FaceWidgetPositionAlgorithm: getClockContainerHeight() supplier = 309, bottom margin = 0, real height = 381
+12-03 02:12:48.410  2496  2496 I FaceWidgetPositionAlgorithm: getClockContainerHeight() supplier = 309, bottom margin = 72, real height = 381
+12-03 02:12:48.410  2496  2496 I FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 0 container Visibility = 8, isValid = false, mIsDozing = false, fraction = 1.0, source = 0, target = 0
+12-03 02:12:48.410  2496  2496 I FaceWidgetPositionAlgorithm: getMediaContainerHeight() supplier = 0
+12-03 02:12:48.416 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:12:48.417 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:12:48.435  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.109800234]
+12-03 02:12:48.436  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.019379735]
+12-03 02:12:48.436  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.9877401]
+12-03 02:12:48.436  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 0.845781 msecs
+12-03 02:12:48.438  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 1.461302 msecs
+12-03 02:12:48.439  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 1.266614 msecs
+12-03 02:12:48.562 13203 13203 I atrace  : Dumping trace
+12-03 02:12:48.696  1032 13184 I HYPER-HAL: [RequestManager.cpp]releaseLocked(): Released ID : 773164
+12-03 02:12:48.743  1225  1784 E MARsVersionManager: Package name: com.sec.android.app.shealth cannot be found.android.content.pm.PackageManager$NameNotFoundException: com.sec.android.app.shealth
+12-03 02:12:48.859   696   696 D io_stats: !@   8,0 r 51858510 875790768 w 6987611 88709752 d 4088261 73692096 f 0 0 iot 7006716 0 th 0 0 0 pt 0 inp 0 0 91554.405
+12-03 02:12:48.876  1029 31120 I sensors-hal: handle_sns_client_event:252, auto_rotation_debug_2 mode,255, type,1,0 acc,-0.067,0.160,9.708, ar,0, ver,10
+12-03 02:12:48.912  1225  4205 D SemWifiUsabilityStatsMonitor: onWifiUsabilityStats - seqNum 22529, isSameBssidAndFreq true
+12-03 02:12:48.913  1225  2348 I SemWifiLinkQualityMonitor: Link Qos Query: 0.017 ms / 468.088 Mbps (1080 / 0.006 / 1.233)
+12-03 02:12:49.396  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.08438891]
+12-03 02:12:49.396  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.51949835]
+12-03 02:12:49.396  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.96646833]
+12-03 02:12:49.397  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 1.275625 msecs
+12-03 02:12:49.399  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 2.534167 msecs
+12-03 02:12:49.401  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 1.570989 msecs
+12-03 02:12:49.419 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:12:49.420 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:12:49.902  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.13263632]
+12-03 02:12:49.903  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.30394247]
+12-03 02:12:49.903  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.6734782]
+12-03 02:12:49.903  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 1.392552 msecs
+12-03 02:12:49.906  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 2.280364 msecs
+12-03 02:12:49.908  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 1.934844 msecs
+12-03 02:12:50.294  1225  3550 D FreecessController: org.breezyweather(10395) is important[!isUidIdle]
+12-03 02:12:50.295  1225  3550 D FreecessController: me.velc.devqs(10397) is important[!isUidIdle]
+12-03 02:12:50.329   722   722 E android.hardware.atrace@1.0-service: Failed to disable tracing on: /sys/kernel/debug/tracing/events/mdss/enable
+12-03 02:12:50.329   722   722 E android.hardware.atrace@1.0-service: Failed to disable tracing on: /sys/kernel/debug/tracing/events/mali_systrace/enable
+12-03 02:12:50.329   722   722 E android.hardware.atrace@1.0-service: Failed to disable tracing on: /sys/kernel/debug/tracing/events/kmem/ion_alloc_buffer_start/enable
+12-03 02:12:50.400 13285 13285 I perfetto:           probes.cc:104 Starting /system/bin/traced_probes service
+12-03 02:12:50.402 13285 13290 I perfetto: _activity_trigger.cc:71 mm_events ftrace instance not found. Triggering of traces on memory pressure will not be available on this device.
+12-03 02:12:50.403 13285 13285 I perfetto:  probes_producer.cc:298 Connected to the service
+12-03 02:12:50.409  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.03769109]
+12-03 02:12:50.410  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.38213375]
+12-03 02:12:50.410  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.7382627]
+12-03 02:12:50.410  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 0.859479 msecs
+12-03 02:12:50.412  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 1.58599 msecs
+12-03 02:12:50.413  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 1.209792 msecs
+12-03 02:12:50.421 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:12:50.422 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:12:50.507  1225  4991 I EDMNativeHelperService: isScreenCaptureEnabled
+12-03 02:12:50.508  1225  4991 D RestrictionPolicy: isScreenCaptureEnabled : ret=true userId=0
+12-03 02:12:50.508 13288 13288 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-03 02:12:50.559   627   639 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-03 02:12:50.669 26476 26476 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.telemetry.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-03 02:12:50.726  1029 31091 I sensors-hal: handle_sns_std_sensor_event:276, [SSC_LIGHT] P: 0(0),m:0,a:0,b:1,c:0,d:0,ag:0,dg:60,it:1824,br:17
+12-03 02:12:50.860   696   696 D io_stats: !@   8,0 r 51858632 875793820 w 6987611 88709752 d 4088261 73692096 f 0 0 iot 7006736 0 th 0 0 0 pt 0 inp 0 0 91556.406
+12-03 02:12:50.914  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.093926266]
+12-03 02:12:50.915  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.077575095]
+12-03 02:12:50.915  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.9706956]
+12-03 02:12:50.915  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 1.259375 msecs
+12-03 02:12:50.917  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 1.621823 msecs
+12-03 02:12:50.918  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 1.689479 msecs

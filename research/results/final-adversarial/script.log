@@ -1,0 +1,11 @@
+tmp=/data/data/com.termux/files/usr/tmp
+case1 symlink
+case2 fifo
+case3 truncated
+case4 huge
+case5 device
+case6 ack-symlink
+case7 valid
+frame 0 0.01s 0.00fps
+case8 producer-killed
+DONE

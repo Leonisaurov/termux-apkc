@@ -1,0 +1,1402 @@
+--------- beginning of main
+12-03 02:12:00.974  1225  2302 W SearchableInfo: Invalid searchable metadata for ai.powerup.stori/org.chat21.android.ui.contacts.activites.ContactListActivity: Search label must be a resource reference.
+12-03 02:12:00.985  1225  4985 D InputDispatcher: Inject key (12846/2000): action=0, f=0x0, d=-1, time=91506530999778
+12-03 02:12:00.985  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+--------- beginning of system
+12-03 02:12:00.986  1225  2242 D PowerManagerService: [api] userActivityFromNative :  (event: 1 flags: 0 displayId: 0) eventTime = 91506530
+12-03 02:12:00.986  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:00.986  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:00.986  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:00.986  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:00.987  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:00.993 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: setInTouchMode(false), android.view.ViewRootImpl.checkForLeavingTouchModeAndConsume:9383 android.view.ViewRootImpl.-$$Nest$mcheckForLeavingTouchModeAndConsume:0 android.view.ViewRootImpl$EarlyPostImeInputStage.processKeyEvent:7707 android.view.ViewRootImpl$EarlyPostImeInputStage.onProcess:7691 android.view.ViewRootImpl$InputStage.deliver:7213 android.view.ViewRootImpl$InputStage.onDeliverToNext:7270 android.view.ViewRootImpl$InputStage.forward:7236 android.view.ViewRootImpl$AsyncInputStage.forward:7467 android.view.ViewRootImpl$ImeInputStage.onFinishedInputEvent:7676 android.view.inputmethod.InputMethodManager$PendingEvent.run:3897 
+12-03 02:12:00.993 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:00.994  1225  4990 D InputDispatcher: Touch mode switch rejected, caller (pid=0, uid=10774) doesn't own the focused window nor none of the previously interacted window
+12-03 02:12:00.995  1225  4985 D InputDispatcher: Inject key (12846/2000): action=1, f=0x0, d=-1, time=91506530999778
+12-03 02:12:00.995  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:00.995  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:00.996 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:00.996  1225  4985 D InputDispatcher: Inject key (12846/2000): action=0, f=0x0, d=-1, time=91506530999778
+12-03 02:12:00.996  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:00.997  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:00.997 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:00.998  1225  4985 D InputDispatcher: Inject key (12846/2000): action=1, f=0x0, d=-1, time=91506530999778
+12-03 02:12:00.998  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:00.998  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:00.999 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:00.999  1225  1589 E AppOps  : User 150, OP 0 is restricted by 1000
+12-03 02:12:00.999  1225  1589 E AppOps  : User 150, OP 0 is restricted by 1000
+12-03 02:12:00.999  1225  1589 E AppOps  : User 150, OP 1 is restricted by 1000
+12-03 02:12:00.999  1225  1589 E AppOps  : User 150, OP 1 is restricted by 1000
+12-03 02:12:00.999  1225  4985 D InputDispatcher: Inject key (12846/2000): action=0, f=0x0, d=-1, time=91506530999778
+12-03 02:12:00.999  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:00.999  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:01.000  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.000  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.000  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.000 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:01.000  1225  4985 D InputDispatcher: Inject key (12846/2000): action=1, f=0x0, d=-1, time=91506530999778
+12-03 02:12:01.000  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:01.001  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:01.001  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.001  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.001 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:01.002  1225  4985 D InputDispatcher: Inject key (12846/2000): action=0, f=0x0, d=-1, time=91506530999778
+12-03 02:12:01.002  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:01.002  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:01.002 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:01.003  1225  4985 D InputDispatcher: Inject key (12846/2000): action=1, f=0x0, d=-1, time=91506530999778
+12-03 02:12:01.003  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:01.003  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:01.004 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:01.014  1225  1589 E AppOps  : User 150, OP 1 is restricted by 1000
+12-03 02:12:01.014  1225  1589 E AppOps  : User 150, OP 0 is restricted by 1000
+12-03 02:12:01.016  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.016  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.016  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.016  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.020  1225  1589 E AppOps  : User 150, OP 0 is restricted by 1000
+12-03 02:12:01.020  1225  1589 E AppOps  : User 150, OP 0 is restricted by 1000
+12-03 02:12:01.020  1225  1589 E AppOps  : User 150, OP 1 is restricted by 1000
+12-03 02:12:01.020  1225  1589 E AppOps  : User 150, OP 1 is restricted by 1000
+12-03 02:12:01.037  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.037  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.037  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.037  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.048  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.048  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.048  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.048  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.054  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.gba2apk.install.g729041b940afe031' not found Error while validating document (android$apps-db/apps, com.gba2apk.install.g729041b940afe031)
+12-03 02:12:01.054  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.gba2apk.install.g729041b940afe031' not found
+12-03 02:12:01.054  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.gameloft.android.ANMP.GloftDMHM.charles' not found Error while validating document (android$apps-db/apps, com.gameloft.android.ANMP.GloftDMHM.charles)
+12-03 02:12:01.054  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.gameloft.android.ANMP.GloftDMHM.charles' not found
+12-03 02:12:01.054  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-kz.codingOnTheMoon.codeassistlibgdxtemplatev1' not found Error while validating document (android$apps-db/apps, kz.codingOnTheMoon.codeassistlibgdxtemplatev1)
+12-03 02:12:01.054  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-kz.codingOnTheMoon.codeassistlibgdxtemplatev1' not found
+12-03 02:12:01.054  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-io.jeph.pipkin' not found Error while validating document (android$apps-db/apps, io.jeph.pipkin)
+12-03 02:12:01.054  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-io.jeph.pipkin' not found
+12-03 02:12:01.054  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-dev.codeassist.ndk' not found Error while validating document (android$apps-db/apps, dev.codeassist.ndk)
+12-03 02:12:01.054  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-dev.codeassist.ndk' not found
+12-03 02:12:01.054  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-io.github.acidefluorhydrique.geminiassist' not found Error while validating document (android$apps-db/apps, io.github.acidefluorhydrique.geminiassist)
+12-03 02:12:01.054  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-io.github.acidefluorhydrique.geminiassist' not found
+12-03 02:12:01.054  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.samsung.android.scloud' not found Error while validating document (android$apps-db/apps, com.samsung.android.scloud)
+12-03 02:12:01.054  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.samsung.android.scloud' not found
+12-03 02:12:01.054  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.valvesoftware.steamlink' not found Error while validating document (android$apps-db/apps, com.valvesoftware.steamlink)
+12-03 02:12:01.054  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.valvesoftware.steamlink' not found
+12-03 02:12:01.054  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-org.chromium.content_shell_apk' not found Error while validating document (android$apps-db/apps, org.chromium.content_shell_apk)
+12-03 02:12:01.054  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-org.chromium.content_shell_apk' not found
+12-03 02:12:01.054  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.vanabette.contractbreeder' not found Error while validating document (android$apps-db/apps, com.vanabette.contractbreeder)
+12-03 02:12:01.054  1225  4985 D InputDispatcher: Inject key (12856/2000): action=0, f=0x0, d=-1, time=91506600000000
+12-03 02:12:01.055  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:01.055  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.vanabette.contractbreeder' not found
+12-03 02:12:01.055  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.gba2apk.install.g953620b49cda0fd8' not found Error while validating document (android$apps-db/apps, com.gba2apk.install.g953620b49cda0fd8)
+12-03 02:12:01.055  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.gba2apk.install.g953620b49cda0fd8' not found
+12-03 02:12:01.055  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-ai.opencode.mobilecode' not found Error while validating document (android$apps-db/apps, ai.opencode.mobilecode)
+12-03 02:12:01.055  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-ai.opencode.mobilecode' not found
+12-03 02:12:01.055  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-ai.notrack.app' not found Error while validating document (android$apps-db/apps, ai.notrack.app)
+12-03 02:12:01.055  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-ai.notrack.app' not found
+12-03 02:12:01.055  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.snooptiger9.bkey' not found Error while validating document (android$apps-db/apps, com.snooptiger9.bkey)
+12-03 02:12:01.055  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.snooptiger9.bkey' not found
+12-03 02:12:01.055  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-ai.x.grok' not found Error while validating document (android$apps-db/apps, ai.x.grok)
+12-03 02:12:01.055  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-ai.x.grok' not found
+12-03 02:12:01.055  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.dirty.init' not found Error while validating document (android$apps-db/apps, com.dirty.init)
+12-03 02:12:01.055  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.dirty.init' not found
+12-03 02:12:01.055  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.dfi.probe' not found Error while validating document (android$apps-db/apps, com.dfi.probe)
+12-03 02:12:01.055  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:01.055 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:01.056  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.dfi.probe' not found
+12-03 02:12:01.056  1225  4985 D InputDispatcher: Inject key (12856/2000): action=1, f=0x0, d=-1, time=91506600000000
+12-03 02:12:01.057  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:01.057  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.castlewrath.hexpress' not found Error while validating document (android$apps-db/apps, com.castlewrath.hexpress)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.castlewrath.hexpress' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.freebuff.app' not found Error while validating document (android$apps-db/apps, com.freebuff.app)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.freebuff.app' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.aura' not found Error while validating document (android$apps-db/apps, com.facebook.aura)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.aura' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.gba2apk.factory' not found Error while validating document (android$apps-db/apps, com.gba2apk.factory)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.gba2apk.factory' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-studio.gba.app' not found Error while validating document (android$apps-db/apps, studio.gba.app)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-studio.gba.app' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.example.harness' not found Error while validating document (android$apps-db/apps, com.example.harness)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.example.harness' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-app.local1st.files' not found Error while validating document (android$apps-db/apps, app.local1st.files)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-app.local1st.files' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.iron.ball' not found Error while validating document (android$apps-db/apps, com.iron.ball)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.iron.ball' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.sidhant.colorbook' not found Error while validating document (android$apps-db/apps, com.sidhant.colorbook)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.sidhant.colorbook' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.tyron.code' not found Error while validating document (android$apps-db/apps, com.tyron.code)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.tyron.code' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.termux' not found Error while validating document (android$apps-db/apps, com.termux)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.termux' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.widgetable.theme.android' not found Error while validating document (android$apps-db/apps, com.widgetable.theme.android)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.widgetable.theme.android' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.inputleaf.android' not found Error while validating document (android$apps-db/apps, com.inputleaf.android)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.inputleaf.android' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.verdettoqr.scanner' not found Error while validating document (android$apps-db/apps, com.verdettoqr.scanner)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.verdettoqr.scanner' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.replit.app' not found Error while validating document (android$apps-db/apps, com.replit.app)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.replit.app' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-org.fossify.voicerecorder' not found Error while validating document (android$apps-db/apps, org.fossify.voicerecorder)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-org.fossify.voicerecorder' not found
+12-03 02:12:01.057 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.AmberwindGames.LifeandLemon' not found Error while validating document (android$apps-db/apps, com.AmberwindGames.LifeandLemon)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.AmberwindGames.LifeandLemon' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-app.komikku' not found Error while validating document (android$apps-db/apps, app.komikku)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-app.komikku' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.tongyi.intl' not found Error while validating document (android$apps-db/apps, com.tongyi.intl)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.tongyi.intl' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-org.chromium.thorium' not found Error while validating document (android$apps-db/apps, org.chromium.thorium)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-org.chromium.thorium' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.mi.app' not found Error while validating document (android$apps-db/apps, com.mi.app)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.mi.app' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.stella' not found Error while validating document (android$apps-db/apps, com.facebook.stella)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.stella' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.anthropic.claude' not found Error while validating document (android$apps-db/apps, com.anthropic.claude)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.anthropic.claude' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.katana' not found Error while validating document (android$apps-db/apps, com.facebook.katana)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.katana' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.tencent.workbuddy.app' not found Error while validating document (android$apps-db/apps, com.tencent.workbuddy.app)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.tencent.workbuddy.app' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.sec.android.easyMover' not found Error while validating document (android$apps-db/apps, com.sec.android.easyMover)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.sec.android.easyMover' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-lust.in.suburbs' not found Error while validating document (android$apps-db/apps, lust.in.suburbs)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-lust.in.suburbs' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-me.phie.tawc' not found Error while validating document (android$apps-db/apps, me.phie.tawc)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-me.phie.tawc' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.lite' not found Error while validating document (android$apps-db/apps, com.facebook.lite)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.lite' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.dmi3dmi3.saywhen' not found Error while validating document (android$apps-db/apps, com.dmi3dmi3.saywhen)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.dmi3dmi3.saywhen' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.nintendo.zaka.charles' not found Error while validating document (android$apps-db/apps, com.nintendo.zaka.charles)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.nintendo.zaka.charles' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.orca' not found Error while validating document (android$apps-db/apps, com.facebook.orca)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.orca' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-tv.cleanyour.app' not found Error while validating document (android$apps-db/apps, tv.cleanyour.app)
+12-03 02:12:01.057  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-tv.cleanyour.app' not found
+12-03 02:12:01.057  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-dev.codeassist.dart' not found Error while validating document (android$apps-db/apps, dev.codeassist.dart)
+12-03 02:12:01.058  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-dev.codeassist.dart' not found
+12-03 02:12:01.058  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.openai.chatgpt' not found Error while validating document (android$apps-db/apps, com.openai.chatgpt)
+12-03 02:12:01.058  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.openai.chatgpt' not found
+12-03 02:12:01.058  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.mi.app.xd' not found Error while validating document (android$apps-db/apps, com.mi.app.xd)
+12-03 02:12:01.058  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.mi.app.xd' not found
+12-03 02:12:01.058  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.example.codegame' not found Error while validating document (android$apps-db/apps, com.example.codegame)
+12-03 02:12:01.058  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.example.codegame' not found
+12-03 02:12:01.058  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-org.webgpt.app' not found Error while validating document (android$apps-db/apps, org.webgpt.app)
+12-03 02:12:01.058  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-org.webgpt.app' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.castlewrath.hexpress' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.tyron.code' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-tv.cleanyour.app' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-dev.codeassist.ndk' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.replit.app' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.iron.ball' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-lust.in.suburbs' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.openai.chatgpt' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-app.komikku' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.dmi3dmi3.saywhen' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.widgetable.theme.android' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.mi.app.xd' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-org.chromium.content_shell_apk' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.gba2apk.factory' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-org.chromium.thorium' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-io.jeph.pipkin' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-ai.opencode.mobilecode' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-org.fossify.voicerecorder' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.snooptiger9.bkey' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.nintendo.zaka.charles' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-ai.notrack.app' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-org.webgpt.app' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.tencent.workbuddy.app' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.inputleaf.android' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.gba2apk.install.g729041b940afe031' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.gameloft.android.ANMP.GloftDMHM.charles' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.AmberwindGames.LifeandLemon' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.dirty.init' not found
+12-03 02:12:01.059  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-ai.x.grok' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-app.local1st.files' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.freebuff.app' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.example.harness' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.katana' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-kz.codingOnTheMoon.codeassistlibgdxtemplatev1' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.gba2apk.install.g953620b49cda0fd8' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.vanabette.contractbreeder' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.example.codegame' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.dfi.probe' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.aura' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.lite' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.orca' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-io.github.acidefluorhydrique.geminiassist' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.stella' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.tongyi.intl' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.mi.app' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.verdettoqr.scanner' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.samsung.android.scloud' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.termux' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.sec.android.easyMover' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.anthropic.claude' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.sidhant.colorbook' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-studio.gba.app' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-me.phie.tawc' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-dev.codeassist.dart' not found
+12-03 02:12:01.060  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.valvesoftware.steamlink' not found
+12-03 02:12:01.180  1225  2394 D NetdEventListenerService: DNS Requested by : 103, 10413, 4, false
+12-03 02:12:01.181  1225  2394 D NetdEventListenerService: DNS Requested by : 103, 10413
+12-03 02:12:01.189  1225  1589 W Looper  : Slow dispatch took 132ms android.fg h=android.os.Handler c=<recycled PooledLambda@1956aec> m=0
+12-03 02:12:01.191  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.191  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.191  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.191  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.191  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.191  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.193  1225  1784 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.193  3535  3587 I RequestManager_FLP: onOpChanged, op=0 / packageName=com.samsung.android.mcfds
+12-03 02:12:01.193  1225  1589 E AppOps  : User 150, OP 0 is restricted by 1000
+12-03 02:12:01.193  1225  1589 E AppOps  : User 150, OP 0 is restricted by 1000
+12-03 02:12:01.193  1225  1589 E AppOps  : User 150, OP 1 is restricted by 1000
+12-03 02:12:01.193  1225  1589 E AppOps  : User 150, OP 1 is restricted by 1000
+12-03 02:12:01.194  3535  3587 I RequestManager_FLP: onOpChanged, op=0 / packageName=com.samsung.android.mcfds
+12-03 02:12:01.194  1225  1784 E AppOps  : User 150, OP 1 is restricted by 1000
+12-03 02:12:01.200  1225  1589 E AppOps  : User 150, OP 1 is restricted by 1000
+12-03 02:12:01.200  1225  1589 E AppOps  : User 150, OP 0 is restricted by 1000
+12-03 02:12:01.201  1225  1589 I CompanionDeviceManagerService: onPackageModified() u0/com.termux
+12-03 02:12:01.208  1225  4701 W AppSearchIcing: status-util.h:31: Error: 3, Message: Invalid cycle detected in type configs. 'android$apps-db/AppFunctionNamedDataTypeMetadataDocument-com.google.android.googlequicksearchbox' references or inherits from itself.
+12-03 02:12:01.209  1225  4701 W AppSearchResult: Converting throwable to failed result.
+12-03 02:12:01.209  1225  4701 W AppSearchResult: android.app.appsearch.exceptions.AppSearchException: Invalid cycle detected in type configs. 'android$apps-db/AppFunctionNamedDataTypeMetadataDocument-com.google.android.googlequicksearchbox' references or inherits from itself.
+12-03 02:12:01.209  1225  4701 W AppSearchResult: 	at com.android.server.appsearch.external.localstorage.AppSearchImpl.checkCodeOneOf(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:22)
+12-03 02:12:01.209  1225  4701 W AppSearchResult: 	at com.android.server.appsearch.external.localstorage.AppSearchImpl.checkSuccess(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:7)
+12-03 02:12:01.209  1225  4701 W AppSearchResult: 	at com.android.server.appsearch.external.localstorage.AppSearchImpl.doSetSchemaNoChangeNotificationLocked(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:695)
+12-03 02:12:01.209  1225  4701 W AppSearchResult: 	at com.android.server.appsearch.external.localstorage.AppSearchImpl.setSchema(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:128)
+12-03 02:12:01.209  1225  4701 W AppSearchResult: 	at com.android.server.appsearch.AppSearchManagerService$Stub.lambda$setSchema$0(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:21)
+12-03 02:12:01.209  1225  4701 W AppSearchResult: 	at com.android.server.appsearch.AppSearchManagerService$Stub$$ExternalSyntheticLambda10.run(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:41)
+12-03 02:12:01.209  1225  4701 W AppSearchResult: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1154)
+12-03 02:12:01.209  1225  4701 W AppSearchResult: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:652)
+12-03 02:12:01.209  1225  4701 W AppSearchResult: 	at java.lang.Thread.run(Thread.java:1564)
+12-03 02:12:01.209  1225  4710 E AppSearchAppIndxrHlp: Failed to setSchema in batch due to invalid schema.
+12-03 02:12:01.209  1225  4710 E AppSearchAppIndxrHlp: android.app.appsearch.exceptions.AppSearchException: Invalid cycle detected in type configs. 'android$apps-db/AppFunctionNamedDataTypeMetadataDocument-com.google.android.googlequicksearchbox' references or inherits from itself.
+12-03 02:12:01.209  1225  4710 E AppSearchAppIndxrHlp: 	at com.android.server.appsearch.sync.SyncAppSearchBase.executeAppSearchResultOperation(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:50)
+12-03 02:12:01.209  1225  4710 E AppSearchAppIndxrHlp: 	at com.android.server.appsearch.sync.SyncAppSearchSessionImpl.setSchema(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:20)
+12-03 02:12:01.209  1225  4710 E AppSearchAppIndxrHlp: 	at com.android.server.appsearch.appsindexer.AppSearchHelper.setSchemasForPackages(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:420)
+12-03 02:12:01.209  1225  4710 E AppSearchAppIndxrHlp: 	at com.android.server.appsearch.appsindexer.AppsIndexerImpl.doUpdateIncrementalPut(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:198)
+12-03 02:12:01.209  1225  4710 E AppSearchAppIndxrHlp: 	at com.android.server.appsearch.appsindexer.AppsIndexerUserInstance.doUpdate(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:129)
+12-03 02:12:01.209  1225  4710 E AppSearchAppIndxrHlp: 	at com.android.server.appsearch.appsindexer.AppsIndexerUserInstance$$ExternalSyntheticLambda3.run(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:9)
+12-03 02:12:01.209  1225  4710 E AppSearchAppIndxrHlp: 	at com.android.server.appsearch.appsindexer.AppsIndexerUserInstance$$ExternalSyntheticLambda0.run(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:10)
+12-03 02:12:01.209  1225  4710 E AppSearchAppIndxrHlp: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1154)
+12-03 02:12:01.209  1225  4710 E AppSearchAppIndxrHlp: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:652)
+12-03 02:12:01.209  1225  4710 E AppSearchAppIndxrHlp: 	at java.lang.Thread.run(Thread.java:1564)
+12-03 02:12:01.218  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.218  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.218  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.218  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.229  1225  4701 W AppSearchIcing: status-util.h:31: Error: 3, Message: Invalid cycle detected in type configs. 'android$apps-db/AppFunctionNamedDataTypeMetadataDocument-com.google.android.googlequicksearchbox' references or inherits from itself.
+12-03 02:12:01.229  1225  4701 W AppSearchResult: Converting throwable to failed result.
+12-03 02:12:01.229  1225  4701 W AppSearchResult: android.app.appsearch.exceptions.AppSearchException: Invalid cycle detected in type configs. 'android$apps-db/AppFunctionNamedDataTypeMetadataDocument-com.google.android.googlequicksearchbox' references or inherits from itself.
+12-03 02:12:01.229  1225  4701 W AppSearchResult: 	at com.android.server.appsearch.external.localstorage.AppSearchImpl.checkCodeOneOf(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:22)
+12-03 02:12:01.229  1225  4701 W AppSearchResult: 	at com.android.server.appsearch.external.localstorage.AppSearchImpl.checkSuccess(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:7)
+12-03 02:12:01.229  1225  4701 W AppSearchResult: 	at com.android.server.appsearch.external.localstorage.AppSearchImpl.doSetSchemaNoChangeNotificationLocked(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:695)
+12-03 02:12:01.229  1225  4701 W AppSearchResult: 	at com.android.server.appsearch.external.localstorage.AppSearchImpl.setSchema(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:128)
+12-03 02:12:01.229  1225  4701 W AppSearchResult: 	at com.android.server.appsearch.AppSearchManagerService$Stub.lambda$setSchema$0(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:21)
+12-03 02:12:01.229  1225  4701 W AppSearchResult: 	at com.android.server.appsearch.AppSearchManagerService$Stub$$ExternalSyntheticLambda10.run(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:41)
+12-03 02:12:01.229  1225  4701 W AppSearchResult: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1154)
+12-03 02:12:01.229  1225  4701 W AppSearchResult: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:652)
+12-03 02:12:01.229  1225  4701 W AppSearchResult: 	at java.lang.Thread.run(Thread.java:1564)
+12-03 02:12:01.230  1225  4710 E AppSearchAppIndxrHlp: Skipping invalid schemas for package: com.google.android.googlequicksearchbox
+12-03 02:12:01.230  1225  4710 E AppSearchAppIndxrHlp: android.app.appsearch.exceptions.AppSearchException: Invalid cycle detected in type configs. 'android$apps-db/AppFunctionNamedDataTypeMetadataDocument-com.google.android.googlequicksearchbox' references or inherits from itself.
+12-03 02:12:01.230  1225  4710 E AppSearchAppIndxrHlp: 	at com.android.server.appsearch.sync.SyncAppSearchBase.executeAppSearchResultOperation(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:50)
+12-03 02:12:01.230  1225  4710 E AppSearchAppIndxrHlp: 	at com.android.server.appsearch.sync.SyncAppSearchSessionImpl.setSchema(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:20)
+12-03 02:12:01.230  1225  4710 E AppSearchAppIndxrHlp: 	at com.android.server.appsearch.appsindexer.AppSearchHelper.setSchemasForPackages(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:520)
+12-03 02:12:01.230  1225  4710 E AppSearchAppIndxrHlp: 	at com.android.server.appsearch.appsindexer.AppsIndexerImpl.doUpdateIncrementalPut(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:198)
+12-03 02:12:01.230  1225  4710 E AppSearchAppIndxrHlp: 	at com.android.server.appsearch.appsindexer.AppsIndexerUserInstance.doUpdate(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:129)
+12-03 02:12:01.230  1225  4710 E AppSearchAppIndxrHlp: 	at com.android.server.appsearch.appsindexer.AppsIndexerUserInstance$$ExternalSyntheticLambda3.run(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:9)
+12-03 02:12:01.230  1225  4710 E AppSearchAppIndxrHlp: 	at com.android.server.appsearch.appsindexer.AppsIndexerUserInstance$$ExternalSyntheticLambda0.run(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:10)
+12-03 02:12:01.230  1225  4710 E AppSearchAppIndxrHlp: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1154)
+12-03 02:12:01.230  1225  4710 E AppSearchAppIndxrHlp: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:652)
+12-03 02:12:01.230  1225  4710 E AppSearchAppIndxrHlp: 	at java.lang.Thread.run(Thread.java:1564)
+12-03 02:12:01.240  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.240  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.240  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.240  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.253  1225  4701 W AppSearchIcing: status-util.h:31: Error: 3, Message: Invalid cycle detected in type configs. 'android$apps-db/AppFunctionDataTypeMetadataDocument-app.pwhs.universalinstaller' references or inherits from itself.
+12-03 02:12:01.254  1225  4701 W AppSearchResult: Converting throwable to failed result.
+12-03 02:12:01.254  1225  4701 W AppSearchResult: android.app.appsearch.exceptions.AppSearchException: Invalid cycle detected in type configs. 'android$apps-db/AppFunctionDataTypeMetadataDocument-app.pwhs.universalinstaller' references or inherits from itself.
+12-03 02:12:01.254  1225  4701 W AppSearchResult: 	at com.android.server.appsearch.external.localstorage.AppSearchImpl.checkCodeOneOf(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:22)
+12-03 02:12:01.254  1225  4701 W AppSearchResult: 	at com.android.server.appsearch.external.localstorage.AppSearchImpl.checkSuccess(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:7)
+12-03 02:12:01.254  1225  4701 W AppSearchResult: 	at com.android.server.appsearch.external.localstorage.AppSearchImpl.doSetSchemaNoChangeNotificationLocked(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:695)
+12-03 02:12:01.254  1225  4701 W AppSearchResult: 	at com.android.server.appsearch.external.localstorage.AppSearchImpl.setSchema(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:128)
+12-03 02:12:01.254  1225  4701 W AppSearchResult: 	at com.android.server.appsearch.AppSearchManagerService$Stub.lambda$setSchema$0(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:21)
+12-03 02:12:01.254  1225  4701 W AppSearchResult: 	at com.android.server.appsearch.AppSearchManagerService$Stub$$ExternalSyntheticLambda10.run(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:41)
+12-03 02:12:01.254  1225  4701 W AppSearchResult: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1154)
+12-03 02:12:01.254  1225  4701 W AppSearchResult: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:652)
+12-03 02:12:01.254  1225  4701 W AppSearchResult: 	at java.lang.Thread.run(Thread.java:1564)
+12-03 02:12:01.254  1225  4710 E AppSearchAppIndxrHlp: Skipping invalid schemas for package: app.pwhs.universalinstaller
+12-03 02:12:01.254  1225  4710 E AppSearchAppIndxrHlp: android.app.appsearch.exceptions.AppSearchException: Invalid cycle detected in type configs. 'android$apps-db/AppFunctionDataTypeMetadataDocument-app.pwhs.universalinstaller' references or inherits from itself.
+12-03 02:12:01.254  1225  4710 E AppSearchAppIndxrHlp: 	at com.android.server.appsearch.sync.SyncAppSearchBase.executeAppSearchResultOperation(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:50)
+12-03 02:12:01.254  1225  4710 E AppSearchAppIndxrHlp: 	at com.android.server.appsearch.sync.SyncAppSearchSessionImpl.setSchema(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:20)
+12-03 02:12:01.254  1225  4710 E AppSearchAppIndxrHlp: 	at com.android.server.appsearch.appsindexer.AppSearchHelper.setSchemasForPackages(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:520)
+12-03 02:12:01.254  1225  4710 E AppSearchAppIndxrHlp: 	at com.android.server.appsearch.appsindexer.AppsIndexerImpl.doUpdateIncrementalPut(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:198)
+12-03 02:12:01.254  1225  4710 E AppSearchAppIndxrHlp: 	at com.android.server.appsearch.appsindexer.AppsIndexerUserInstance.doUpdate(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:129)
+12-03 02:12:01.254  1225  4710 E AppSearchAppIndxrHlp: 	at com.android.server.appsearch.appsindexer.AppsIndexerUserInstance$$ExternalSyntheticLambda3.run(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:9)
+12-03 02:12:01.254  1225  4710 E AppSearchAppIndxrHlp: 	at com.android.server.appsearch.appsindexer.AppsIndexerUserInstance$$ExternalSyntheticLambda0.run(go/retraceme 4b35b1d0335779bf3503db8b6d4c463377b1dccaf52b5251bacbe47de43d3dd8:10)
+12-03 02:12:01.254  1225  4710 E AppSearchAppIndxrHlp: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1154)
+12-03 02:12:01.254  1225  4710 E AppSearchAppIndxrHlp: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:652)
+12-03 02:12:01.254  1225  4710 E AppSearchAppIndxrHlp: 	at java.lang.Thread.run(Thread.java:1564)
+12-03 02:12:01.255  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.255  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.255  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.255  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.265  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.265  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.265  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.265  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.267 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:12:01.269 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:12:01.273  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.273  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.273  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.273  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.275  1225  2302 I SearchManagerService: _updateSearchables completed.
+12-03 02:12:01.283  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.283  1225  1589 E AppOps  : User 0, OP 0 is restricted by 1000
+12-03 02:12:01.283  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.283  1225  1589 E AppOps  : User 0, OP 1 is restricted by 1000
+12-03 02:12:01.289  1225  1589 D [secipm]: mSecIpmManager report to nap
+12-03 02:12:01.290  1225  1589 I PkgPredictorService-SecIpmManagerServiceImpl: reportToNAP uid:10774 com.termux/com.termux.app.TermuxActivity thisTime:819
+12-03 02:12:01.291  1225  1589 I ActivityTaskManager: Displayed com.termux/.app.TermuxActivity: +819ms
+12-03 02:12:01.291  1225  1589 I Pageboost: Launch time gathered : pid 12718 com.termux 819
+12-03 02:12:01.292  3557  3557 E pageboostd: Received HALT command code 2
+12-03 02:12:01.316  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.030573945]
+12-03 02:12:01.316  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.54671633]
+12-03 02:12:01.316  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.33947137]
+12-03 02:12:01.316  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 0.298177 msecs
+12-03 02:12:01.317  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 0.488229 msecs
+12-03 02:12:01.317  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 0.362708 msecs
+12-03 02:12:01.331  1225  1592 W AccessibilityWindowsPopulator: Windows change within in 2 frames continuously over 500 ms and notify windows changed immediately
+12-03 02:12:01.332  1225  1593 I WindowManager: Reparenting to original parent: Surface(name=WindowToken{b6e6d92 type=2005 android.os.Binder@42a73f4})/@0xf43d47e, destroy=true, surface=Surface(name=50c7399 Toast)/@0x4860e00
+12-03 02:12:01.349  1225  1593 I WindowManager: Destroying surface Surface(name=Toast$_12718)/@0xf4b2ccd called by com.android.server.wm.WindowStateAnimator.destroySurface:947 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:537 com.android.server.wm.WindowState.removeImmediately:2975 com.android.server.wm.WindowState.handleCompleteDeferredRemoval:6033 com.android.server.wm.WindowContainer.handleCompleteDeferredRemoval:1377 com.android.server.wm.WindowContainer.handleCompleteDeferredRemoval:1377 com.android.server.wm.WindowContainer.handleCompleteDeferredRemoval:1377 com.android.server.wm.WindowContainer.handleCompleteDeferredRemoval:1377 
+12-03 02:12:01.351  1225  1593 D PowerManagerService: [api] release WakeLock SCREEN_BRIGHT_WAKE_LOCK        'WindowManager' ON_AFTER_RELEASE ACQ=-2s18ms (uid=1000 pid=1225 ws=WorkSource{10774} displayId=-1 lock=704680f)
+12-03 02:12:01.351  1225  1593 D EdgeLightingManager: hideForWakeLock packageName=android
+12-03 02:12:01.351  1225  1593 D EdgeLightingManager: hideForWakeLock is no more used
+12-03 02:12:01.351  1225  1593 D PowerManagerService: [api] applyWakeLockFlagsOnReleaseLocked : userActivityNoUpdateLocked is called : SCREEN_BRIGHT_WAKE_LOCK        'WindowManager' ON_AFTER_RELEASE DISABLED (uid=1000 pid=1225 ws=WorkSource{10774} displayId=-1 lock=704680f)
+12-03 02:12:01.354  1106  1106 D SurfaceFlinger: Display 4630947232161729153 HWC layers:
+12-03 02:12:01.354  1106  1106 D SurfaceFlinger:      DEVICE | 0xb400007499418570 | 0102 | RGBA_8888    |    0.0    0.0 1080.0 2400.0 |    0    0 1080 2400 | com.termux/com.termux.app.TermuxActivity$_12718#57090
+12-03 02:12:01.354  1106  1106 D SurfaceFlinger:      DEVICE | 0xb40000747f7eed00 | 0100 | RGBA_8888    |    0.0    0.0 1080.0 2312.0 |    0   88 1080 2400 | InputMethod$_4645#57099
+12-03 02:12:01.354  1106  1106 D SurfaceFlinger:      DEVICE | 0xb400007499418420 | 0100 | RGBA_8888    |    0.0    0.0 1080.0   88.0 |    0    0 1080   88 | StatusBar$_2496#93
+12-03 02:12:01.354  1106  1106 D SurfaceFlinger:      DEVICE | 0xb400007499418030 | 0100 | RGBA_8888    |    0.0    0.0   67.0  342.0 | 1013  418 1080  760 | com.samsung.android.app.cocktailbars[...]rvice.CocktailBarService$_5038#56564
+12-03 02:12:01.354  1106  1106 D SurfaceFlinger:      DEVICE | 0xb40000747f7ef400 | 0100 | RGBA_8888    |    0.0    0.0 1080.0  144.0 |    0 2256 1080 2400 | NavigationBar0$_2496#88
+12-03 02:12:01.354  1106  1106 D SurfaceFlinger:      DEVICE | 0xb4000074994182d0 | 0140 | RGBA_8888    |    0.0    0.0 1080.0  112.0 |    0    0 1080  112 | ScreenDecorOverlay$_2496#98
+12-03 02:12:01.354  1106  1106 D SurfaceFlinger:      DEVICE | 0xb400007499418340 | 0140 | RGBA_8888    |    0.0    0.0 1080.0  112.0 |    0 2288 1080 
+12-03 02:12:01.354  1106  1106 D SurfaceFlinger: 2400 | ScreenDecorOverlayBottom$_2496#99
+12-03 02:12:01.354  1106  1106 D SurfaceFlinger: 
+12-03 02:12:01.366  1106  1106 I Layer   : id=57096 removedFromDrawingState 50c7399 Toast#57096 (142)
+12-03 02:12:01.366  1106  1106 I Layer   : id=57097 removedFromDrawingState Toast$_12718#57097 (142)
+12-03 02:12:01.366  1106  1106 I Layer   : id=57100 removedFromDrawingState Surface(name=50c7399 Toast)/@0x4860e00 - animation-leash of window_animation#57100 (142)
+12-03 02:12:01.366  1106  1106 I Layer   : Layer [Toast$_12718#57097] hidden!! flag(1)
+12-03 02:12:01.366  1106  1106 I Layer   : id=57097 removedFromDrawingState Toast$_12718#57097 (142)
+12-03 02:12:01.366  1106  1106 I Layer   : id=57094 removedFromDrawingState WindowToken{b6e6d92 type=2005 android.os.Binder@42a73f4}#57094 (142)
+12-03 02:12:01.366  1106  1106 I SurfaceFlinger: id=57096 Removed 50c7399 Toast#57096 (142)
+12-03 02:12:01.366  1106  1106 I SurfaceFlinger: id=57100 Removed Surface(name=50c7399 Toast)/@0x4860e00 - animation-leash of window_animation#57100 (142)
+12-03 02:12:01.366  1106  1106 I SurfaceFlinger: id=57097 Removed Toast$_12718#57097 (142)
+12-03 02:12:01.366  1106  1106 I SurfaceFlinger: id=57094 Removed WindowToken{b6e6d92 type=2005 android.os.Binder@42a73f4}#57094 (142)
+12-03 02:12:01.367  1106  1106 I Layer   : id=57094 Destroyed WindowToken{b6e6d92 type=2005 android.os.Binder@42a73f4}#57094
+12-03 02:12:01.367  1106  1106 I Layer   : id=57100 Destroyed Surface(name=50c7399 Toast)/@0x4860e00 - animation-leash of window_animation#57100
+12-03 02:12:01.367  1106  1106 I Layer   : id=57096 Destroyed 50c7399 Toast#57096
+12-03 02:12:01.367  1106  1106 I Layer   : id=57097 Destroyed Toast$_12718#57097
+12-03 02:12:01.538  1225  1255 I system_server: Background concurrent copying GC freed 25MB AllocSpace bytes, 34(10MB) LOS objects, 13% free, 150MB/174MB, paused 106us,190us total 276.599ms
+12-03 02:12:01.665  1225  3550 D FreecessController: com.sec.android.app.myfiles(10113) is important[!isUidIdle]
+12-03 02:12:01.818  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.0428808]
+12-03 02:12:01.818  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.45930415]
+12-03 02:12:01.818  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.3631896]
+12-03 02:12:01.818  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 0.391146 msecs
+12-03 02:12:01.819  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 0.568177 msecs
+12-03 02:12:01.819  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 0.47974 msecs
+12-03 02:12:01.858  1032 12716 I HYPER-HAL: [ResourceManager.cpp]removeResource(): [CPUMaxFreq] RemoveResource Request ID : 11628267
+12-03 02:12:01.858  1032 12716 I HYPER-HAL: [RequestManager.cpp]releaseLocked(): Released ID : 11628267
+12-03 02:12:01.861 32131 32157 I ContactsProvider_EventLog: cp_s: [CONTACT con(240) dat(2007) acc({sim(3)=13, google(2)=237, 'local'(99)=11, com.whatsapp(8)=148}) calls([logtype:100 cnt:1686, logtype:300 cnt:500]) Iso(MX) uId(0) ]
+12-03 02:12:01.861 32131 32157 I ContactsProvider_EventLog: cp_s: [ agr({[2 ,8]=136, [8]=2, [2 ,3]=3, [2]=77, [99]=11, [8 ,2]=1, [2 ,2 ,8 ,3]=9, [2 ,2 ,3]=1}) ]
+12-03 02:12:01.861 32131 32157 I ContactsProvider_EventLog: cp_s: [ cnt({acore(32131)=1}) ]
+12-03 02:12:01.861 32131 32157 I ContactsProvider_EventLog: cp_s: [PROFILE ] [SAPROFILE con(1) dat(2) acc({phone(1)=1}) ]
+12-03 02:12:01.861 32131 32157 I ContactsProvider_EventLog: cp_s: [STATE R(F) ]
+12-03 02:12:02.111  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.111  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.111  1225  2242 D PowerManagerService: [api] userActivityFromNative :  (event: 1 flags: 0 displayId: 0) eventTime = 91507656
+12-03 02:12:02.112  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.114 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.114  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.114  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.115  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.116 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.116  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.116  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.116  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.117 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.118  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.118  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.118  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.118 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.119  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.119  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.119  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.119 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.120  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.120  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.120  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.120 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.121  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.121  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.121  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.121 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.122  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.122  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.122  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.123 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.123  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.123  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.123  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.123 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.124  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.124  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.124  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.124 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.124  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.124  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.125  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.125 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.125  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.125  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.126  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.126 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.126  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.126  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.126  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.127 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.127  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.127  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.128  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.131 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.131  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.131  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.132  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.132 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.133  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.133  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.133  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.133 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.134  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.134  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.134  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.134 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.135  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.135  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.135  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.136 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.136  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.136  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.136  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.136 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.137  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.137  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.138  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.138 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.138  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.138  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.139  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.139 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.139  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.140  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.140  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.140 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.140  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.140  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.141  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.141 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.141  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.141  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.142  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.142 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.142  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.142  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.143 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.143  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.143  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.143  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.144  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.144 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.145  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.145  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.145  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x41, d=0, 'cacf897'
+12-03 02:12:02.147 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.148  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.153  1225  4985 D SingleKeyGesture: reset counter=0 mActiveRule=null Callers(5)=com.android.server.policy.SingleKeyGestureDetector.interceptKeyDown:453 com.android.server.policy.SingleKeyGestureDetector.interceptKey:399 com.android.server.policy.PhoneWindowManager.handleKeyGesture:5034 com.android.server.policy.PhoneWindowManager.interceptKeyBeforeQueueing:4564 com.android.server.wm.InputManagerCallback.interceptKeyBeforeQueueing:156 
+12-03 02:12:02.153  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.154  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x41, d=0, 'cacf897'
+12-03 02:12:02.154 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.155  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.155  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.155  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x41, d=0, 'cacf897'
+12-03 02:12:02.155 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.156  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.156  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.156  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.156 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.156  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.156  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.157  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.157 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.157  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.157  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.158  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.158 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.158  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.158  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.159  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.159 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.159  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.160  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.160  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.160 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.161  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.161  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.161  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.164 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.165  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.165  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.165  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.165 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.166  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.166  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.166  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.167 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.167  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.167  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.167  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.168 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.168  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.168  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.168  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.168 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.169  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.169  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.169  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.169 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.170  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.170  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.170  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.170 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.171  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.171  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.172  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.172 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.172  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.172  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.172  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.173 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.173  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.173  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.174  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.174 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.174  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.174  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.175  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.175 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.176  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.176  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.176  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.177  1106  1181 I VSyncReactor: Current= 60, TransitioningTo= 0, hwcPeriod= 60, Distance= 0
+12-03 02:12:02.177 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.177  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.177  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.178  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.178 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.181  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.181  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.182  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.183 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.183  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.183  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.183  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.184 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.184  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.185  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.185  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.186 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.186  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.186  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.186  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.187 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.187  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.187  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.188  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.188 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.189  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.189  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.190  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.191 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.192  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.192  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.193  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.193 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.194  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.194  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.195  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.200 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.200  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.201  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.201  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.201 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.202  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.202  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.202  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.202 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.203  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.203  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.203  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.204 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.204  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.204  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.204  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.204 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.205  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.205  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.205  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.205 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.206  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.206  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.206  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.206 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.207  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.207  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.207  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.208 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.208  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.208  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.208  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.208 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.209  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.209  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.209  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.209 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.210  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.210  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.210  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.210 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.211  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.211  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.211  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.213 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.213  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.213  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.214  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.214 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.215  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.215  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.215  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.215 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.216  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.216  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.216  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.216 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.217  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.217  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.217  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.217 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.217  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.217  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.218  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.218 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.219  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.219  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.219  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.219 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.219  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.219  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.220  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.220 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.220  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.220  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.221  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.221 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.221  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.221  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.221  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.222 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.222  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.222  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.223  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.223 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.223  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.224  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.224  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.224 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.225  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.225  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.225  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.225 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.226  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.226  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.226  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.226 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.227  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.227  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.227  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.228 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.229  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.229  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.229  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.230 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.231  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.231  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.231  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.232 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.232  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.232  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.232  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.232 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.233  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.233  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.233  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.233 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.233  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.233  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.234  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.234 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.235  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.235  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.235  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.236 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.236  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.236  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.237  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.237 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.237  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.237  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.238  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.238 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.238  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.238  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.239  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.239 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.240  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.240  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.240  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.240 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.241  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.241  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.241  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.241 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.242  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.242  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.242  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.243 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.243  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.243  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.243  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.244 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.244  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.245  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.245  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.248 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.249  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.249  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.249  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.250 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.250  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.250  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.251  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.251 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.251  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.251  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.251  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.252 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.252  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.252  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.253  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.253 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.253  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.253  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.253  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.254 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.254  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.254  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.255  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.255 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.255  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.255  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.256  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.256 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.256  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.256  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.257  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.257 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.257  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.257  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.257  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.258 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.259  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.259  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.259  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.259 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.259  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.259  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.260  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.260 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.261  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.261  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.261  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.264 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.265  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.265  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.265  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.265 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.266  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.266  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.267  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.267 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.267  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.267  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.268  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.268 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.269  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.269  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.269  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.269 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.269  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.270  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.270  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.270 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:12:02.270 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:12:02.270 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.271  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.271  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.271  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.272 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.272  1225  4985 D InputDispatcher: Inject key (12877/2000): action=0, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.272  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.272  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.273 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.273  1225  4985 D InputDispatcher: Inject key (12877/2000): action=1, f=0x0, d=-1, time=91507656788788
+12-03 02:12:02.273  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.273  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.274 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.317  1225  4985 D InputDispatcher: Inject key (12884/2000): action=0, f=0x0, d=-1, time=91507863000000
+12-03 02:12:02.318  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.318  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x0 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.319 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 0
+12-03 02:12:02.320  1225  4985 D InputDispatcher: Inject key (12884/2000): action=1, f=0x0, d=-1, time=91507863000000
+12-03 02:12:02.320  1225  4985 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:12:02.320  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.004016606]
+12-03 02:12:02.320  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.8666508]
+12-03 02:12:02.320  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.4634901]
+12-03 02:12:02.320  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 0.265312 msecs
+12-03 02:12:02.321  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 0.640208 msecs
+12-03 02:12:02.321  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 0.415156 msecs
+12-03 02:12:02.322  1225  2242 I InputDispatcher: Delivering key to (12718): action: 0x1 (0), f=0x0, m=0x0, d=0, 'cacf897'
+12-03 02:12:02.323 12718 12718 I ViewRootImpl@9e17635[TermuxActivity]: ViewPostIme key 1
+12-03 02:12:02.333  1225  4985 D CompatibilityChangeReporter: Compat change id reported: 149924527; UID 10774; state: ENABLED
+12-03 02:12:02.333  1225  4985 D CompatibilityChangeReporter: Compat change id reported: 132649864; UID 10774; state: DISABLED
+12-03 02:12:02.398 12718 12892 D TermuxTsSecure: accept seq=1 bytes=2764808
+12-03 02:12:02.431 12718 12892 D TermuxTsSecure: accept seq=2 bytes=2764808
+12-03 02:12:02.435 12718 12718 D TermuxTsSecure: ack ok seq=1
+12-03 02:12:02.450 12718 12718 D TermuxTsSecure: ack ok seq=2
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.example.harness' not found Error while validating document (android$apps-db/apps, com.example.harness)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.example.harness' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-org.webgpt.app' not found Error while validating document (android$apps-db/apps, org.webgpt.app)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-org.webgpt.app' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.samsung.android.scloud' not found Error while validating document (android$apps-db/apps, com.samsung.android.scloud)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.samsung.android.scloud' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.gba2apk.factory' not found Error while validating document (android$apps-db/apps, com.gba2apk.factory)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.gba2apk.factory' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-kz.codingOnTheMoon.codeassistlibgdxtemplatev1' not found Error while validating document (android$apps-db/apps, kz.codingOnTheMoon.codeassistlibgdxtemplatev1)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-kz.codingOnTheMoon.codeassistlibgdxtemplatev1' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-org.chromium.content_shell_apk' not found Error while validating document (android$apps-db/apps, org.chromium.content_shell_apk)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-org.chromium.content_shell_apk' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.sec.android.easyMover' not found Error while validating document (android$apps-db/apps, com.sec.android.easyMover)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.sec.android.easyMover' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.replit.app' not found Error while validating document (android$apps-db/apps, com.replit.app)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.replit.app' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-io.jeph.pipkin' not found Error while validating document (android$apps-db/apps, io.jeph.pipkin)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-io.jeph.pipkin' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.orca' not found Error while validating document (android$apps-db/apps, com.facebook.orca)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.orca' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.gameloft.android.ANMP.GloftDMHM.charles' not found Error while validating document (android$apps-db/apps, com.gameloft.android.ANMP.GloftDMHM.charles)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.gameloft.android.ANMP.GloftDMHM.charles' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-me.phie.tawc' not found Error while validating document (android$apps-db/apps, me.phie.tawc)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-me.phie.tawc' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.termux' not found Error while validating document (android$apps-db/apps, com.termux)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.termux' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-tv.cleanyour.app' not found Error while validating document (android$apps-db/apps, tv.cleanyour.app)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-tv.cleanyour.app' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.snooptiger9.bkey' not found Error while validating document (android$apps-db/apps, com.snooptiger9.bkey)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.snooptiger9.bkey' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-app.komikku' not found Error while validating document (android$apps-db/apps, app.komikku)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-app.komikku' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.dfi.probe' not found Error while validating document (android$apps-db/apps, com.dfi.probe)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.dfi.probe' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.lite' not found Error while validating document (android$apps-db/apps, com.facebook.lite)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.lite' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.openai.chatgpt' not found Error while validating document (android$apps-db/apps, com.openai.chatgpt)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.openai.chatgpt' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.castlewrath.hexpress' not found Error while validating document (android$apps-db/apps, com.castlewrath.hexpress)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.castlewrath.hexpress' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-studio.gba.app' not found Error while validating document (android$apps-db/apps, studio.gba.app)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-studio.gba.app' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.dmi3dmi3.saywhen' not found Error while validating document (android$apps-db/apps, com.dmi3dmi3.saywhen)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.dmi3dmi3.saywhen' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-io.github.acidefluorhydrique.geminiassist' not found Error while validating document (android$apps-db/apps, io.github.acidefluorhydrique.geminiassist)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-io.github.acidefluorhydrique.geminiassist' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.stella' not found Error while validating document (android$apps-db/apps, com.facebook.stella)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.stella' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-lust.in.suburbs' not found Error while validating document (android$apps-db/apps, lust.in.suburbs)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-lust.in.suburbs' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.vanabette.contractbreeder' not found Error while validating document (android$apps-db/apps, com.vanabette.contractbreeder)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.vanabette.contractbreeder' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.tyron.code' not found Error while validating document (android$apps-db/apps, com.tyron.code)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.tyron.code' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.mi.app.xd' not found Error while validating document (android$apps-db/apps, com.mi.app.xd)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.mi.app.xd' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.AmberwindGames.LifeandLemon' not found Error while validating document (android$apps-db/apps, com.AmberwindGames.LifeandLemon)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.AmberwindGames.LifeandLemon' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.katana' not found Error while validating document (android$apps-db/apps, com.facebook.katana)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.katana' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-org.chromium.thorium' not found Error while validating document (android$apps-db/apps, org.chromium.thorium)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-org.chromium.thorium' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.anthropic.claude' not found Error while validating document (android$apps-db/apps, com.anthropic.claude)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.anthropic.claude' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-dev.codeassist.dart' not found Error while validating document (android$apps-db/apps, dev.codeassist.dart)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-dev.codeassist.dart' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.example.codegame' not found Error while validating document (android$apps-db/apps, com.example.codegame)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.example.codegame' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.widgetable.theme.android' not found Error while validating document (android$apps-db/apps, com.widgetable.theme.android)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.widgetable.theme.android' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.valvesoftware.steamlink' not found Error while validating document (android$apps-db/apps, com.valvesoftware.steamlink)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.valvesoftware.steamlink' not found
+12-03 02:12:02.463  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.mi.app' not found Error while validating document (android$apps-db/apps, com.mi.app)
+12-03 02:12:02.463  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.mi.app' not found
+12-03 02:12:02.464  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-dev.codeassist.ndk' not found Error while validating document (android$apps-db/apps, dev.codeassist.ndk)
+12-03 02:12:02.464  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-dev.codeassist.ndk' not found
+12-03 02:12:02.464  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.nintendo.zaka.charles' not found Error while validating document (android$apps-db/apps, com.nintendo.zaka.charles)
+12-03 02:12:02.464  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.nintendo.zaka.charles' not found
+12-03 02:12:02.464  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-ai.opencode.mobilecode' not found Error while validating document (android$apps-db/apps, ai.opencode.mobilecode)
+12-03 02:12:02.464  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-ai.opencode.mobilecode' not found
+12-03 02:12:02.464  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.tongyi.intl' not found Error while validating document (android$apps-db/apps, com.tongyi.intl)
+12-03 02:12:02.464  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.tongyi.intl' not found
+12-03 02:12:02.464  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.freebuff.app' not found Error while validating document (android$apps-db/apps, com.freebuff.app)
+12-03 02:12:02.464  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.freebuff.app' not found
+12-03 02:12:02.464  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.iron.ball' not found Error while validating document (android$apps-db/apps, com.iron.ball)
+12-03 02:12:02.464  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.iron.ball' not found
+12-03 02:12:02.464  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.verdettoqr.scanner' not found Error while validating document (android$apps-db/apps, com.verdettoqr.scanner)
+12-03 02:12:02.464  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.verdettoqr.scanner' not found
+12-03 02:12:02.464  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-ai.notrack.app' not found Error while validating document (android$apps-db/apps, ai.notrack.app)
+12-03 02:12:02.464  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-ai.notrack.app' not found
+12-03 02:12:02.464  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.aura' not found Error while validating document (android$apps-db/apps, com.facebook.aura)
+12-03 02:12:02.464  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.aura' not found
+12-03 02:12:02.464  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-org.fossify.voicerecorder' not found Error while validating document (android$apps-db/apps, org.fossify.voicerecorder)
+12-03 02:12:02.464  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-org.fossify.voicerecorder' not found
+12-03 02:12:02.464  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-ai.x.grok' not found Error while validating document (android$apps-db/apps, ai.x.grok)
+12-03 02:12:02.464  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-ai.x.grok' not found
+12-03 02:12:02.464  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.gba2apk.install.g953620b49cda0fd8' not found Error while validating document (android$apps-db/apps, com.gba2apk.install.g953620b49cda0fd8)
+12-03 02:12:02.464  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.gba2apk.install.g953620b49cda0fd8' not found
+12-03 02:12:02.464  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.dirty.init' not found Error while validating document (android$apps-db/apps, com.dirty.init)
+12-03 02:12:02.464  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.dirty.init' not found
+12-03 02:12:02.464  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.inputleaf.android' not found Error while validating document (android$apps-db/apps, com.inputleaf.android)
+12-03 02:12:02.464  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.inputleaf.android' not found
+12-03 02:12:02.464  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.gba2apk.install.g729041b940afe031' not found Error while validating document (android$apps-db/apps, com.gba2apk.install.g729041b940afe031)
+12-03 02:12:02.464  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.gba2apk.install.g729041b940afe031' not found
+12-03 02:12:02.464  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-app.local1st.files' not found Error while validating document (android$apps-db/apps, app.local1st.files)
+12-03 02:12:02.464  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-app.local1st.files' not found
+12-03 02:12:02.464  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.sidhant.colorbook' not found Error while validating document (android$apps-db/apps, com.sidhant.colorbook)
+12-03 02:12:02.464  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.sidhant.colorbook' not found
+12-03 02:12:02.464  1225  4701 E AppSearchIcing: document-validator.cc:82: Schema type config 'android$apps-db/builtin:MobileApplication-com.tencent.workbuddy.app' not found Error while validating document (android$apps-db/apps, com.tencent.workbuddy.app)
+12-03 02:12:02.464  1225  4701 W AppSearchIcing: status-util.h:31: Error: 5, Message: Schema type config 'android$apps-db/builtin:MobileApplication-com.tencent.workbuddy.app' not found
+12-03 02:12:02.465 12718 12892 D TermuxTsSecure: accept seq=3 bytes=2764808
+12-03 02:12:02.465  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.castlewrath.hexpress' not found
+12-03 02:12:02.465  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.tyron.code' not found
+12-03 02:12:02.465  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-tv.cleanyour.app' not found
+12-03 02:12:02.465  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-dev.codeassist.ndk' not found
+12-03 02:12:02.465  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.replit.app' not found
+12-03 02:12:02.465  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.iron.ball' not found
+12-03 02:12:02.465  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-lust.in.suburbs' not found
+12-03 02:12:02.465  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.openai.chatgpt' not found
+12-03 02:12:02.465  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-app.komikku' not found
+12-03 02:12:02.465  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.dmi3dmi3.saywhen' not found
+12-03 02:12:02.465  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.widgetable.theme.android' not found
+12-03 02:12:02.465  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.mi.app.xd' not found
+12-03 02:12:02.465  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-org.chromium.content_shell_apk' not found
+12-03 02:12:02.465  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.gba2apk.factory' not found
+12-03 02:12:02.465  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-org.chromium.thorium' not found
+12-03 02:12:02.465  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-io.jeph.pipkin' not found
+12-03 02:12:02.465  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-ai.opencode.mobilecode' not found
+12-03 02:12:02.465  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-org.fossify.voicerecorder' not found
+12-03 02:12:02.465  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.snooptiger9.bkey' not found
+12-03 02:12:02.465  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.nintendo.zaka.charles' not found
+12-03 02:12:02.465  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-ai.notrack.app' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-org.webgpt.app' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.tencent.workbuddy.app' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.inputleaf.android' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.gba2apk.install.g729041b940afe031' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.gameloft.android.ANMP.GloftDMHM.charles' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.AmberwindGames.LifeandLemon' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.dirty.init' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-ai.x.grok' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-app.local1st.files' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.freebuff.app' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.example.harness' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.katana' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-kz.codingOnTheMoon.codeassistlibgdxtemplatev1' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.gba2apk.install.g953620b49cda0fd8' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.vanabette.contractbreeder' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.example.codegame' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.dfi.probe' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.aura' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.lite' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.orca' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-io.github.acidefluorhydrique.geminiassist' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.facebook.stella' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.tongyi.intl' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.mi.app' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.verdettoqr.scanner' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.samsung.android.scloud' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.termux' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.sec.android.easyMover' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.anthropic.claude' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.sidhant.colorbook' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-studio.gba.app' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-me.phie.tawc' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-dev.codeassist.dart' not found
+12-03 02:12:02.466  1225  4710 E AppSearchAppIndxrHlp: Ran into error while indexing apps: [FAILURE(6)]: Schema type config 'android$apps-db/builtin:MobileApplication-com.valvesoftware.steamlink' not found
+12-03 02:12:02.484 12718 12718 D TermuxTsSecure: ack ok seq=3
+12-03 02:12:02.497 12718 12892 D TermuxTsSecure: accept seq=4 bytes=2764808
+12-03 02:12:02.518 12718 12718 D TermuxTsSecure: ack ok seq=4
+12-03 02:12:02.534 12718 12892 D TermuxTsSecure: accept seq=5 bytes=2764808
+12-03 02:12:02.551 12718 12718 D TermuxTsSecure: ack ok seq=5
+12-03 02:12:02.564 12718 12892 D TermuxTsSecure: accept seq=6 bytes=2764808
+12-03 02:12:02.586 12718 12718 D TermuxTsSecure: ack ok seq=6
+12-03 02:12:02.589  1225  2337 I ChimeraAggressivePolicyHandler: executePolicy() - triggerSource: TRIGGER_SOURCE_LMKD
+12-03 02:12:02.590  1225  2337 I ChimeraAggressivePolicyHandler: available memory: 1898728, free memory target: 1126400, quit chimera
+12-03 02:12:02.592 12718 12740 D OpenGLRenderer: setSurface called with nullptr
+12-03 02:12:02.597 12718 12892 D TermuxTsSecure: accept seq=7 bytes=2764808
+12-03 02:12:02.619 12718 12718 D TermuxTsSecure: ack ok seq=7
+12-03 02:12:02.631 12718 12892 D TermuxTsSecure: accept seq=8 bytes=2764808
+12-03 02:12:02.653 12718 12718 D TermuxTsSecure: ack ok seq=8
+12-03 02:12:02.661 12718 12892 D TermuxTsSecure: accept seq=9 bytes=2764808
+12-03 02:12:02.670 12718 12718 D TermuxTsSecure: ack ok seq=9
+12-03 02:12:02.695 12718 12892 D TermuxTsSecure: accept seq=10 bytes=2764808
+12-03 02:12:02.704 12718 12718 D TermuxTsSecure: ack ok seq=10
+12-03 02:12:02.726  1029 31091 I sensors-hal: handle_sns_std_sensor_event:276, [SSC_LIGHT] P: 0(0),m:0,a:0,b:1,c:0,d:0,ag:0,dg:60,it:1824,br:17
+12-03 02:12:02.729 12718 12892 D TermuxTsSecure: accept seq=11 bytes=2764808
+12-03 02:12:02.738 12718 12718 D TermuxTsSecure: ack ok seq=11
+12-03 02:12:02.761 12718 12892 D TermuxTsSecure: accept seq=12 bytes=2764808
+12-03 02:12:02.772 12718 12718 D TermuxTsSecure: ack ok seq=12
+12-03 02:12:02.787  1225  1589 W Looper  : Drained
+12-03 02:12:02.795 12718 12892 D TermuxTsSecure: accept seq=13 bytes=2764808
+12-03 02:12:02.805   696   696 D io_stats: !@   8,0 r 51772484 874902472 w 6940808 87964804 d 4050212 73062076 f 0 0 iot 6991988 0 th 0 0 0 pt 0 inp 0 1 91508.351
+12-03 02:12:02.806 12718 12718 D TermuxTsSecure: ack ok seq=13
+12-03 02:12:02.821  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.004591444]
+12-03 02:12:02.822  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.32550564]
+12-03 02:12:02.822  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.31953228]
+12-03 02:12:02.822  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 0.668854 msecs
+12-03 02:12:02.823  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 0.957917 msecs
+12-03 02:12:02.824  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 0.795885 msecs
+12-03 02:12:02.828 12718 12892 D TermuxTsSecure: accept seq=14 bytes=2764808
+12-03 02:12:02.839 12718 12718 D TermuxTsSecure: ack ok seq=14
+12-03 02:12:02.841  1225  4990 W ProcessStats: Tracking association SourceState{27d06e3 system/1000 BTopFgs #340624} whose proc state 2 is better than process ProcessState{99edd7b com.kms.free/10413 pkg=com.kms.free} proc state 3 (123 skipped)
+12-03 02:12:02.861 12718 12892 D TermuxTsSecure: accept seq=15 bytes=2764808
+12-03 02:12:02.869  1225  1592 W WindowManager: Unable to start animation, surface is null or no children.
+12-03 02:12:02.873 12718 12718 D TermuxTsSecure: ack ok seq=15
+12-03 02:12:02.895 12718 12892 D TermuxTsSecure: accept seq=16 bytes=2764808
+12-03 02:12:02.907 12718 12718 D TermuxTsSecure: ack ok seq=16
+12-03 02:12:02.929 12718 12892 D TermuxTsSecure: accept seq=17 bytes=2764808
+12-03 02:12:02.941 12718 12718 D TermuxTsSecure: ack ok seq=17
+12-03 02:12:02.962 12718 12892 D TermuxTsSecure: accept seq=18 bytes=2764808
+12-03 02:12:02.975 12718 12718 D TermuxTsSecure: ack ok seq=18
+12-03 02:12:02.996 12718 12892 D TermuxTsSecure: accept seq=19 bytes=2764808
+12-03 02:12:03.009 12718 12718 D TermuxTsSecure: ack ok seq=19
+12-03 02:12:03.028 12718 12892 D TermuxTsSecure: accept seq=20 bytes=2764808
+12-03 02:12:03.035  4808  4808 I SDHMS:LOAD: type: LoadsFreqs, value: 0:25:0:2117760:2841600:844800:1846271:2419200:710400:305:305:305
+12-03 02:12:03.043 12718 12718 D TermuxTsSecure: ack ok seq=20
+12-03 02:12:03.061 12718 12892 D TermuxTsSecure: accept seq=21 bytes=2764808
+12-03 02:12:03.076 12718 12718 D TermuxTsSecure: ack ok seq=21
+12-03 02:12:03.095 12718 12892 D TermuxTsSecure: accept seq=22 bytes=2764808
+12-03 02:12:03.110 12718 12718 D TermuxTsSecure: ack ok seq=22
+12-03 02:12:03.123 12101 12414 I BatteryEventDispatcherImpl: [_waitingForDispatchEvent] processing BatteryEventDispatcherImpl$DispatchEvent$OnPollTimeout
+12-03 02:12:03.129 12718 12892 D TermuxTsSecure: accept seq=23 bytes=2764808
+12-03 02:12:03.144 12718 12718 D TermuxTsSecure: ack ok seq=23
+12-03 02:12:03.163 12718 12892 D TermuxTsSecure: accept seq=24 bytes=2764808
+12-03 02:12:03.165  2590  3247 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 33 up
+12-03 02:12:03.178 12718 12718 D TermuxTsSecure: ack ok seq=24
+12-03 02:12:03.199 12718 12892 D TermuxTsSecure: accept seq=25 bytes=2764808
+12-03 02:12:03.231 12718 12892 D TermuxTsSecure: accept seq=26 bytes=2764808
+12-03 02:12:03.246 12718 12718 D TermuxTsSecure: ack ok seq=26
+12-03 02:12:03.265 12718 12892 D TermuxTsSecure: accept seq=27 bytes=2764808
+12-03 02:12:03.271 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:12:03.272 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:12:03.298 12718 12892 D TermuxTsSecure: accept seq=28 bytes=2764808
+12-03 02:12:03.313 12718 12718 D TermuxTsSecure: ack ok seq=28
+12-03 02:12:03.325  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.046028573]
+12-03 02:12:03.325  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.14264748]
+12-03 02:12:03.325  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.8422922]
+12-03 02:12:03.325  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 0.673646 msecs
+12-03 02:12:03.327  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 1.025572 msecs
+12-03 02:12:03.327  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 0.803281 msecs
+12-03 02:12:03.332 12718 12892 D TermuxTsSecure: accept seq=29 bytes=2764808
+12-03 02:12:03.337 12718 12893 D TermuxTsSecure: coalesced ack seq=25
+12-03 02:12:03.347 12718 12718 D TermuxTsSecure: ack ok seq=29
+12-03 02:12:03.366 12718 12892 D TermuxTsSecure: accept seq=30 bytes=2764808
+12-03 02:12:03.381 12718 12718 D TermuxTsSecure: ack ok seq=30
+12-03 02:12:03.400 12718 12892 D TermuxTsSecure: accept seq=31 bytes=2764808
+12-03 02:12:03.405 12718 12893 D TermuxTsSecure: coalesced ack seq=27
+12-03 02:12:03.415 12718 12718 D TermuxTsSecure: ack ok seq=31
+12-03 02:12:03.434 12718 12892 D TermuxTsSecure: accept seq=32 bytes=2764808
+12-03 02:12:03.449 12718 12718 D TermuxTsSecure: ack ok seq=32
+12-03 02:12:03.456  1225  4205 D SemWifiUsabilityStatsMonitor: onWifiUsabilityStats - seqNum 22514, isSameBssidAndFreq true
+12-03 02:12:03.463  1225  2348 I SemWifiLinkQualityMonitor: Link Qos Query: 0.011 ms / 709.844 Mbps (1080 / 0.002 / 1.194)
+12-03 02:12:03.468 12718 12892 D TermuxTsSecure: accept seq=33 bytes=2764808
+12-03 02:12:03.468  1225  2394 D NetdEventListenerService: DNS Requested by : 103, 10413
+12-03 02:12:03.470  1225  2394 D NetdEventListenerService: DNS Requested by : 103, 10413, 4, false
+12-03 02:12:03.483 12718 12718 D TermuxTsSecure: ack ok seq=33
+12-03 02:12:03.501 12718 12892 D TermuxTsSecure: accept seq=34 bytes=2764808
+12-03 02:12:03.517 12718 12718 D TermuxTsSecure: ack ok seq=34
+12-03 02:12:03.536 12718 12892 D TermuxTsSecure: accept seq=35 bytes=2764808
+12-03 02:12:03.551 12718 12718 D TermuxTsSecure: ack ok seq=35
+12-03 02:12:03.569 12718 12892 D TermuxTsSecure: accept seq=36 bytes=2764808
+12-03 02:12:03.585 12718 12718 D TermuxTsSecure: ack ok seq=36
+12-03 02:12:03.597  1225  1255 I system_server: Background concurrent copying GC freed 27MB AllocSpace bytes, 0(0B) LOS objects, 14% free, 146MB/170MB, paused 384us,157us total 345.485ms
+12-03 02:12:03.606 12718 12892 D TermuxTsSecure: accept seq=37 bytes=2764808
+12-03 02:12:03.618 12718 12718 D TermuxTsSecure: ack ok seq=37
+12-03 02:12:03.637 12718 12892 D TermuxTsSecure: accept seq=38 bytes=2764808
+12-03 02:12:03.652 12718 12718 D TermuxTsSecure: ack ok seq=38
+12-03 02:12:03.671 12718 12892 D TermuxTsSecure: accept seq=39 bytes=2764808
+12-03 02:12:03.683 11645 11645 W soft_error.cpp: [pando::graphql::PandoGraphQLRequestHybrid::assertValid] : Using a PandoGraphQLRequest after it has been consumed. Query name is IGSharedAccountsQuery
+12-03 02:12:03.686 12718 12718 D TermuxTsSecure: ack ok seq=39
+12-03 02:12:03.705 12718 12892 D TermuxTsSecure: accept seq=40 bytes=2764808
+12-03 02:12:03.720 12718 12718 D TermuxTsSecure: ack ok seq=40
+12-03 02:12:03.739 12718 12892 D TermuxTsSecure: accept seq=41 bytes=2764808
+12-03 02:12:03.754 12718 12718 D TermuxTsSecure: ack ok seq=41
+12-03 02:12:03.772 12718 12892 D TermuxTsSecure: accept seq=42 bytes=2764808
+12-03 02:12:03.788 12718 12718 D TermuxTsSecure: ack ok seq=42
+12-03 02:12:03.806 12718 12892 D TermuxTsSecure: accept seq=43 bytes=2764808
+12-03 02:12:03.821 12718 12718 D TermuxTsSecure: ack ok seq=43
+12-03 02:12:03.840 12718 12892 D TermuxTsSecure: accept seq=44 bytes=2764808
+12-03 02:12:03.855 12718 12718 D TermuxTsSecure: ack ok seq=44
+12-03 02:12:03.874 12718 12892 D TermuxTsSecure: accept seq=45 bytes=2764808
+12-03 02:12:03.889 12718 12718 D TermuxTsSecure: ack ok seq=45
+12-03 02:12:03.908 12718 12892 D TermuxTsSecure: accept seq=46 bytes=2764808
+12-03 02:12:03.923 12718 12718 D TermuxTsSecure: ack ok seq=46
+12-03 02:12:03.942 12718 12892 D TermuxTsSecure: accept seq=47 bytes=2764808
+12-03 02:12:03.957 12718 12718 D TermuxTsSecure: ack ok seq=47
+12-03 02:12:03.976 12718 12892 D TermuxTsSecure: accept seq=48 bytes=2764808
+12-03 02:12:03.993 12718 12718 D TermuxTsSecure: ack ok seq=48
+12-03 02:12:03.996 12718 12892 D TermuxTsSecure: accept seq=49 bytes=2764808
+12-03 02:12:04.025 12718 12718 D TermuxTsSecure: ack ok seq=49
+12-03 02:12:04.044 12718 12892 D TermuxTsSecure: accept seq=50 bytes=2764808
+12-03 02:12:04.059 12718 12718 D TermuxTsSecure: ack ok seq=50
+12-03 02:12:04.081 12718 12892 D TermuxTsSecure: accept seq=51 bytes=2764808
+12-03 02:12:04.093 12718 12718 D TermuxTsSecure: ack ok seq=51
+12-03 02:12:04.096 12718 12892 D TermuxTsSecure: accept seq=52 bytes=2764808
+12-03 02:12:04.126 12718 12718 D TermuxTsSecure: ack ok seq=52
+12-03 02:12:04.129 12718 12892 D TermuxTsSecure: accept seq=53 bytes=2764808
+12-03 02:12:04.160 12718 12718 D TermuxTsSecure: ack ok seq=53
+12-03 02:12:04.163 12718 12892 D TermuxTsSecure: accept seq=54 bytes=2764808
+12-03 02:12:04.194 12718 12718 D TermuxTsSecure: ack ok seq=54
+12-03 02:12:04.197 12718 12892 D TermuxTsSecure: accept seq=55 bytes=2764808
+12-03 02:12:04.228 12718 12718 D TermuxTsSecure: ack ok seq=55
+12-03 02:12:04.231 12718 12892 D TermuxTsSecure: accept seq=56 bytes=2764808
+12-03 02:12:04.262 12718 12718 D TermuxTsSecure: ack ok seq=56
+12-03 02:12:04.264 12718 12892 D TermuxTsSecure: accept seq=57 bytes=2764808
+12-03 02:12:04.273 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:12:04.274 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:12:04.296 12718 12718 D TermuxTsSecure: ack ok seq=57
+12-03 02:12:04.299 12718 12892 D TermuxTsSecure: accept seq=58 bytes=2764808
+12-03 02:12:04.306  1225  2459 I Pageboost: Launcher App Execution
+12-03 02:12:04.321  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.025908465]
+12-03 02:12:04.321  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.094535545]
+12-03 02:12:04.321  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.82618344]
+12-03 02:12:04.321  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 0.64 msecs
+12-03 02:12:04.322  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 1.167447 msecs
+12-03 02:12:04.323  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 0.778125 msecs
+12-03 02:12:04.329 12718 12718 D TermuxTsSecure: ack ok seq=58
+12-03 02:12:04.332 12718 12892 D TermuxTsSecure: accept seq=59 bytes=2764808
+12-03 02:12:04.364 12718 12718 D TermuxTsSecure: ack ok seq=59
+12-03 02:12:04.367 12718 12892 D TermuxTsSecure: accept seq=60 bytes=2764808
+12-03 02:12:04.397 12718 12718 D TermuxTsSecure: ack ok seq=60
+12-03 02:12:04.400 12718 12892 D TermuxTsSecure: accept seq=61 bytes=2764808
+12-03 02:12:04.431 12718 12718 D TermuxTsSecure: ack ok seq=61
+12-03 02:12:04.434 12718 12892 D TermuxTsSecure: accept seq=62 bytes=2764808
+12-03 02:12:04.465 12718 12718 D TermuxTsSecure: ack ok seq=62
+12-03 02:12:04.468 12718 12892 D TermuxTsSecure: accept seq=63 bytes=2764808
+12-03 02:12:04.499 12718 12718 D TermuxTsSecure: ack ok seq=63
+12-03 02:12:04.501 12718 12892 D TermuxTsSecure: accept seq=64 bytes=2764808
+12-03 02:12:04.533 12718 12718 D TermuxTsSecure: ack ok seq=64
+12-03 02:12:04.535 12718 12892 D TermuxTsSecure: accept seq=65 bytes=2764808
+12-03 02:12:04.567 12718 12718 D TermuxTsSecure: ack ok seq=65
+12-03 02:12:04.569 12718 12892 D TermuxTsSecure: accept seq=66 bytes=2764808
+12-03 02:12:04.600 12718 12718 D TermuxTsSecure: ack ok seq=66
+12-03 02:12:04.603 12718 12892 D TermuxTsSecure: accept seq=67 bytes=2764808
+12-03 02:12:04.634 12718 12718 D TermuxTsSecure: ack ok seq=67
+12-03 02:12:04.637 12718 12892 D TermuxTsSecure: accept seq=68 bytes=2764808
+12-03 02:12:04.668 12718 12718 D TermuxTsSecure: ack ok seq=68
+12-03 02:12:04.672 12718 12892 D TermuxTsSecure: accept seq=69 bytes=2764808
+12-03 02:12:04.702 12718 12718 D TermuxTsSecure: ack ok seq=69
+12-03 02:12:04.705 12718 12892 D TermuxTsSecure: accept seq=70 bytes=2764808
+12-03 02:12:04.736 12718 12718 D TermuxTsSecure: ack ok seq=70
+12-03 02:12:04.740 12718 12892 D TermuxTsSecure: accept seq=71 bytes=2764808
+12-03 02:12:04.770 12718 12718 D TermuxTsSecure: ack ok seq=71
+12-03 02:12:04.774 12718 12892 D TermuxTsSecure: accept seq=72 bytes=2764808
+12-03 02:12:04.803 12718 12718 D TermuxTsSecure: ack ok seq=72
+12-03 02:12:04.806 12718 12892 D TermuxTsSecure: accept seq=73 bytes=2764808
+12-03 02:12:04.811   696   696 D io_stats: !@ 179,0 r 19176 880602 w 397 56553 d 0 0 f 0 0 iot 47912 0 th 0 0 0 pt 0 inp 0 0 91510.356
+12-03 02:12:04.811   696   696 D io_stats: !@   8,0 r 51782840 875093704 w 6941218 87973408 d 4050860 73064668 f 0 0 iot 6993132 0 th 0 0 0 pt 0 inp 0 4 91510.357
+12-03 02:12:04.824  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.030719588]
+12-03 02:12:04.825  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.123819694]
+12-03 02:12:04.825  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.6577217]
+12-03 02:12:04.825  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 0.652656 msecs
+12-03 02:12:04.826  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 1.146458 msecs
+12-03 02:12:04.827  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 1.072032 msecs
+12-03 02:12:04.837 12718 12718 D TermuxTsSecure: ack ok seq=73
+12-03 02:12:04.842 12718 12892 D TermuxTsSecure: accept seq=74 bytes=2764808
+12-03 02:12:04.871 12718 12718 D TermuxTsSecure: ack ok seq=74
+12-03 02:12:04.875 12718 12892 D TermuxTsSecure: accept seq=75 bytes=2764808
+12-03 02:12:04.905 12718 12718 D TermuxTsSecure: ack ok seq=75
+12-03 02:12:04.908 12718 12892 D TermuxTsSecure: accept seq=76 bytes=2764808
+12-03 02:12:04.939 12718 12718 D TermuxTsSecure: ack ok seq=76
+12-03 02:12:04.942 12718 12892 D TermuxTsSecure: accept seq=77 bytes=2764808
+12-03 02:12:04.973 12718 12718 D TermuxTsSecure: ack ok seq=77
+12-03 02:12:04.975 12718 12892 D TermuxTsSecure: accept seq=78 bytes=2764808
+12-03 02:12:05.007 12718 12718 D TermuxTsSecure: ack ok seq=78
+12-03 02:12:05.011 12718 12892 D TermuxTsSecure: accept seq=79 bytes=2764808
+12-03 02:12:05.041 12718 12718 D TermuxTsSecure: ack ok seq=79
+12-03 02:12:05.046 12718 12892 D TermuxTsSecure: accept seq=80 bytes=2764808
+12-03 02:12:05.079 12718 12892 D TermuxTsSecure: accept seq=81 bytes=2764808
+12-03 02:12:05.091 12718 12718 D TermuxTsSecure: ack ok seq=81
+12-03 02:12:05.113 12718 12892 D TermuxTsSecure: accept seq=82 bytes=2764808
+12-03 02:12:05.144 12718 12892 D TermuxTsSecure: accept seq=83 bytes=2764808
+12-03 02:12:05.160 12718 12718 D TermuxTsSecure: ack ok seq=83
+12-03 02:12:05.178 12718 12892 D TermuxTsSecure: accept seq=84 bytes=2764808
+12-03 02:12:05.191 12718 12893 D TermuxTsSecure: coalesced ack seq=80
+12-03 02:12:05.193 12718 12718 D TermuxTsSecure: ack ok seq=84
+12-03 02:12:05.198 12718 12892 D TermuxTsSecure: accept seq=85 bytes=2764808
+12-03 02:12:05.227 12718 12718 D TermuxTsSecure: ack ok seq=85
+12-03 02:12:05.232 12718 12892 D TermuxTsSecure: accept seq=86 bytes=2764808
+12-03 02:12:05.234  2442  2442 I wpa_supplicant: Heartbeat 11932
+12-03 02:12:05.255 12718 12893 D TermuxTsSecure: coalesced ack seq=82
+12-03 02:12:05.261 12718 12718 D TermuxTsSecure: ack ok seq=86
+12-03 02:12:05.265 12718 12892 D TermuxTsSecure: accept seq=87 bytes=2764808
+12-03 02:12:05.275 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:12:05.276 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:12:05.295 12718 12718 D TermuxTsSecure: ack ok seq=87
+12-03 02:12:05.299 12718 12892 D TermuxTsSecure: accept seq=88 bytes=2764808
+12-03 02:12:05.311  1225  1784 E MARsVersionManager: Package name: com.sec.android.app.shealth cannot be found.android.content.pm.PackageManager$NameNotFoundException: com.sec.android.app.shealth
+12-03 02:12:05.328  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.018978175]
+12-03 02:12:05.328 12718 12718 D TermuxTsSecure: ack ok seq=88
+12-03 02:12:05.329  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.06554631]
+12-03 02:12:05.329  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.85688514]
+12-03 02:12:05.329  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 0.709635 msecs
+12-03 02:12:05.331  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 1.638646 msecs
+12-03 02:12:05.331 12718 12892 D TermuxTsSecure: accept seq=89 bytes=2764808
+12-03 02:12:05.332  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 0.962708 msecs
+12-03 02:12:05.362 12718 12718 D TermuxTsSecure: ack ok seq=89
+12-03 02:12:05.363  5082  5498 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+12-03 02:12:05.365 12718 12892 D TermuxTsSecure: accept seq=90 bytes=2764808
+12-03 02:12:05.396 12718 12718 D TermuxTsSecure: ack ok seq=90
+12-03 02:12:05.399 12718 12892 D TermuxTsSecure: accept seq=91 bytes=2764808
+12-03 02:12:05.416  5082  5498 D KnoxHelper: getActivityList callingUserId: 0, target user: 150
+12-03 02:12:05.416  5082  5498 V KnoxHelper: source and target users are different, and caller is knox container or target user is for secure folder, so request cannot be granted!
+12-03 02:12:05.416  5082  5498 D KnoxHelper: getActivityList callingUserId: 0, target user: 150
+12-03 02:12:05.416  5082  5498 V KnoxHelper: source and target users are different, and caller is knox container or target user is for secure folder, so request cannot be granted!
+12-03 02:12:05.416  5082  5498 D LoaderTask: loadAllApps
+12-03 02:12:05.418  5082  5498 D LoaderTask: bindAllApps
+12-03 02:12:05.430 12718 12718 D TermuxTsSecure: ack ok seq=91
+12-03 02:12:05.433 12718 12892 D TermuxTsSecure: accept seq=92 bytes=2764808
+12-03 02:12:05.464 12718 12718 D TermuxTsSecure: ack ok seq=92
+12-03 02:12:05.467 12718 12892 D TermuxTsSecure: accept seq=93 bytes=2764808
+12-03 02:12:05.498 12718 12718 D TermuxTsSecure: ack ok seq=93
+12-03 02:12:05.500 12718 12892 D TermuxTsSecure: accept seq=94 bytes=2764808
+12-03 02:12:05.532 12718 12718 D TermuxTsSecure: ack ok seq=94
+12-03 02:12:05.534 12718 12892 D TermuxTsSecure: accept seq=95 bytes=2764808
+12-03 02:12:05.565 12718 12718 D TermuxTsSecure: ack ok seq=95
+12-03 02:12:05.568 12718 12892 D TermuxTsSecure: accept seq=96 bytes=2764808
+12-03 02:12:05.599 12718 12718 D TermuxTsSecure: ack ok seq=96
+12-03 02:12:05.602 12718 12892 D TermuxTsSecure: accept seq=97 bytes=2764808
+12-03 02:12:05.633 12718 12718 D TermuxTsSecure: ack ok seq=97
+12-03 02:12:05.636 12718 12892 D TermuxTsSecure: accept seq=98 bytes=2764808
+12-03 02:12:05.667 12718 12718 D TermuxTsSecure: ack ok seq=98
+12-03 02:12:05.669 12718 12892 D TermuxTsSecure: accept seq=99 bytes=2764808
+12-03 02:12:05.701 12718 12718 D TermuxTsSecure: ack ok seq=99
+12-03 02:12:05.703 12718 12892 D TermuxTsSecure: accept seq=100 bytes=2764808
+12-03 02:12:05.735 12718 12718 D TermuxTsSecure: ack ok seq=100
+12-03 02:12:05.737 12718 12892 D TermuxTsSecure: accept seq=101 bytes=2764808
+12-03 02:12:05.765  1029 31091 I sensors-hal: handle_sns_std_sensor_event:276, [SSC_LIGHT] P: 0(0),m:0,a:0,b:0,c:0,d:0,ag:0,dg:60,it:1824,br:17
+12-03 02:12:05.769 12718 12718 D TermuxTsSecure: ack ok seq=101
+12-03 02:12:05.771 12718 12892 D TermuxTsSecure: accept seq=102 bytes=2764808
+12-03 02:12:05.803 12718 12718 D TermuxTsSecure: ack ok seq=102
+12-03 02:12:05.806 12718 12892 D TermuxTsSecure: accept seq=103 bytes=2764808
+12-03 02:12:05.833  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.04050945]
+12-03 02:12:05.834  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.07794792]
+12-03 02:12:05.835  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.83550924]
+12-03 02:12:05.835  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 1.557657 msecs
+12-03 02:12:05.836 12718 12718 D TermuxTsSecure: ack ok seq=103
+12-03 02:12:05.837  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 1.928125 msecs
+12-03 02:12:05.839  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 1.634323 msecs
+12-03 02:12:05.839 12718 12892 D TermuxTsSecure: accept seq=104 bytes=2764808
+12-03 02:12:05.839  1225  2346 I SemWifiServiceDetector: NSD results: [0, 1, 2, 0, 0, 1, 2, 1, 0] Traff. type 1 Thr 1
+12-03 02:12:05.840  1225  2349 D SemWifiOptimizer: enable=0 state=0x10 prev=0x10 new=0x00 force=0 mode=0
+12-03 02:12:05.870 12718 12718 D TermuxTsSecure: ack ok seq=104
+12-03 02:12:05.873 12718 12892 D TermuxTsSecure: accept seq=105 bytes=2764808
+12-03 02:12:05.904 12718 12718 D TermuxTsSecure: ack ok seq=105
+12-03 02:12:05.907 12718 12892 D TermuxTsSecure: accept seq=106 bytes=2764808
+12-03 02:12:05.938 12718 12718 D TermuxTsSecure: ack ok seq=106
+12-03 02:12:05.940 12718 12892 D TermuxTsSecure: accept seq=107 bytes=2764808
+12-03 02:12:05.972 12718 12718 D TermuxTsSecure: ack ok seq=107
+12-03 02:12:05.975 12718 12892 D TermuxTsSecure: accept seq=108 bytes=2764808
+12-03 02:12:06.006 12718 12718 D TermuxTsSecure: ack ok seq=108
+12-03 02:12:06.008 12718 12892 D TermuxTsSecure: accept seq=109 bytes=2764808
+12-03 02:12:06.039 12718 12718 D TermuxTsSecure: ack ok seq=109
+12-03 02:12:06.042 12718 12892 D TermuxTsSecure: accept seq=110 bytes=2764808
+12-03 02:12:06.073 12718 12718 D TermuxTsSecure: ack ok seq=110
+12-03 02:12:06.076 12718 12892 D TermuxTsSecure: accept seq=111 bytes=2764808
+12-03 02:12:06.097 12718 12892 D TermuxTsSecure: accept seq=112 bytes=2764808
+12-03 02:12:06.107 12718 12718 D TermuxTsSecure: ack ok seq=111
+12-03 02:12:06.125 12718 12718 D TermuxTsSecure: ack ok seq=112
+12-03 02:12:06.144 12718 12892 D TermuxTsSecure: accept seq=113 bytes=2764808
+12-03 02:12:06.147  5082  5498 D LoaderTask: update icon cache
+12-03 02:12:06.147  5082  5498 D LoaderTask: save shortcuts in icon cache
+12-03 02:12:06.158 12718 12718 D TermuxTsSecure: ack ok seq=113
+12-03 02:12:06.168  5082  5498 D LoaderTask: step 2 complete
+12-03 02:12:06.168  5082  5498 D LoaderTask: loadDeepShortcuts
+12-03 02:12:06.168  5082  5498 D LoaderTask: bindDeepShortcuts
+12-03 02:12:06.168  5082  5498 D LoaderTask: save deep shortcuts in icon cache
+12-03 02:12:06.168  5082  5498 D LoaderTask: step 3 complete
+12-03 02:12:06.180 12718 12892 D TermuxTsSecure: accept seq=114 bytes=2764808
+12-03 02:12:06.211 12718 12892 D TermuxTsSecure: accept seq=115 bytes=2764808
+12-03 02:12:06.226 12718 12718 D TermuxTsSecure: ack ok seq=115
+12-03 02:12:06.226  5082  5498 D LoaderTask: load widgets
+12-03 02:12:06.236  5082  5498 D LoaderTask: bindWidgets
+12-03 02:12:06.245 12718 12892 D TermuxTsSecure: accept seq=116 bytes=2764808
+12-03 02:12:06.255  5082  5498 D LoaderTask: save widgets in icon cache
+12-03 02:12:06.258  5082  5498 D LoaderTask: finish icon update
+12-03 02:12:06.260 12718 12718 D TermuxTsSecure: ack ok seq=116
+12-03 02:12:06.269  5082  5498 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+12-03 02:12:06.278 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:12:06.278 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:12:06.279 12718 12892 D TermuxTsSecure: accept seq=117 bytes=2764808
+12-03 02:12:06.290  5082  5498 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+12-03 02:12:06.294 12718 12718 D TermuxTsSecure: ack ok seq=117
+12-03 02:12:06.313 12718 12892 D TermuxTsSecure: accept seq=118 bytes=2764808
+12-03 02:12:06.323 12718 12893 D TermuxTsSecure: coalesced ack seq=114
+12-03 02:12:06.328 12718 12718 D TermuxTsSecure: ack ok seq=118
+12-03 02:12:06.332 12718 12892 D TermuxTsSecure: accept seq=119 bytes=2764808
+12-03 02:12:06.341  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.13570258]
+12-03 02:12:06.341  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.59896725]
+12-03 02:12:06.342  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.58363307]
+12-03 02:12:06.342  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 0.603281 msecs
+12-03 02:12:06.343  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 1.174323 msecs
+12-03 02:12:06.344  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 1.431719 msecs
+12-03 02:12:06.361 12718 12718 D TermuxTsSecure: ack ok seq=119
+12-03 02:12:06.364 12718 12892 D TermuxTsSecure: accept seq=120 bytes=2764808
+12-03 02:12:06.395 12718 12718 D TermuxTsSecure: ack ok seq=120
+12-03 02:12:06.476  1225  4205 D SemWifiUsabilityStatsMonitor: onWifiUsabilityStats - seqNum 22515, isSameBssidAndFreq true
+12-03 02:12:06.477  1225  2348 I SemWifiLinkQualityMonitor: Link Qos Query: 0.008 ms / 973.393 Mbps (1080 / 0.001 / 1.000)
+12-03 02:12:06.783  1225  4990 I EDMNativeHelperService: isScreenCaptureEnabled
+12-03 02:12:06.792  1225  4990 D RestrictionPolicy: isScreenCaptureEnabled : ret=true userId=0
+12-03 02:12:06.792 12905 12905 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-03 02:12:06.816   696   696 D io_stats: !@   8,0 r 51790876 875195280 w 6941535 87988240 d 4050860 73064668 f 0 0 iot 6994204 0 th 0 0 0 pt 0 inp 0 1 91512.362
+12-03 02:12:06.895   627   639 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.

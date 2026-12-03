@@ -1,0 +1,5 @@
+frame 0 0.00s 0.00fps
+frame 30 1.00s 29.92fps
+frame 60 2.00s 29.96fps
+frame 90 3.00s 29.97fps
+done frames=120 seconds=4.000 fps=30.00
