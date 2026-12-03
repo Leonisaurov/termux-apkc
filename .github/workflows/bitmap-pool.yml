@@ -1,0 +1,161 @@
+name: Build bitmap-pool Termux APK (artifact only)
+
+on:
+  push:
+    branches:
+      - feat/bitmap-pool
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out termux-apkc
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Cache Maven artifacts
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('UPSTREAMS.lock', 'deps.lock.json') }}
+          restore-keys: maven-${{ runner.os }}-
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: "1.24"
+
+      - name: Check preinstalled Android SDK and NDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${ANDROID_HOME:?GitHub runner did not provide ANDROID_HOME}"
+          runner_sdk="$ANDROID_HOME"
+          test -f "$runner_sdk/platforms/android-36/android.jar"
+          test -x "$runner_sdk/build-tools/36.0.0/aapt2"
+          test -x "$runner_sdk/ndk/29.0.14206865/ndk-build"
+          sdk="$RUNNER_TEMP/android-sdk"
+          mkdir -p "$sdk/platforms" "$sdk/build-tools/36.0.0"
+          ln -s "$runner_sdk/platforms/android-36" "$sdk/platforms/android-36"
+          for tool in "$runner_sdk"/build-tools/36.0.0/*; do
+            ln -s "$tool" "$sdk/build-tools/36.0.0/$(basename "$tool")"
+          done
+          ln -s "$runner_sdk/platform-tools" "$sdk/platform-tools"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$runner_sdk/ndk/29.0.14206865" >> "$GITHUB_ENV"
+          echo "$sdk/build-tools/36.0.0" >> "$GITHUB_PATH"
+
+      - name: Build pinned apkc
+        shell: bash
+        run: |
+          set -euo pipefail
+          APKC_REPOSITORY=$(sed -n 's/^APKC_REPOSITORY=//p' UPSTREAMS.lock)
+          APKC_COMMIT=$(sed -n 's/^APKC_COMMIT=//p' UPSTREAMS.lock)
+          test -n "$APKC_REPOSITORY" && test -n "$APKC_COMMIT"
+          git clone "$APKC_REPOSITORY" "$RUNNER_TEMP/apkc"
+          git -C "$RUNNER_TEMP/apkc" checkout --detach "$APKC_COMMIT"
+          mkdir -p "$HOME/.local/bin"
+          (cd "$RUNNER_TEMP/apkc" && go build -trimpath -o "$HOME/.local/bin/apkc" .)
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Prepare pinned apkc-deps
+        shell: bash
+        run: |
+          set -euo pipefail
+          APKC_DEPS_REPOSITORY=$(sed -n 's/^APKC_DEPS_REPOSITORY=//p' UPSTREAMS.lock)
+          APKC_DEPS_COMMIT=$(sed -n 's/^APKC_DEPS_COMMIT=//p' UPSTREAMS.lock)
+          test -n "$APKC_DEPS_REPOSITORY" && test -n "$APKC_DEPS_COMMIT"
+          git clone "$APKC_DEPS_REPOSITORY" "$RUNNER_TEMP/apkc-deps"
+          git -C "$RUNNER_TEMP/apkc-deps" checkout --detach "$APKC_DEPS_COMMIT"
+          python3 scripts/patch_apkc_deps.py "$RUNNER_TEMP/apkc-deps/apkc-deps"
+          # GitHub's shared runner IP is often rate limited by repo1.maven.org (HTTP 429).
+          # Serve Maven Central through a public mirror for this artifact-only branch build.
+          python3 - "$RUNNER_TEMP/apkc-deps/apkc-deps" <<'PY'
+          import sys
+          from pathlib import Path
+          path = Path(sys.argv[1])
+          source = path.read_text()
+          old = '"central": "https://repo1.maven.org/maven2/"'
+          new = '"central": "https://maven.aliyun.com/repository/public/"'
+          if old not in source:
+              raise SystemExit("apkc-deps central repository URL not found")
+          path.write_text(source.replace(old, new, 1))
+          PY
+          cat > "$RUNNER_TEMP/apkc-deps-wrapper" <<'EOF'
+          #!/usr/bin/env bash
+          set -u
+          attempt=1
+          log_file="$RUNNER_TEMP/apkc-deps-sync.log"
+          while [ "$attempt" -le 8 ]; do
+            python3 "$RUNNER_TEMP/apkc-deps/apkc-deps" "$@" 2>&1 | tee "$log_file"
+            status=${PIPESTATUS[0]}
+            rate_limited=false
+            if grep -Eqi 'HTTP 429|Too Many Requests' "$log_file"; then
+              rate_limited=true
+              if [ "$status" -eq 0 ]; then status=75; fi
+            fi
+            if [ "$status" -eq 0 ] && [ "$rate_limited" = false ]; then
+              rm -f "$log_file"
+              exit 0
+            fi
+            if [ "$attempt" -eq 8 ]; then
+              rm -f "$log_file"
+              exit "$status"
+            fi
+            delay=$((attempt * 20))
+            echo "apkc-deps failed (attempt $attempt/8); retrying in ${delay}s" >&2
+            sleep "$delay"
+            attempt=$((attempt + 1))
+          done
+          EOF
+          chmod +x "$RUNNER_TEMP/apkc-deps-wrapper"
+          echo "APKC_DEPS=$RUNNER_TEMP/apkc-deps-wrapper" >> "$GITHUB_ENV"
+
+      - name: Build Termux APK
+        run: sh scripts/build.sh
+
+      - name: Verify APK and prepare artifact
+        id: apk
+        shell: bash
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          apk="build/termux-bitmap-pool-${RUN_NUMBER}.apk"
+          test -s build/app.apk
+          apksigner verify --verbose build/app.apk
+          aapt dump xmltree build/app.apk AndroidManifest.xml > "$RUNNER_TEMP/manifest.txt"
+          grep -Fq 'androidx.lifecycle.ProcessLifecycleInitializer' "$RUNNER_TEMP/manifest.txt"
+          grep -Eq 'android:extractNativeLibs.*0xffffffff' "$RUNNER_TEMP/manifest.txt"
+          python3 - <<'PY'
+          import zipfile
+          required = {
+              f"lib/{abi}/libtermux-bootstrap.so"
+              for abi in ("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
+          }
+          with zipfile.ZipFile("build/app.apk") as apk:
+              missing = sorted(required - set(apk.namelist()))
+          if missing:
+              raise SystemExit("APK missing bootstrap libraries: " + ", ".join(missing))
+          print("All Termux bootstrap libraries are present.")
+          PY
+          cp build/app.apk "$apk"
+          echo "path=$apk" >> "$GITHUB_OUTPUT"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: termux-bitmap-pool-${{ github.run_number }}
+          path: ${{ steps.apk.outputs.path }}
+          if-no-files-found: error
+          retention-days: 7
