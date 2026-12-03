@@ -34,6 +34,13 @@
     a 529/267 fps, pero la integración GLES en `TerminalView` no existe aún.
 15. **`t=s` con nombre POSIX** — imposible en Bionic; no intentar fingir.
 
+## Bugs del parche (M2)
+
+- **`streamBatch[4096]`**: 4096 no es divisible por 3; el decodificador por
+  tabla puede escribir `batch[4096]` → AIOOBE. Corregir a 4095 en
+  `graphics-overhead.patch` y en el árbol final; QA lo reprodujo y validó el
+  fix en la copia de tests.
+
 ## Limitaciones de medición
 
 15. Una corrida final por configuración; falta protocolo térmico completo.

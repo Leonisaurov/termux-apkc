@@ -39,10 +39,11 @@ el frame nuevo ya está en cola; el contrato debe documentarlo.
 
 ## M2 — tests JVM
 
-En curso con un QA sólo-host (`termux-tests`): copiar fuentes parcheadas,
-ajustar expectativas `t=s`, añadir Base64/reemplazo/cola y ejecutar
-`:terminal-emulator:testDebugUnitTest`. Se actualizará este documento con el
-comando y la salida.
+QA sólo-host ejecutó `./gradlew :terminal-emulator:testDebugUnitTest`:
+`BUILD SUCCESSFUL in 22s`. Encontró un bug real: `streamBatch[4096]` no es
+divisible por 3 y el decodificador por tabla escribe fuera del array; se
+corrigió a 4095 **en el árbol de tests**. El árbol final debe aplicar el mismo
+fix y re-verificar; no aprobar release sin él. Ver `M2_TESTS.md`.
 
 ## Pendiente real
 
