@@ -1,0 +1,55 @@
+--- a/com/termux/terminal/KittyGraphicsProtocol.java
++++ b/com/termux/terminal/KittyGraphicsProtocol.java
+@@ -444,7 +444,9 @@
+     }
+ 
+     private static boolean isSupportedMedium(char medium) {
+-        return medium == 'd' || medium == 'f' || medium == 't';
++        // 's' is accepted as a private, path-backed shared frame: the payload is the
++        // Base64 of a file under the app's TMPDIR, not a POSIX shm name.
++        return medium == 'd' || medium == 'f' || medium == 't' || medium == 's';
+     }
+ 
+     /**
+@@ -470,6 +472,10 @@
+             reply(command, "EBADF:cannot read transmission file", true, always);
+             return null;
+         }
++        if (command.medium == 's' && !isUnderTermuxTmp(file)) {
++            reply(command, "EACCES:shared file outside tmp", true, always);
++            return null;
++        }
+         // t=t hands the file over, but the restriction the spec puts on it is on the deletion, not
+         // on the read — a client that may name a path for t=f may name the same path for t=t. So an
+         // unsafe path is read and left alone rather than refused: only a file written for this
+@@ -519,6 +525,30 @@
+      * directory is the package's own {@code files/usr/tmp} — what {@code $TMPDIR} points at inside
+      * the app's shell — so it counts alongside the desktop's {@code /tmp} and {@code /dev/shm}.
+      */
++    /** Prototype guard for t=s: the canonical path must live under Termux's tmp. */
++    private static boolean isUnderTermuxTmp(File file) {
++        String path;
++        try {
++            path = file.getCanonicalPath();
++        } catch (IOException e) {
++            return false;
++        }
++        String[] roots = {
++            System.getenv("TMPDIR"),
++            "/data/data/com.termux/files/usr/tmp",
++            "/data/user/0/com.termux/files/usr/tmp"
++        };
++        for (String root : roots) {
++            if (root == null || root.isEmpty()) continue;
++            try {
++                String canonicalRoot = new File(root).getCanonicalPath();
++                if (path.equals(canonicalRoot) || path.startsWith(canonicalRoot + "/")) return true;
++            } catch (IOException ignored) {
++            }
++        }
++        return false;
++    }
++
+     private static boolean isProtocolTempFile(File file) {
+         String path = file.getPath();
+         if (!path.contains("tty-graphics-protocol")) return false;

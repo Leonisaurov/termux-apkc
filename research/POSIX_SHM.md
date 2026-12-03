@@ -117,6 +117,31 @@ Semántica:
 - `ftruncate` en caliente está prohibido; tamaño fijo por sesión.
 - Reutilización: un archivo por producto/vo, no por frame.
 
+## Prototipo validado (2026-12-02)
+
+Se implementó un receptor **de prototipo** que acepta `t=s` con una **ruta**
+bajo `$TMPDIR` (no un nombre POSIX) y un productor que escribe RGB en
+`$TMPDIR/kitty-frame.bin` y envía `t=s` con la ruta en Base64.
+
+Comando:
+
+```sh
+export KITTY_SHM_PATH="$TMPDIR/kitty-frame.bin"
+kitty_pump 1280 720 30 0 10 4096
+```
+
+Resultado: la imagen 720p se muestra correctamente (captura
+`2026-12-02-ts-720p.png`). **No** se validó 30 fps: a 10 fps, de 30 comandos
+enviados en 3 s, el terminal decodificó ~19–21 en 6 s. El cuello es la lectura
+síncrona de 2,76 MB en el hilo principal dentro de `readTransmissionFile`.
+
+Conclusión: el contrato archivo+`t=s` es viable y renderiza, pero para 720p30
+hay que mover la lectura/decodificación fuera del hilo principal y añadir
+ownership/ack (doble o triple buffer). No promover este prototipo a producción
+sin `O_NOFOLLOW` nativo (Java no lo expone), pruebas de symlink y límites.
+
+Parche de prototipo: `patches/ts-file-prototype.patch` (no incluir en release).
+
 ## Pruebas pendientes
 
 - Integrar el receptor `t=s` y medir 360p/720p/1080p con MPV emparejado.

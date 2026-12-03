@@ -106,6 +106,15 @@ Sondas del dispositivo: `shm_open` **no existe** en Bionic (API 24–35);
 - `~/Develop/Android/termux-apkc/research/` — proyecto preparado y prompt del
   segundo agente.
 
+## Prototipo `t=s` archivo (medido)
+
+- Receptor de prototipo que acepta una **ruta** bajo `$TMPDIR`; productor que
+  escribe RGB en un archivo y envía `t=s` con la ruta Base64.
+- **720p renderiza correctamente** (captura `2026-12-02-ts-720p.png`).
+- A 10 fps, ~20 de 30 frames procesados en 6 s: la lectura síncrona de 2,76 MB
+  en el hilo principal es el nuevo cuello. No sostiene 30 fps todavía.
+- Parche: `patches/ts-file-prototype.patch` (prototipo, no release).
+
 ## Sixel e iTerm2 (medido)
 
 - `chafa --format sixel` renderiza correctamente y restaura el prompt

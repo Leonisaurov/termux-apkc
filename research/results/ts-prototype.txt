@@ -1,0 +1,20 @@
+2026-12-02 t=s path prototype, SM-G781U
+Receptor: KittyGraphicsProtocol acepta medium 's' como ruta bajo TMPDIR.
+Productor: kitty_pump con KITTY_SHM_PATH, archivo RGB + APC t=s.
+
+720p (1280x720), 30 frames a 10 fps:
+  atrace 6 s: Kitty.produce n=19; Terminal.append n=21; traversal n=92
+  El productor termino 30 frames en 3.00 s.
+  Conclusion: renderiza, pero la lectura sincrona de 2.76 MB en el hilo
+  principal no sostiene el ritmo; solo ~20/30 procesados.
+
+720p 60 frames a 30 fps:
+  Kitty.produce n=28 en 5 s; el productor termino en 2.00 s.
+  No sostiene 30 fps.
+
+720p 120 frames sin pacing:
+  productor 0.344 s (348 fps de comandos), pero es el ritmo de envio, no de
+  presentacion; el archivo unico se sobrescribe.
+
+Captura: traces/screenshots/2026-12-02-ts-720p.png
+Parche: patches/ts-file-prototype.patch (prototipo, no release)

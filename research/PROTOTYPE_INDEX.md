@@ -40,6 +40,17 @@
 - Limitación: `ashmemring` no probado aún (ASharedMemory existe; falta
   ejecutar el modo).
 
+## 3b. t=s archivo (prototipo)
+
+- Parche: `patches/ts-file-prototype.patch`
+- Receptor: `KittyGraphicsProtocol` acepta `t=s` como ruta bajo `$TMPDIR`.
+- Productor: `kitty_pump` con `KITTY_SHM_PATH` (archivo RGB + APC `t=s`).
+- Scripts: `scripts/device-ts-test.sh`, `device-ts-bench.sh`,
+  `device-ts-paced.sh`.
+- Resultado: 720p renderiza; 720p10 procesa ~20/30 frames en 6 s; no sostiene
+  30 fps por lectura síncrona en el hilo principal.
+- Estado: ⚠️ prototipo funcional, rendimiento no validado.
+
 ## 4. APK de investigación
 
 - `builds/artifacts/app-baseline-1e7a3db.apk` (línea base).
