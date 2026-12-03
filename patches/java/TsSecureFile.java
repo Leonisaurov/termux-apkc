@@ -14,6 +14,10 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Secure reader for private {@code t=s} frame files.
@@ -44,6 +48,22 @@ public final class TsSecureFile {
     private static final int MAX_PENDING = 64;
     private static final int MAX_OBSERVED = 64;
     private static final String FRAME_PREFIX = "kitty-frame";
+    private static final String LOG_TAG = "TermuxTsSecure";
+    /** A frame coalesced away before its draw still has to release the producer's slot. */
+    private static final long ACK_TIMEOUT_MS = 500;
+    private static final ScheduledExecutorService ACK_TIMEOUT = Executors.newSingleThreadScheduledExecutor(r -> {
+        Thread thread = new Thread(r, "TermuxTsAckTimeout");
+        thread.setDaemon(true);
+        return thread;
+    });
+
+    /**
+     * Diagnostics are off by default; enable with {@code adb shell setprop log.tag.TermuxTsSecure DEBUG}.
+     */
+    public static void debug(String message) {
+        if (android.util.Log.isLoggable(LOG_TAG, android.util.Log.DEBUG))
+            android.util.Log.d(LOG_TAG, message);
+    }
 
     private static final Map<Bitmap, Pending> PENDING = new ConcurrentHashMap<>();
     private static final List<String> OBSERVED = new ArrayList<>();
@@ -55,12 +75,20 @@ public final class TsSecureFile {
         final String path;
         final long seq;
         final int uid;
+        volatile ScheduledFuture<?> timeout;
 
         Pending(String path, long seq, int uid) {
             this.path = path;
             this.seq = seq;
             this.uid = uid;
         }
+    }
+
+    /** Remove a pending ack and cancel its watchdog, returning it for resolution. */
+    private static Pending resolve(Bitmap bitmap) {
+        Pending pending = bitmap == null ? null : PENDING.remove(bitmap);
+        if (pending != null && pending.timeout != null) pending.timeout.cancel(false);
+        return pending;
     }
 
     /** The result of one secure read: an error code, the bytes, and the frame sequence number. */
@@ -180,12 +208,17 @@ public final class TsSecureFile {
             writeAck(path, ERROR_SEQ, uid);
             return;
         }
-        PENDING.put(bitmap, new Pending(path, seq, uid));
+        Pending pending = new Pending(path, seq, uid);
+        PENDING.put(bitmap, pending);
+        pending.timeout = ACK_TIMEOUT.schedule(() -> {
+            if (PENDING.get(bitmap) == pending) failAndUntrack(bitmap);
+        }, ACK_TIMEOUT_MS, TimeUnit.MILLISECONDS);
         while (PENDING.size() > MAX_PENDING) {
             Iterator<Map.Entry<Bitmap, Pending>> it = PENDING.entrySet().iterator();
             if (!it.hasNext()) break;
             Map.Entry<Bitmap, Pending> oldest = it.next();
             it.remove();
+            if (oldest.getValue().timeout != null) oldest.getValue().timeout.cancel(false);
             writeAck(oldest.getValue().path, ERROR_SEQ, oldest.getValue().uid);
         }
     }
@@ -195,23 +228,26 @@ public final class TsSecureFile {
      * the extension point for a future GLES renderer; the ack is written only from here on success.
      */
     public static void onFramePresented(Bitmap bitmap) {
-        Pending pending = bitmap == null ? null : PENDING.remove(bitmap);
+        Pending pending = resolve(bitmap);
         if (pending == null) return;
         int code = writeAck(pending.path, pending.seq, pending.uid);
-        android.util.Log.d("TermuxTsSecure", code == OK ? "ack ok seq=" + pending.seq
-            : "ack reject code=" + code);
+        debug(code == OK ? "ack ok seq=" + pending.seq : "ack reject code=" + code);
     }
 
     /** A decode or placement failure must never leave the producer waiting for an ack forever. */
     public static void failAndUntrack(Bitmap bitmap) {
-        Pending pending = bitmap == null ? null : PENDING.remove(bitmap);
-        if (pending != null) writeAck(pending.path, ERROR_SEQ, pending.uid);
+        Pending pending = resolve(bitmap);
+        if (pending == null) return;
+        int code = writeAck(pending.path, ERROR_SEQ, pending.uid);
+        debug("error ack seq=" + pending.seq + " code=" + code);
     }
 
     /** Error-ack every frame still pending when the session ends or is reconfigured. */
     public static void clearPending() {
-        for (Pending pending : PENDING.values())
-            writeAck(pending.path, ERROR_SEQ, pending.uid);
+        for (Map.Entry<Bitmap, Pending> entry : PENDING.entrySet()) {
+            if (entry.getValue().timeout != null) entry.getValue().timeout.cancel(false);
+            writeAck(entry.getValue().path, ERROR_SEQ, entry.getValue().uid);
+        }
         PENDING.clear();
     }
 

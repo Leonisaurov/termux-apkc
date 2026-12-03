@@ -11,7 +11,7 @@
          if (target.command.medium != 'd') {
              transmitted = readTransmissionFile(target.command, transmitted, false);
              if (transmitted == null) return; // readTransmissionFile already answered.
-@@ -443,8 +447,102 @@
+@@ -443,8 +447,103 @@
          }
      }
  
@@ -36,7 +36,7 @@
 +        final long pixelBytes = (long) command.width * command.height * (command.format / 8);
 +        final long expected = pixelBytes + 8;
 +        if (pixelBytes <= 0 || expected > MAX_TRANSMITTED_BYTES) {
-+            android.util.Log.d("TermuxTsSecure", "reject huge s=" + command.width + " v=" + command.height);
++            TsSecureFile.debug("reject huge s=" + command.width + " v=" + command.height);
 +            reply(command, "ENOSPC:shared file exceeds limit", true, false);
 +            return;
 +        }
@@ -49,7 +49,7 @@
 +            return;
 +        }
 +        if (!isUnderTermuxTmp(new File(canonical))) {
-+            android.util.Log.d("TermuxTsSecure", "reject outside-tmp path");
++            TsSecureFile.debug("reject outside-tmp path");
 +            reply(command, "EACCES:shared file outside tmp", true, false);
 +            return;
 +        }
@@ -57,17 +57,18 @@
 +        final int format = command.format;
 +        final int width = command.width;
 +        final int height = command.height;
-+        // Charge the pixels, not expected/8: the decoder budget must bound real work in flight.
++        // Charge the pixels, not expected/8, against the decoded-frame budget so a 1080p30
++        // ring is not throttled by the 16 MiB PTY budget.
 +        submitDecode(command, (int) pixelBytes, 0, false, width, height, () -> {
 +            TsSecureFile.ReadResult read = TsSecureFile.read(canonical, expected, uid);
 +            if (read.code != TsSecureFile.OK) {
-+                android.util.Log.d("TermuxTsSecure", "reject code=" + read.code
++                TsSecureFile.debug("reject code=" + read.code
 +                    + " reason=" + TsSecureFile.reason(read.code));
 +                // Error ack: the producer must not wait forever for a frame we rejected.
 +                TsSecureFile.writeAck(canonical, TsSecureFile.ERROR_SEQ, uid);
 +                throw new IllegalArgumentException("shared file rejected: " + TsSecureFile.reason(read.code));
 +            }
-+            android.util.Log.d("TermuxTsSecure", "accept seq=" + read.seq + " bytes=" + expected);
++            TsSecureFile.debug("accept seq=" + read.seq + " bytes=" + expected);
 +            TsSecureFile.observe(canonical);
 +            byte[] data = new byte[(int) pixelBytes];
 +            System.arraycopy(read.bytes, 8, data, 0, data.length);
@@ -80,7 +81,7 @@
 +            // Success ack only after the renderer confirms the draw (C3).
 +            TsSecureFile.track(bitmap, canonical, read.seq, uid);
 +            return bitmap;
-+        });
++        }, MAX_DECODED_BYTES, () -> TsSecureFile.writeAck(canonical, TsSecureFile.ERROR_SEQ, uid));
 +    }
 +
      private static boolean isSupportedMedium(char medium) {
@@ -115,7 +116,30 @@
      }
  
      /**
-@@ -805,6 +903,7 @@
+@@ -738,8 +837,21 @@
+     private void submitDecode(Command command, int transmittedBytes, long effectiveId,
+                               boolean storeRequested, int sourceWidth, int sourceHeight,
+                               BitmapProducer producer) {
+-        if (decodeBytesInFlight + transmittedBytes > MAX_TRANSMITTED_BYTES) {
++        submitDecode(command, transmittedBytes, effectiveId, storeRequested, sourceWidth, sourceHeight,
++            producer, MAX_TRANSMITTED_BYTES, null);
++    }
++
++    /**
++     * Shared-file frames get the decoded-pixel budget instead of the PTY budget: at 1080p each
++     * frame is ~6 MiB, so 16 MiB holds only two and a 30 fps producer overruns it. onRejected
++     * error-acks an admission failure so the producer can reuse that slot instead of waiting.
++     */
++    private void submitDecode(Command command, int transmittedBytes, long effectiveId,
++                              boolean storeRequested, int sourceWidth, int sourceHeight,
++                              BitmapProducer producer, int budgetBytes, @Nullable Runnable onRejected) {
++        if (decodeBytesInFlight + transmittedBytes > budgetBytes) {
+             if (storeRequested) store.abandon(effectiveId);
++            if (onRejected != null) onRejected.run();
+             reply(command, "ENOSPC:too much image data pending", true, false, effectiveId);
+             return;
+         }
+@@ -805,6 +917,7 @@
                  decodeBytesInFlight = Math.max(0, decodeBytesInFlight - transmittedBytes);
                  land(step, () -> {
                      if (decodeError != null) {
@@ -123,7 +147,7 @@
                          if (storeCopy && store.get(effectiveId) == reservation) store.abandon(effectiveId);
                          if (acceptedGeneration == generation)
                              reply(command, decodeError, true, false, effectiveId);
-@@ -818,6 +917,7 @@
+@@ -818,6 +931,7 @@
                      boolean shared = storeCopy && store.get(effectiveId) == reservation
                          && store.complete(effectiveId, decoded, (int) bytes);
                      if (acceptedGeneration != generation) {
@@ -131,7 +155,7 @@
                          if (!shared) decoded.recycle();
                          return;
                      }
-@@ -825,6 +925,7 @@
+@@ -825,6 +939,7 @@
                      if (!emulator.placeKittyGraphics(decoded, !shared, estimatedBytes(sourceWidth, sourceHeight, bytes),
                          command, effectiveId, anchorRow, col, new int[] { 0, 0, sourceWidth, sourceHeight },
                          displaySize[0], displaySize[1], offsetX, offsetY, cellWidth, cellHeight)) {
@@ -139,7 +163,7 @@
                          if (!shared) decoded.recycle();
                          reply(command, "EINVAL:image placement failed", true, false, effectiveId);
                          return;
-@@ -1385,6 +1486,7 @@
+@@ -1385,6 +1500,7 @@
       */
      void shutdown() {
          cancelAnimationTick();
@@ -147,7 +171,7 @@
          upload = null;
          layerSteps.clear();
          window = null;
-@@ -1797,6 +1899,7 @@
+@@ -1797,6 +1913,7 @@
  
      void reset() {
          resetUploadAndDecodes();

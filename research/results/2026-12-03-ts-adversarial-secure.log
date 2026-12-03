@@ -1,0 +1,52 @@
+12-03 01:55:18.318  9091  9197 D TermuxTsSecure: reject code=3 reason=symlink, FIFO or device rejected
+12-03 01:55:18.352  9091  9197 D TermuxTsSecure: reject code=3 reason=symlink, FIFO or device rejected
+12-03 01:55:18.388  9091  9197 D TermuxTsSecure: reject code=5 reason=size mismatch or short read
+12-03 01:55:18.420  9091  9091 D TermuxTsSecure: reject outside-tmp path
+12-03 01:55:18.441  9091  9197 D TermuxTsSecure: accept seq=0 bytes=776
+12-03 01:55:18.470  9091  9091 D TermuxTsSecure: ack reject code=3
+12-03 01:55:18.489  9091  9197 D TermuxTsSecure: accept seq=0 bytes=776
+12-03 01:55:18.520  9091  9091 D TermuxTsSecure: ack ok seq=0
+12-03 01:55:18.536  9091  9197 D TermuxTsSecure: accept seq=1 bytes=2764808
+12-03 01:55:18.557  9091  9197 D TermuxTsSecure: accept seq=2 bytes=2764808
+12-03 01:55:18.571  9091  9091 D TermuxTsSecure: ack ok seq=1
+12-03 01:55:18.588  9091  9091 D TermuxTsSecure: ack ok seq=2
+12-03 01:55:18.595  9091  9197 D TermuxTsSecure: accept seq=3 bytes=2764808
+12-03 01:55:18.609  9091  9197 D TermuxTsSecure: accept seq=4 bytes=2764808
+12-03 01:55:18.622  9091  9091 D TermuxTsSecure: ack ok seq=3
+12-03 01:55:18.632  9091  9197 D TermuxTsSecure: accept seq=5 bytes=2764808
+12-03 01:55:18.639  9091  9091 D TermuxTsSecure: ack ok seq=4
+12-03 01:55:18.656  9091  9091 D TermuxTsSecure: ack ok seq=5
+12-03 01:55:18.664  9091  9197 D TermuxTsSecure: accept seq=6 bytes=2764808
+12-03 01:55:18.672  9091  9197 D TermuxTsSecure: accept seq=7 bytes=2764808
+12-03 01:55:18.690  9091  9091 D TermuxTsSecure: ack ok seq=6
+12-03 01:55:18.707  9091  9091 D TermuxTsSecure: ack ok seq=7
+12-03 01:55:18.712  9091  9197 D TermuxTsSecure: accept seq=8 bytes=2764808
+12-03 01:55:18.726  9091  9197 D TermuxTsSecure: accept seq=9 bytes=2764808
+12-03 01:55:18.741  9091  9091 D TermuxTsSecure: ack ok seq=8
+12-03 01:55:18.757  9091  9091 D TermuxTsSecure: ack ok seq=9
+12-03 01:55:18.760  9091  9197 D TermuxTsSecure: accept seq=10 bytes=2764808
+12-03 01:55:18.779  9091  9197 D TermuxTsSecure: accept seq=11 bytes=2764808
+12-03 01:55:18.792  9091  9091 D TermuxTsSecure: ack ok seq=10
+12-03 01:55:18.808  9091  9091 D TermuxTsSecure: ack ok seq=11
+12-03 01:55:18.813  9091  9197 D TermuxTsSecure: accept seq=12 bytes=2764808
+12-03 01:55:18.829  9091  9197 D TermuxTsSecure: accept seq=13 bytes=2764808
+12-03 01:55:18.842  9091  9091 D TermuxTsSecure: ack ok seq=12
+12-03 01:55:18.860  9091  9091 D TermuxTsSecure: ack ok seq=13
+12-03 01:55:18.867  9091  9197 D TermuxTsSecure: accept seq=14 bytes=2764808
+12-03 01:55:18.879  9091  9197 D TermuxTsSecure: accept seq=15 bytes=2764808
+12-03 01:55:18.893  9091  9091 D TermuxTsSecure: ack ok seq=14
+12-03 01:55:18.910  9091  9091 D TermuxTsSecure: ack ok seq=15
+12-03 01:55:18.915  9091  9197 D TermuxTsSecure: accept seq=16 bytes=2764808
+12-03 01:55:18.931  9091  9197 D TermuxTsSecure: accept seq=17 bytes=2764808
+12-03 01:55:18.944  9091  9091 D TermuxTsSecure: ack ok seq=16
+12-03 01:55:18.961  9091  9091 D TermuxTsSecure: ack ok seq=17
+12-03 01:55:18.967  9091  9197 D TermuxTsSecure: accept seq=18 bytes=2764808
+12-03 01:55:18.988  9091  9197 D TermuxTsSecure: accept seq=19 bytes=2764808
+12-03 01:55:19.012  9091  9091 D TermuxTsSecure: ack ok seq=19
+12-03 01:55:19.479  9091  9229 D TermuxTsSecure: error ack seq=18 code=0
+12-03 01:55:19.493  9091  9197 D TermuxTsSecure: accept seq=20 bytes=2764808
+12-03 01:55:19.507  9091  9197 D TermuxTsSecure: accept seq=21 bytes=2764808
+12-03 01:55:19.520  9091  9091 D TermuxTsSecure: ack ok seq=20
+12-03 01:55:19.526  9091  9197 D TermuxTsSecure: accept seq=22 bytes=2764808
+12-03 01:55:19.536  9091  9091 D TermuxTsSecure: ack ok seq=21
+12-03 01:55:19.554  9091  9091 D TermuxTsSecure: ack ok seq=22
