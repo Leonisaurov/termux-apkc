@@ -747,6 +747,7 @@ def patch_terminal_panes(root: Path) -> None:
                 }
                 @Override public void configurePaneView(TerminalView view) {
                     view.setTerminalViewClient(mTermuxTerminalViewClient);
+                    mTermuxTerminalViewClient.configureTerminalPaneFocusListener(view);
                     mTermuxTerminalSessionActivityClient.configureTerminalView(view);
                     view.setKeepScreenOn(mTerminalView.getKeepScreenOn());
                     registerForContextMenu(view);
@@ -1059,6 +1060,35 @@ def patch_terminal_panes(root: Path) -> None:
                               "smoothScrollToPosition(selectedIndex)", 1)
 
     marker = "    public void checkForFontAndColors() {"
+    pane_focus_listener = '''    private final View.OnFocusChangeListener mTerminalPaneFocusChangeListener = new View.OnFocusChangeListener() {
+        @Override public void onFocusChange(View view, boolean hasFocus) {
+            EditText textInputView = mActivity.findViewById(R.id.terminal_toolbar_text_input);
+            if (hasFocus || (textInputView != null && textInputView.hasFocus())) {
+                if (mShowSoftKeyboardIgnoreOnce) {
+                    mShowSoftKeyboardIgnoreOnce = false;
+                    return;
+                }
+                Logger.logVerbose(LOG_TAG, "Showing soft keyboard on focus change");
+                KeyboardUtils.setSoftKeyboardVisibility(getShowSoftKeyboardRunnable(), mActivity,
+                    mActivity.getTerminalView(), true);
+                return;
+            }
+
+            // TerminalView focus moves directly between split panes. Wait until Android finishes
+            // that transfer before hiding the IME, then hide only if no terminal/editor took focus.
+            new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+                for (TerminalView paneView : mActivity.getTerminalViews())
+                    if (paneView.hasFocus()) return;
+                EditText currentTextInput = mActivity.findViewById(R.id.terminal_toolbar_text_input);
+                if (currentTextInput != null && currentTextInput.hasFocus()) return;
+                Logger.logVerbose(LOG_TAG, "Hiding soft keyboard after terminal focus left");
+                KeyboardUtils.setSoftKeyboardVisibility(getShowSoftKeyboardRunnable(), mActivity,
+                    mActivity.getTerminalView(), false);
+            });
+        }
+    };
+
+'''
     configure = '''    public void configureTerminalView(com.termux.view.TerminalView view) {
         try {
             File fontFile = TermuxConstants.TERMUX_FONT_FILE;
@@ -1093,6 +1123,34 @@ def patch_terminal_panes(root: Path) -> None:
     session = session.replace(old, new, 1)
 
     session_path.write_text(session)
+
+    terminal_client_path = root / "src/com/termux/app/terminal/TermuxTerminalViewClient.java"
+    terminal_client = terminal_client_path.read_text()
+    focus_listener_field_marker = "    private boolean mShowSoftKeyboardWithDelayOnce;"
+    if focus_listener_field_marker not in terminal_client:
+        raise RuntimeError("Cannot add shared terminal-pane keyboard focus handling")
+    focus_listener_field = pane_focus_listener.replace(
+        "for (TerminalView paneView", "for (com.termux.view.TerminalView paneView")
+    focus_listener_field += '''    public void configureTerminalPaneFocusListener(com.termux.view.TerminalView view) {
+        view.setOnFocusChangeListener(mTerminalPaneFocusChangeListener);
+    }
+
+'''
+    terminal_client = terminal_client.replace(
+        focus_listener_field_marker,
+        focus_listener_field_marker + "\n\n" + focus_listener_field,
+        1)
+    focus_listener_marker = "        mActivity.getTerminalView().setOnFocusChangeListener("
+    focus_listener_start = terminal_client.find(focus_listener_marker)
+    focus_listener_end = terminal_client.find("        // Do not force show soft keyboard", focus_listener_start)
+    if focus_listener_start < 0 or focus_listener_end < 0:
+        raise RuntimeError("Cannot install pane-aware soft keyboard focus handling")
+    focus_listener_setup = '''        for (com.termux.view.TerminalView paneView : mActivity.getTerminalViews())
+            paneView.setOnFocusChangeListener(mTerminalPaneFocusChangeListener);
+
+'''
+    terminal_client = terminal_client[:focus_listener_start] + focus_listener_setup + terminal_client[focus_listener_end:]
+    terminal_client_path.write_text(terminal_client)
 
     overlay_path = root / "src/com/termux/app/terminal/CursorTrailOverlayView.java"
     overlay = overlay_path.read_text()
