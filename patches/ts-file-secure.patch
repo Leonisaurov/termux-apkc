@@ -1,0 +1,193 @@
+--- a/com/termux/terminal/KittyGraphicsProtocol.java
++++ b/com/termux/terminal/KittyGraphicsProtocol.java
+@@ -430,6 +430,10 @@
+      */
+     private void dispatchCompleted(Upload target) {
+         byte[] transmitted = target.data.toByteArray();
++        if (target.command.medium == 's') {
++            submitSharedFile(target.command, transmitted);
++            return;
++        }
+         if (target.command.medium != 'd') {
+             transmitted = readTransmissionFile(target.command, transmitted, false);
+             if (transmitted == null) return; // readTransmissionFile already answered.
+@@ -443,8 +447,103 @@
+         }
+     }
+ 
++    /**
++     * Production t=s: the payload is the Base64 of a private file path under the app's TMPDIR.
++     * Only the cheap path check runs on the terminal thread; open, fstat and pread run on the
++     * decoder worker. The success ack is deferred to the renderer's presentation fence.
++     */
++    private void submitSharedFile(Command command, byte[] pathBytes) {
++        if (!TsSecureFile.isAvailable()) {
++            reply(command, "ENOSYS:O_NOFOLLOW unavailable for shared file", true, false);
++            return;
++        }
++        if (command.format != 24 && command.format != 32) {
++            reply(command, "ENOSYS:shared file needs f=24 or f=32", true, false);
++            return;
++        }
++        if (command.width <= 0 || command.height <= 0) {
++            reply(command, "EINVAL:shared file needs s and v", true, false);
++            return;
++        }
++        final long pixelBytes = (long) command.width * command.height * (command.format / 8);
++        final long expected = pixelBytes + 8;
++        if (pixelBytes <= 0 || expected > MAX_TRANSMITTED_BYTES) {
++            TsSecureFile.debug("reject huge s=" + command.width + " v=" + command.height);
++            reply(command, "ENOSPC:shared file exceeds limit", true, false);
++            return;
++        }
++        String path = new String(pathBytes, StandardCharsets.UTF_8);
++        final String canonical;
++        try {
++            canonical = new File(path).getCanonicalPath();
++        } catch (IOException | SecurityException e) {
++            reply(command, "EBADF:cannot read shared file", true, false);
++            return;
++        }
++        if (!isUnderTermuxTmp(new File(canonical))) {
++            TsSecureFile.debug("reject outside-tmp path");
++            reply(command, "EACCES:shared file outside tmp", true, false);
++            return;
++        }
++        final int uid = android.os.Process.myUid();
++        final int format = command.format;
++        final int width = command.width;
++        final int height = command.height;
++        // Charge the pixels, not expected/8, against the decoded-frame budget so a 1080p30
++        // ring is not throttled by the 16 MiB PTY budget.
++        submitDecode(command, (int) pixelBytes, 0, false, width, height, () -> {
++            TsSecureFile.ReadResult read = TsSecureFile.read(canonical, expected, uid);
++            if (read.code != TsSecureFile.OK) {
++                TsSecureFile.debug("reject code=" + read.code
++                    + " reason=" + TsSecureFile.reason(read.code));
++                // Error ack: the producer must not wait forever for a frame we rejected.
++                TsSecureFile.writeAck(canonical, TsSecureFile.ERROR_SEQ, uid);
++                throw new IllegalArgumentException("shared file rejected: " + TsSecureFile.reason(read.code));
++            }
++            TsSecureFile.debug("accept seq=" + read.seq + " bytes=" + expected);
++            TsSecureFile.observe(canonical);
++            byte[] data = new byte[(int) pixelBytes];
++            System.arraycopy(read.bytes, 8, data, 0, data.length);
++            int[] argb = rawPixelsToArgb(data, width, height, format);
++            Bitmap bitmap = Bitmap.createBitmap(argb, width, height, Bitmap.Config.ARGB_8888);
++            if (bitmap == null) {
++                TsSecureFile.writeAck(canonical, TsSecureFile.ERROR_SEQ, uid);
++                throw new IllegalArgumentException("shared file bitmap failed");
++            }
++            // Success ack only after the renderer confirms the draw (C3).
++            TsSecureFile.track(bitmap, canonical, read.seq, uid);
++            return bitmap;
++        }, MAX_DECODED_BYTES, () -> TsSecureFile.writeAck(canonical, TsSecureFile.ERROR_SEQ, uid));
++    }
++
+     private static boolean isSupportedMedium(char medium) {
+-        return medium == 'd' || medium == 'f' || medium == 't';
++        // 's' is a private, path-backed shared frame: the payload is the Base64 of a file under
++        // the app's TMPDIR, not a POSIX shm name.
++        return medium == 'd' || medium == 'f' || medium == 't' || medium == 's';
++    }
++
++    /** The canonical path must live under the app's real TMPDIR. */
++    private static boolean isUnderTermuxTmp(File file) {
++        String path;
++        try {
++            path = file.getCanonicalPath();
++        } catch (IOException e) {
++            return false;
++        }
++        String[] roots = {
++            System.getenv("TMPDIR"),
++            "/data/data/com.termux/files/usr/tmp",
++            "/data/user/0/com.termux/files/usr/tmp"
++        };
++        for (String root : roots) {
++            if (root == null || root.isEmpty()) continue;
++            try {
++                String canonicalRoot = new File(root).getCanonicalPath();
++                if (path.equals(canonicalRoot) || path.startsWith(canonicalRoot + "/")) return true;
++            } catch (IOException ignored) {
++            }
++        }
++        return false;
+     }
+ 
+     /**
+@@ -738,8 +837,21 @@
+     private void submitDecode(Command command, int transmittedBytes, long effectiveId,
+                               boolean storeRequested, int sourceWidth, int sourceHeight,
+                               BitmapProducer producer) {
+-        if (decodeBytesInFlight + transmittedBytes > MAX_TRANSMITTED_BYTES) {
++        submitDecode(command, transmittedBytes, effectiveId, storeRequested, sourceWidth, sourceHeight,
++            producer, MAX_TRANSMITTED_BYTES, null);
++    }
++
++    /**
++     * Shared-file frames get the decoded-pixel budget instead of the PTY budget: at 1080p each
++     * frame is ~6 MiB, so 16 MiB holds only two and a 30 fps producer overruns it. onRejected
++     * error-acks an admission failure so the producer can reuse that slot instead of waiting.
++     */
++    private void submitDecode(Command command, int transmittedBytes, long effectiveId,
++                              boolean storeRequested, int sourceWidth, int sourceHeight,
++                              BitmapProducer producer, int budgetBytes, @Nullable Runnable onRejected) {
++        if (decodeBytesInFlight + transmittedBytes > budgetBytes) {
+             if (storeRequested) store.abandon(effectiveId);
++            if (onRejected != null) onRejected.run();
+             reply(command, "ENOSPC:too much image data pending", true, false, effectiveId);
+             return;
+         }
+@@ -805,6 +917,7 @@
+                 decodeBytesInFlight = Math.max(0, decodeBytesInFlight - transmittedBytes);
+                 land(step, () -> {
+                     if (decodeError != null) {
++                        TsSecureFile.failAndUntrack(decoded);
+                         if (storeCopy && store.get(effectiveId) == reservation) store.abandon(effectiveId);
+                         if (acceptedGeneration == generation)
+                             reply(command, decodeError, true, false, effectiveId);
+@@ -818,6 +931,7 @@
+                     boolean shared = storeCopy && store.get(effectiveId) == reservation
+                         && store.complete(effectiveId, decoded, (int) bytes);
+                     if (acceptedGeneration != generation) {
++                        TsSecureFile.failAndUntrack(decoded);
+                         if (!shared) decoded.recycle();
+                         return;
+                     }
+@@ -825,6 +939,7 @@
+                     if (!emulator.placeKittyGraphics(decoded, !shared, estimatedBytes(sourceWidth, sourceHeight, bytes),
+                         command, effectiveId, anchorRow, col, new int[] { 0, 0, sourceWidth, sourceHeight },
+                         displaySize[0], displaySize[1], offsetX, offsetY, cellWidth, cellHeight)) {
++                        TsSecureFile.failAndUntrack(decoded);
+                         if (!shared) decoded.recycle();
+                         reply(command, "EINVAL:image placement failed", true, false, effectiveId);
+                         return;
+@@ -1385,6 +1500,7 @@
+      */
+     void shutdown() {
+         cancelAnimationTick();
++        TsSecureFile.cleanupOrphans();
+         upload = null;
+         layerSteps.clear();
+         window = null;
+@@ -1797,6 +1913,7 @@
+ 
+     void reset() {
+         resetUploadAndDecodes();
++        TsSecureFile.cleanupOrphans();
+         store.clear();
+         emulator.deleteAllKittyGraphics();
+     }
+--- a/com/termux/view/KittyLayerPainter.java
++++ b/com/termux/view/KittyLayerPainter.java
+@@ -138,6 +138,9 @@
+             int saved = mCanvas.save();
+             mCanvas.clipRect(clip[0], clip[1], clip[2], clip[3]);
+             mCanvas.drawBitmap(bitmap, mSource, mDestination, mPaint);
++            // Presentation fence: a t=s frame is acked only once its pixels have been drawn.
++            // A future GLES renderer calls TsSecureFile.onFramePresented(seq) after its own fence.
++            com.termux.terminal.TsSecureFile.onFramePresented(bitmap);
+             mCanvas.restoreToCount(saved);
+         }
+     }
