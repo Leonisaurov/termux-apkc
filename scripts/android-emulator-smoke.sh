@@ -14,6 +14,27 @@ capture_window() {
     adb shell cat /sdcard/termux-window.xml > "$window_file"
 }
 
+terminal_pane_points() {
+    python3 - "$window_file" <<'PY'
+import sys
+import xml.etree.ElementTree as ET
+import re
+
+root = ET.parse(sys.argv[1]).getroot()
+panes = []
+for node in root.iter("node"):
+    if node.attrib.get("resource-id", "").endswith(":id/terminal_view"):
+        left, top, right, bottom = map(int, re.findall(r"\d+", node.attrib["bounds"]))
+        panes.append((node.attrib.get("focused") == "true", (left + right) // 2, (top + bottom) // 2))
+if len(panes) == 2:
+    panes.sort(key=lambda pane: pane[1])
+    focused = [pane for pane in panes if pane[0]]
+    current = focused[0] if len(focused) == 1 else panes[1]
+    other = panes[0] if current is panes[1] else panes[1]
+    print(current[1], current[2], other[1], other[2])
+PY
+}
+
 toggle_sessions_drawer() {
     capture_window || true
     local point
@@ -171,6 +192,71 @@ PY
 done
 [ "$second_ready" = true ] || fail_with_diagnostics
 
+# Create a vertical split with the default shortcut (Ctrl+Alt+Shift+V), then move focus to
+# the other pane while the soft keyboard is open. The IME must remain visible across that
+# focus handoff instead of hiding and being shown again by the newly focused terminal.
+adb shell input keycombination 113 57 59 50
+split_points=""
+for _ in $(seq 1 15); do
+    sleep 1
+    capture_window || true
+    split_points=$(terminal_pane_points) || true
+    [ -n "$split_points" ] && break
+done
+[ -n "$split_points" ] || fail_with_diagnostics
+read -r active_x active_y other_x other_y <<< "$split_points"
+
+# Tapping the active pane opens the IME if creating the split left it closed.
+adb shell input tap "$active_x" "$active_y"
+sleep 1
+capture_window || true
+split_points=$(terminal_pane_points) || true
+[ -n "$split_points" ] || fail_with_diagnostics
+read -r active_x active_y other_x other_y <<< "$split_points"
+if adb logcat -d -v threadtime | grep 'FATAL EXCEPTION' > "$artifact_dir/crash.txt"; then
+    cat "$artifact_dir/crash.txt" >&2
+    fail_with_diagnostics
+fi
+adb logcat -c
+adb shell input tap "$other_x" "$other_y"
+sleep 1
+capture_window || true
+python3 - "$window_file" "$other_x" "$other_y" <<'PY' || fail_with_diagnostics
+import sys
+import xml.etree.ElementTree as ET
+import re
+
+root = ET.parse(sys.argv[1]).getroot()
+panes = []
+screen_height = 0
+for node in root.iter("node"):
+    bounds = list(map(int, re.findall(r"\d+", node.attrib.get("bounds", ""))))
+    if len(bounds) == 4 and node.attrib.get("resource-id") == "android:id/content":
+        screen_height = bounds[3]
+    if node.attrib.get("resource-id", "").endswith(":id/terminal_view") and len(bounds) == 4:
+        left, top, right, bottom = bounds
+        panes.append((node.attrib.get("focused") == "true", (left + right) // 2,
+                      (top + bottom) // 2, bottom))
+if len(panes) != 2:
+    raise SystemExit("Expected both split terminal panes after focus switch")
+target_x, target_y = int(sys.argv[2]), int(sys.argv[3])
+focused = [pane for pane in panes if pane[0]]
+if len(focused) != 1 or abs(focused[0][1] - target_x) > 10 or abs(focused[0][2] - target_y) > 10:
+    raise SystemExit("The touched pane did not become the focused terminal")
+if screen_height == 0 or max(pane[3] for pane in panes) >= screen_height * 0.78:
+    raise SystemExit("The soft keyboard was hidden after switching pane focus")
+PY
+
+if adb logcat -d -v threadtime | grep -E 'ImeTracker.*onRequestHide' > "$artifact_dir/ime-hide.txt"; then
+    echo "The IME requested a hide while focus moved between split panes." >&2
+    fail_with_diagnostics
+fi
+adb shell input text 'echo%sSECOND_PANEL_READY'
+adb shell input keyevent 66
+sleep 1
+capture_window || true
+grep -q 'SECOND_PANEL_READY' "$window_file" || fail_with_diagnostics
+
 if adb logcat -d -v threadtime | grep 'FATAL EXCEPTION' > "$artifact_dir/crash.txt"; then
     cat "$artifact_dir/crash.txt" >&2
     fail_with_diagnostics
@@ -178,4 +264,4 @@ fi
 
 dump_screenshot
 adb logcat -d -v threadtime > "$log_file"
-echo "Both the first and second Termux sessions accepted input and rendered their output."
+echo "Both sessions rendered output, and switching split-pane focus kept the keyboard visible."

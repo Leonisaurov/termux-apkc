@@ -150,6 +150,7 @@ public class TerminalPaneController {
         if (mActiveLeaf == null) mActiveLeaf = firstLeaf(tree);
         render();
         mHost.onActivePaneChanged();
+        focusActiveView();
     }
 
     /** Focus the pane showing {@code session} (its tab must be shown first). */
@@ -159,8 +160,11 @@ public class TerminalPaneController {
             mActiveLeaf = leaf;
             mFocusedSessions.put(mActiveTab, leaf.session);
             updateActiveBorders();
-            focusActiveView();
+            // Publish the new active pane to the Activity before Android asks it for an input
+            // connection. Otherwise the IME can still see the previous pane as selected while
+            // focus is moving, which makes it briefly dismiss and reopen the soft keyboard.
             mHost.onActivePaneChanged();
+            focusActiveView();
         }
     }
 
@@ -207,6 +211,7 @@ public class TerminalPaneController {
         mFocusedSessions.put(mActiveTab, newSession);
         render();
         mHost.onActivePaneChanged();
+        focusActiveView();
         mHost.onTreesChanged();
     }
 
@@ -237,6 +242,7 @@ public class TerminalPaneController {
         mFocusedSessions.put(mActiveTab, mActiveLeaf.session);
         render();
         mHost.onActivePaneChanged();
+        focusActiveView();
         mHost.onTreesChanged();
         return leaf.session;
     }
@@ -279,6 +285,7 @@ public class TerminalPaneController {
             mFocusedSessions.put(mActiveTab, mActiveLeaf.session);
         render();
         mHost.onActivePaneChanged();
+        focusActiveView();
         mHost.onTreesChanged();
         return true;
     }
@@ -332,6 +339,7 @@ public class TerminalPaneController {
         mFocusedSessions.put(mActiveTab, activeSession);
         render();
         mHost.onActivePaneChanged();
+        focusActiveView();
         return true;
     }
 
@@ -385,6 +393,7 @@ public class TerminalPaneController {
         target.weightA = Math.max(min, Math.min(total - min, target.weightA));
         target.weightB = total - target.weightA;
         render();
+        focusActiveView();
         return true;
     }
 
@@ -399,7 +408,6 @@ public class TerminalPaneController {
         mHostView.addView(built, new FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         updateActiveBorders();
-        focusActiveView();
     }
 
     private View buildView(Node node) {
