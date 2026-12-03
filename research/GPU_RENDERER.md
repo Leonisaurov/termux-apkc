@@ -21,6 +21,13 @@ Conclusión: GLES tiene margen sobrado para 1080p60 (16,7 ms de presupuesto) y
 para 4K60 (16,7 ms; 14,15 ms medido, justo). AHB sólo aporta si se quiere
 evitar la subida de CPU en 4K o integrar MediaCodec sin readback.
 
+**Matiz crítico (A4):** el benchmark mide throughput con `glFinish`, no la
+cadencia de presentación. `draw` es 4,1 ms y `traversal` 5,8 ms, pero la app
+invalida cada ~27 ms. Un overlay GLES alimentado por `postTerminalUpdate`
+heredaría esos 36 fps. Antes de GLES hay que probar un bucle
+`Choreographer.postFrameCallback` "último frame gana" en Canvas: si llega a 60,
+GLES no es necesario.
+
 ## Matriz de decisión
 
 | Perfil | Transporte | Render | ¿Por qué? |

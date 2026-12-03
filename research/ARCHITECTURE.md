@@ -17,8 +17,10 @@ midiendo cada una. No sustituir el motor ni integrar Ghostty.
 | 4K60 | `t=s` + AHB/GLES | GLES/AHB | ⚠️ GLES 14,15 ms/frame |
 
 El decode cuesta <3 ms/frame hasta 1080p60; el transporte tiene 333–515 MB/s.
-El único cuello a 60 fps es la presentación Canvas. GLES sólo se justifica para
-60 fps y 4K.
+El cuello a 60 fps es la **cadencia de invalidación** (~27 ms/frame), no el
+render (`draw` 4,1 ms). Antes de GLES se prueba un bucle
+`Choreographer.postFrameCallback` "último frame gana" en Canvas; si llega a 60,
+GLES no se integra. GLES queda para 4K o si el bucle no basta.
 
 ## Ruta actual (después del parche)
 

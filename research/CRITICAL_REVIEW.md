@@ -13,11 +13,12 @@ C1/C2/C3, el presupuesto A1, los symlinks A2 y los tests M2.
 | ID | Sev | Hallazgo | Evidencia | Resolución |
 |---|---|---|---|---|
 | C1 | Crítico | `t=s` valida con `File.getCanonicalFile/isFile/length` en el hilo de terminal y abre con `RandomAccessFile` en el worker: TOCTOU, symlink, FIFO, sin `fstat` uid/mode | `KittyGraphicsProtocol.java:497-517` | `Os.open(O_RDONLY\|O_CLOEXEC\|O_NOFOLLOW)` + `Os.fstat` + `pread` **en el worker**; tamaño sobre el fd. Si no hay `O_NOFOLLOW`, rechazar `t=s` |
-| C2 | Crítico | Un único overlay GLES no puede estar debajo (`z<0`) y encima (`z>=0`) del texto; los fills opacos del `TerminalView` tapan una superficie detrás | `KittyLayerPainter.java:29-31,80`; `TerminalRenderer.java:996-1004`; `TerminalView.java:69` | Overlay **encima** sólo para `z>=0` (caso vídeo), `z<0`/placeholder por Canvas; prototipo con capturas; probar toolbar/teclado/clip/rotación |
+| C2 | Crítico (aprobado con condiciones) | Overlay encima para `z>=0` es correcto, pero debe usar `TextureView` (no `SurfaceView` hermano), clip por rectángulo de celdas, seguir slide de teclado/drag de paneles, y enrutar sólo frames de vídeo; `z<0`/Sixel/placeholder por Canvas | `KittyLayerPainter.java:95-110,135-137`; `TerminalView.java:131-147` | 5 tests de composición/gesto/rotación; ack tras presentar |
 | C3 | Crítico | Ack tras `Bitmap.createBitmap`, no tras presentación; lectura fallida deja al productor bloqueado sin error/timeout | `KittyGraphicsProtocol.java:529-535,823-839` | `onFramePresented(seq)` desde el renderer; ack de error `UINT64_MAX` o timeout en el productor |
 | A1 | Alto | `decodeBytesInFlight` cobra `expected/8`: 16 MiB permiten ~128 MiB en vuelo | `KittyGraphicsProtocol.java:513` | Cobrar `pixelBytes` o separar presupuesto de frames del de PTY; medir 1080p60 |
 | A2 | Alto | `.ack` se abre con `RandomAccessFile("rw")`, sigue symlinks | `KittyGraphicsProtocol.java:529-534` | `Os.open(O_WRONLY\|O_NOFOLLOW)`, `fstat` regular/uid/mode |
-| A3 | Alto (incierto) | La decisión Canvas≤30/GLES≥60 no probó AHB→`Bitmap.wrapHardwareBuffer`→Canvas | `GPU_RENDERER.md:5-7` | Reevaluar con datos: `draw` 4,1 ms < 16,7 ms; el límite es la frecuencia de invalidación, no el upload. Si AHB no cambia la invalidación, cerrar A3 |
+| A3 | **DESCARTADO** | AHB→`Bitmap.wrapHardwareBuffer` cambia el almacenamiento/upload, no dispara `invalidate()`; el cuello es la cadencia | `draw` 4,1 ms < 16,7 ms; `traversal` 5,8 ms | No adoptar AHB para cadencia |
+| A4 | **ABIERTO** | Un overlay GLES alimentado por `postTerminalUpdate` heredaría los ~36 fps; el benchmark EGL mide throughput con `glFinish`, no presentación | `GPU_RENDERER.md:9-10`; `CONCURRENCY.md:11-14` | Probar primero un bucle `Choreographer.postFrameCallback` "último frame gana" en Canvas; si ≥55 fps, no hace falta GLES |
 | M1 | Medio | Rotación/background/paneles y ciclo de vida de EGL no probados; `TerminalView` es `final` | `TerminalView.java:69`; `ACCEPTANCE_CRITERIA.md:33` | Test rotación/background/2 paneles; recrear textura en `surfaceCreated/Changed` |
 | M2 | Medio | Faltan tests JVM de Base64, reemplazo anónimo, cola/slice y rutas inválidas | `KITTY_PROTOCOL.md:78-83` | Añadirlos y ejecutarlos antes de Fase B |
 
@@ -37,6 +38,14 @@ C2 exige captura con `z<0`, `z>=0` y placeholder, no sólo fps.
 4. A1 corregido y 1080p60 medido con el presupuesto real.
 5. M2 tests verdes.
 6. A3 cerrado con una medición o un argumento basado en `draw`/`traversal`.
+
+## Reevaluación A4/C2 (2026-12-03)
+
+- **A3 descartado**: AHB no cambia la cadencia de `invalidate()`.
+- **A4 abierto**: probar bucle vsync "último frame gana" en Canvas antes de GLES.
+  Si Canvas llega a 60, la mejor opción es no integrar GLES.
+- **C2 aprobado con condiciones**: overlay `z>=0` con `TextureView`, clip de
+  celdas, transformaciones de teclado/paneles, y `z<0`/placeholder por Canvas.
 
 ## Estado de resolución
 
