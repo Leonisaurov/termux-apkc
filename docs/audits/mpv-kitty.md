@@ -1,9 +1,9 @@
 # Auditoría: MPV Kitty y memoria compartida en Android
 
-Fecha: 2026-12-03  
-Repo auditado: `Leonisaurov/termux-apkc`, `a90f7248e0b986c3c5f510d5d8d6e84fd9ac31c8`  
-Motor de terminal: `PickleHik3/termux-launcher`, `67794593008a8b4e6cac1274085aaeb9347d1976`  
-MPV del paquete Termux: tag `v0.42.0`, commit `b0841e8c4d156b8403dc1876c4cbd9011eb583f3`  
+Fecha: 2026-12-03
+Repo auditado: `Leonisaurov/termux-apkc`, `a90f7248e0b986c3c5f510d5d8d6e84fd9ac31c8`
+Motor de terminal: `PickleHik3/termux-launcher`, `67794593008a8b4e6cac1274085aaeb9347d1976`
+MPV del paquete Termux: tag `v0.42.0`, commit `b0841e8c4d156b8403dc1876c4cbd9011eb583f3`
 Receta consultada: `termux-pacman/termux-packages`, checkout `ca52db5ef0c04c4c3045a707f2511d7ec399092a` (rama `master` al auditar).
 
 ## Resultado de la comprobación de `posix-shm`
