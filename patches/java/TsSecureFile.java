@@ -67,8 +67,24 @@ public final class TsSecureFile {
 
     private static final Map<Bitmap, Pending> PENDING = new ConcurrentHashMap<>();
     private static final List<String> OBSERVED = new ArrayList<>();
+    /** Last accepted t=s frame, stamped on the decoder worker and read by the vsync callback. */
+    private static final java.util.concurrent.atomic.AtomicLong LAST_FRAME_AT_MS =
+        new java.util.concurrent.atomic.AtomicLong(0L);
+    /** Covers a 24 fps frame gap (~42 ms) with slack, so 5-refresh holds are not interrupted. */
+    private static final long VIDEO_ACTIVE_MS = 600L;
 
     private TsSecureFile() {
+    }
+
+    /** Race-free video-activity flag for TerminalView's 120 Hz frame-pacing loop. */
+    public static boolean isVideoActive() {
+        long last = LAST_FRAME_AT_MS.get();
+        return last != 0L && System.currentTimeMillis() - last < VIDEO_ACTIVE_MS;
+    }
+
+    /** Called once per accepted frame; publication is a single atomic write. */
+    static void markFrameActivity() {
+        LAST_FRAME_AT_MS.set(System.currentTimeMillis());
     }
 
     private static final class Pending {
@@ -208,6 +224,7 @@ public final class TsSecureFile {
             writeAck(path, ERROR_SEQ, uid);
             return;
         }
+        markFrameActivity();
         // The vsync loop keeps only the newest frame: once a newer frame targets the same ack
         // slot, an older pending frame can no longer be drawn. Release that slot now (with its
         // own sequence, not an error) instead of letting the watchdog stall the producer's ring.
@@ -268,6 +285,7 @@ public final class TsSecureFile {
 
     /** Error-ack every frame still pending when the session ends or is reconfigured. */
     public static void clearPending() {
+        LAST_FRAME_AT_MS.set(0L);
         for (Map.Entry<Bitmap, Pending> entry : PENDING.entrySet()) {
             if (entry.getValue().timeout != null) entry.getValue().timeout.cancel(false);
             writeAck(entry.getValue().path, ERROR_SEQ, entry.getValue().uid);

@@ -531,6 +531,11 @@ def patch_vsync_invalidate(root: Path) -> None:
     The decoder can publish 60 frames/s but invalidate() used to be called at arbitrary main-thread
     times, so the render thread started a frame at a random phase and only reached 34-36 fps. One
     Choreographer callback per frame coalesces those posts without touching TerminalSession.
+
+    Frame pacing extends that callback: while a kitty video placement is live it re-posts itself on
+    every vsync, so the compositor presents at 120 Hz and a 24 fps frame is held for five refreshes.
+    The activity flag is fed by an atomic timestamp from the t=s receiver and an atomic placement
+    flag from the emulator, so no shared mutable state is read across threads unsafely.
     """
     path = root / "src/com/termux/view/TerminalView.java"
     text = path.read_text()
@@ -542,9 +547,47 @@ def patch_vsync_invalidate(root: Path) -> None:
     marker = "    public void onScreenUpdated() {"
     helper = '''    /** A4: one pending redraw per vsync. The newest emulator state is drawn once per frame. */
     private boolean mPendingVsyncInvalidate;
+    private boolean mVideoActiveNotified;
+
+    /** The activity pins/unpins the window frame rate when live video starts or stops. */
+    public interface FramePacingListener {
+        void onVideoActiveChanged(boolean active);
+    }
+    private volatile FramePacingListener mFramePacingListener;
+
+    public void setFramePacingListener(FramePacingListener listener) {
+        mFramePacingListener = listener;
+    }
+
+    /** Receiver-driven: decoder worker stamps the last accepted t=s frame, atomically. */
+    public boolean isVideoActive() {
+        return com.termux.terminal.TsSecureFile.isVideoActive() && hasKittyPlacements();
+    }
+
+    /** Emulator-side atomic flag, safe to read from the vsync callback. */
+    public boolean hasKittyPlacements() {
+        TerminalEmulator emulator = mEmulator;
+        return emulator != null && emulator.hasKittyPlacements();
+    }
+
     private final Choreographer.FrameCallback mVsyncInvalidate = frameTimeNanos -> {
         mPendingVsyncInvalidate = false;
         invalidate();
+        boolean active = isVideoActive();
+        if (active != mVideoActiveNotified) {
+            mVideoActiveNotified = active;
+            FramePacingListener listener = mFramePacingListener;
+            if (listener != null) {
+                try {
+                    listener.onVideoActiveChanged(active);
+                } catch (Throwable ignored) {
+                    // A listener failure must never kill the vsync chain.
+                }
+            }
+        }
+        // One draw per vsync while video is live. Nothing is posted when it is not, so an idle
+        // terminal never keeps a 120 Hz redraw loop running.
+        if (active) scheduleVsyncInvalidate();
     };
 
     private void scheduleVsyncInvalidate() {
@@ -570,6 +613,177 @@ def patch_vsync_invalidate(root: Path) -> None:
     if old not in text:
         raise RuntimeError("Cannot redirect onScreenUpdated to the vsync loop")
     path.write_text(text.replace(old, new, 1))
+
+
+def patch_frame_pacing(root: Path) -> None:
+    """Pin the window to 120 fps only while a kitty video placement is live.
+
+    API 30+ uses Window.setFrameRate; older APIs fall back to the 120 Hz display mode when one is
+    advertised, and leave the display alone when it is not. Both hints are restored on teardown and
+    when the vsync loop reports that video has stopped.
+    """
+    activity_path = root / "src/com/termux/app/TermuxActivity.java"
+    text = activity_path.read_text()
+
+    marker = "    TerminalView mTerminalView;"
+    state = marker + '''
+    // Frame pacing: the window is only pinned while the vsync loop reports live kitty video.
+    private boolean mFrameRatePinned;
+    private boolean mDisplayModePinned;
+    private int mPreviousDisplayModeId = -1;
+    private final com.termux.view.TerminalView.FramePacingListener mFramePacingListener =
+        active -> {
+            if (active) acquireFramePacing();
+            else releaseFramePacing();
+        };
+
+    private synchronized void acquireFramePacing() {
+        if (mFrameRatePinned || mDisplayModePinned) return;
+        android.view.Window window = getWindow();
+        if (window == null) return;
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            try {
+                window.setFrameRate(120f, android.view.Window.FRAME_RATE_COMPATIBILITY_DEFAULT);
+                mFrameRatePinned = true;
+                return;
+            } catch (Throwable ignored) {
+                // Fall through to the display-mode hint on devices that reject the rate hint.
+            }
+        }
+        if (android.os.Build.VERSION.SDK_INT >= 23) {
+            try {
+                android.view.Display display = getWindowManager().getDefaultDisplay();
+                android.view.Display.Mode best = null;
+                for (android.view.Display.Mode mode : display.getSupportedModes()) {
+                    float hz = mode.getRefreshRate();
+                    if (hz >= 119f && hz <= 121f && (best == null || hz > best.getRefreshRate()))
+                        best = mode;
+                }
+                if (best != null) {
+                    android.view.WindowManager.LayoutParams attrs = window.getAttributes();
+                    mPreviousDisplayModeId = attrs.preferredDisplayModeId;
+                    attrs.preferredDisplayModeId = best.getId();
+                    window.setAttributes(attrs);
+                    mDisplayModePinned = true;
+                }
+            } catch (Throwable ignored) {
+                // No 120 Hz mode, or the platform refused it: leave the user's display alone.
+            }
+        }
+    }
+
+    private synchronized void releaseFramePacing() {
+        android.view.Window window = getWindow();
+        if (window == null) return;
+        if (mFrameRatePinned) {
+            try {
+                if (android.os.Build.VERSION.SDK_INT >= 30)
+                    window.setFrameRate(0f, android.view.Window.FRAME_RATE_COMPATIBILITY_DEFAULT);
+            } catch (Throwable ignored) {
+                // The window is going away anyway.
+            }
+            mFrameRatePinned = false;
+        }
+        if (mDisplayModePinned) {
+            try {
+                android.view.WindowManager.LayoutParams attrs = window.getAttributes();
+                attrs.preferredDisplayModeId = mPreviousDisplayModeId;
+                window.setAttributes(attrs);
+            } catch (Throwable ignored) {
+                // The window is going away anyway.
+            }
+            mDisplayModePinned = false;
+        }
+    }
+'''
+    if marker not in text:
+        raise RuntimeError("Cannot install frame pacing state in TermuxActivity")
+    text = text.replace(marker, state, 1)
+
+    for marker, replacement in (
+        ("        mTerminalView.setTerminalViewClient(mTermuxTerminalViewClient);",
+         "        mTerminalView.setTerminalViewClient(mTermuxTerminalViewClient);\n"
+         "        mTerminalView.setFramePacingListener(mFramePacingListener);"),
+        ("                    view.setTerminalViewClient(mTermuxTerminalViewClient);",
+         "                    view.setTerminalViewClient(mTermuxTerminalViewClient);\n"
+         "                    view.setFramePacingListener(mFramePacingListener);"),
+        ("    public void onDestroy() {\n        super.onDestroy();",
+         "    public void onDestroy() {\n        releaseFramePacing();\n        super.onDestroy();"),
+    ):
+        if marker not in text:
+            raise RuntimeError("Cannot wire frame pacing in TermuxActivity: " + marker[:48])
+        text = text.replace(marker, replacement, 1)
+    activity_path.write_text(text)
+
+    emulator_path = root / "src/com/termux/terminal/TerminalEmulator.java"
+    emulator = emulator_path.read_text()
+    marker = '''    /** See {@link #getKittyPlacementGeneration()}. */
+    private long mKittyPlacementGeneration;'''
+    replacement = marker + '''
+    /** Atomic placement presence, readable from the vsync callback without a data race. */
+    private final java.util.concurrent.atomic.AtomicBoolean mKittyPlacementsLive =
+        new java.util.concurrent.atomic.AtomicBoolean(false);'''
+    if marker not in emulator:
+        raise RuntimeError("Cannot install placement flag in TerminalEmulator")
+    emulator = emulator.replace(marker, replacement, 1)
+
+    marker = '''    public long getKittyPlacementGeneration() {
+        return mKittyPlacementGeneration;
+    }
+'''
+    replacement = marker + '''
+    /** Whether a kitty image/video placement is live. Safe to call off the terminal thread. */
+    public boolean hasKittyPlacements() {
+        return mKittyPlacementsLive.get();
+    }
+'''
+    if marker not in emulator:
+        raise RuntimeError("Cannot expose placement flag in TerminalEmulator")
+    emulator = emulator.replace(marker, replacement, 1)
+
+    marker = '''            mScreen.putKittyPlacement(placement, row);
+            mKittyPlacementGeneration++;
+            return true;'''
+    replacement = '''            mScreen.putKittyPlacement(placement, row);
+            mKittyPlacementGeneration++;
+            mKittyPlacementsLive.set(true);
+            return true;'''
+    if marker not in emulator:
+        raise RuntimeError("Cannot mark live placement in TerminalEmulator")
+    emulator = emulator.replace(marker, replacement, 1)
+
+    clear_sites = (
+        ("if (mAltBuffer.deleteKittyImages(-1, true) > 0) mKittyPlacementGeneration++;",
+         "if (mAltBuffer.deleteKittyImages(-1, true) > 0) {\n"
+         "                            mKittyPlacementGeneration++;\n"
+         "                            mKittyPlacementsLive.set(false);\n"
+         "                        }"),
+        ("if (!deleted.isEmpty()) mKittyPlacementGeneration++;",
+         "if (!deleted.isEmpty()) {\n"
+         "            mKittyPlacementGeneration++;\n"
+         "            mKittyPlacementsLive.set(false);\n"
+         "        }"),
+        ("if (mMainBuffer.deleteKittyImages(imageId, true) + mAltBuffer.deleteKittyImages(imageId, true) > 0)\n            mKittyPlacementGeneration++;",
+         "if (mMainBuffer.deleteKittyImages(imageId, true) + mAltBuffer.deleteKittyImages(imageId, true) > 0) {\n"
+         "            mKittyPlacementGeneration++;\n"
+         "            mKittyPlacementsLive.set(false);\n"
+         "        }"),
+        ("if (mScreen.deleteKittyImages(-1, false) > 0) mKittyPlacementGeneration++;",
+         "if (mScreen.deleteKittyImages(-1, false) > 0) {\n"
+         "            mKittyPlacementGeneration++;\n"
+         "            mKittyPlacementsLive.set(false);\n"
+         "        }"),
+        ("if (mMainBuffer.deleteKittyImages(-1, true) + mAltBuffer.deleteKittyImages(-1, true) > 0)\n            mKittyPlacementGeneration++;",
+         "if (mMainBuffer.deleteKittyImages(-1, true) + mAltBuffer.deleteKittyImages(-1, true) > 0) {\n"
+         "            mKittyPlacementGeneration++;\n"
+         "            mKittyPlacementsLive.set(false);\n"
+         "        }"),
+    )
+    for old, new in clear_sites:
+        if old not in emulator:
+            raise RuntimeError("Cannot clear placement flag in TerminalEmulator: " + old[:48])
+        emulator = emulator.replace(old, new, 1)
+    emulator_path.write_text(emulator)
 
 
 def patch_app_compatibility(root: Path) -> None:
@@ -1286,6 +1500,8 @@ public final class BuildConfig {{
                        ROOT / "src/com/termux/app/TermuxActivity.java",
                        ROOT / "src/com/termux/app/terminal/CursorTrailOverlayView.java")
     patch_terminal_panes(ROOT)
+    # Frame pacing after the panes are wired: the activity and view listeners must exist first.
+    patch_frame_pacing(ROOT)
     (ROOT / "THIRD_PARTY_NOTICES-TERMUX-LAUNCHER.md").write_text(
         "# Atribuciones del motor de terminal\n\n"
         "El código de `terminal-emulator` y `terminal-view` se adapta de "
