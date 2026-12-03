@@ -27,6 +27,13 @@ Fecha: 2026-12-03.
 5. M2: tests JVM verdes.
 6. A3: cerrar AHB con dato o argumento `draw`/`traversal`.
 
+## Integración final (2026-12-03)
+
+- Rama `feat/graphics-final` en `termux-apkc-integration`, HEAD `116f25c`.
+- `t=s` seguro + vsync + 360p24; sin GLES/async/Perf.
+- APK `8a21016d...`; 720p60 57,9 fps; 1080p60 únicos 44,6–46,8.
+- Critico modo B en curso.
+
 ## A4 cerrado (2026-12-03)
 
 - 720p60: 58,8–60,3 fps de acks; `traversal` 59–61.

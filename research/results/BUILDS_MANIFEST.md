@@ -7,5 +7,7 @@
 | t=s ack+perf (research) | 1e7a3db + 360p24 + t=s async + ack | `bdb8ab83e3a4f0eba18a8e2a9cf92541a04cbe052d7d457ef4bb8775f11a644e` | 146.9 MB | 2026-12-03 | Perf/ack; ring 8; prototipo |
 | t=s async (research) | 1e7a3db + parche 360p24 + t=s asíncrono | `a8446ae92c90b7fa488faa67498b64eb04d6b9f56008d804120700b830e7ce01` | 146.9 MB | 2026-12-03 | debuggable; ring 8; prototipo, no release |
 
+| final graphics (feat/graphics-final) | 116f25c | `8a21016d542fc2f7f78118c83d2fad5d5485d5ab2de8436dcf8fe2995fa26c77` | 141 MB | 2026-12-03 | secure t=s + vsync + 360p24; sin GLES |
+
 Los APK están en `builds/artifacts/`. La firma es la clave pública de prueba de
 Termux; no es una clave de release confiable.

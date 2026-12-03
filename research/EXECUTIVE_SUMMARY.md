@@ -11,8 +11,8 @@ Sin root. APK compilada con APKC.
 | 360×640@24 | Base64/PTY (parche) | — | Canvas | ✅ 24,45 fps; 15,225 s para 15 s |
 | 720×1280@30 | `t=s` archivo + ring | 120/120 frames en 4 s | Canvas ~34 fps | ✅ |
 | 1920×1080@30 | `t=s` archivo + ring | 120/120 en 4 s | Canvas ~34 fps | ✅ |
-| 720×1280@60 | `t=s` + ring + ack | 240/240 en 4 s | Canvas+vsync 59–61 fps | ✅ |
-| 1920×1080@60 | `t=s` + ring + ack | 240/240 en 5 s | Canvas+vsync 56–60; únicos 47–54 | ⚠️ GLES para ≥55 únicos |
+| 720×1280@60 | `t=s` + ring + ack | 240/240 en 4 s | Canvas+vsync **57,9 fps** acks; `traversal` 56–59 | ✅ |
+| 1920×1080@60 | `t=s` + ring + ack | 215–218/240 | Canvas+vsync presentación 55–60; únicos **44,6–46,8** | ⚠️ GLES para ≥55 únicos |
 | 3840×2160 | `t=s` archivo | — | GLES 70 fps upload+draw | ⚠️ experimental |
 
 **Conclusión:** el cuello era la **cadencia de invalidación**, no el render. El
@@ -97,6 +97,9 @@ necesario para evitar la subida de CPU en 4K o para MediaCodec zero-copy.
 - `prototypes/` — sonda IPC, `kitty_pump` con ring, `shm_bench`, `gles_bench`.
 - `results/` y `traces/` — datos crudos y capturas del oráculo.
 - `~/Develop/Android/termux-apkc/research/` — proyecto y prompt del segundo agente.
+- Rama final: `feat/graphics-final` en `~/Develop/Android/termux-apkc-integration`;
+  APK `app-graphics-final-2026-12-03.apk` (SHA-256
+  `8a21016d542fc2f7f78118c83d2fad5d5485d5ab2de8436dcf8fe2995fa26c77`).
 
 ## Incertidumbres
 
