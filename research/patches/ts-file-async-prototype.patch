@@ -11,7 +11,7 @@
          if (target.command.medium != 'd') {
              transmitted = readTransmissionFile(target.command, transmitted, false);
              if (transmitted == null) return; // readTransmissionFile already answered.
-@@ -443,8 +447,60 @@
+@@ -443,8 +447,75 @@
          }
      }
  
@@ -22,6 +22,7 @@
 +     * pixels out of the pty.
 +     */
 +    private void submitSharedFile(Command command, byte[] pathBytes) {
++        long started = System.nanoTime();
 +        if (command.format != 24 && command.format != 32) {
 +            reply(command, "ENOSYS:shared file needs f=24 or f=32", true, false);
 +            return;
@@ -30,8 +31,9 @@
 +            reply(command, "EINVAL:shared file needs s and v", true, false);
 +            return;
 +        }
-+        final long expected = (long) command.width * command.height * (command.format / 8);
-+        if (expected <= 0 || expected > MAX_TRANSMITTED_BYTES) {
++        final long pixelBytes = (long) command.width * command.height * (command.format / 8);
++        final long expected = pixelBytes + 8;
++        if (pixelBytes <= 0 || expected > MAX_TRANSMITTED_BYTES) {
 +            reply(command, "ENOSPC:shared file exceeds limit", true, false);
 +            return;
 +        }
@@ -50,18 +52,31 @@
 +        final int format = command.format;
 +        final int width = command.width;
 +        final int height = command.height;
++        final long validateNs = System.nanoTime() - started;
 +        // Admission counts a fraction of the file: the payload over the pty is only the
 +        // path, so charging the whole pixel size serializes the four-or-five slot queue.
 +        submitDecode(command, (int) Math.max(1, expected / 8), 0, false, width, height, () -> {
-+            byte[] data = new byte[(int) expected];
++            byte[] data = new byte[(int) pixelBytes];
++            long seq;
 +            try (RandomAccessFile in = new RandomAccessFile(file, "r")) {
++                seq = in.readLong();
 +                in.readFully(data);
 +            } catch (IOException e) {
 +                throw new IllegalArgumentException("shared file read failed");
 +            }
-+            return Bitmap.createBitmap(
-+                rawPixelsToArgb(data, width, height, format),
-+                width, height, Bitmap.Config.ARGB_8888);
++            int[] argb = rawPixelsToArgb(data, width, height, format);
++            Bitmap bitmap = Bitmap.createBitmap(argb, width, height, Bitmap.Config.ARGB_8888);
++            try {
++                File ack = new File(file.getPath() + ".ack").getCanonicalFile();
++                if (isUnderTermuxTmp(ack)) {
++                    try (RandomAccessFile out = new RandomAccessFile(ack, "rw")) {
++                        out.seek(0);
++                        out.writeLong(seq);
++                    }
++                }
++            } catch (IOException ignored) {
++            }
++            return bitmap;
 +        });
 +    }
 +
@@ -73,7 +88,7 @@
      }
  
      /**
-@@ -519,6 +575,30 @@
+@@ -519,6 +590,30 @@
       * directory is the package's own {@code files/usr/tmp} — what {@code $TMPDIR} points at inside
       * the app's shell — so it counts alongside the desktop's {@code /tmp} and {@code /dev/shm}.
       */
@@ -104,3 +119,45 @@
      private static boolean isProtocolTempFile(File file) {
          String path = file.getPath();
          if (!path.contains("tty-graphics-protocol")) return false;
+@@ -2152,4 +2247,41 @@
+             }
+         }
+     }
++
++    /** Research-only per-stage counters; logs a window every 30 completed frames. */
++    private static final class Perf {
++        static final AtomicLong frames = new AtomicLong();
++        static final AtomicLong validateNs = new AtomicLong();
++        static final AtomicLong readNs = new AtomicLong();
++        static final AtomicLong convertNs = new AtomicLong();
++        static final AtomicLong bitmapNs = new AtomicLong();
++        static final AtomicLong bitmapBytes = new AtomicLong();
++        static final AtomicLong rejects = new AtomicLong();
++
++        static void reject() { rejects.incrementAndGet(); }
++
++        static void record(long validate, long read, long convert, long bitmap, int bytes) {
++            validateNs.addAndGet(validate);
++            readNs.addAndGet(read);
++            convertNs.addAndGet(convert);
++            bitmapNs.addAndGet(bitmap);
++            bitmapBytes.addAndGet(bytes);
++            long n = frames.incrementAndGet();
++            if (n % 30 != 0) return;
++            long v = validateNs.getAndSet(0) / n;
++            long r = readNs.getAndSet(0) / n;
++            long c = convertNs.getAndSet(0) / n;
++            long b = bitmapNs.getAndSet(0) / n;
++            long by = bitmapBytes.getAndSet(0) / n;
++            long rj = rejects.getAndSet(0);
++            Runtime rt = Runtime.getRuntime();
++            long javaMb = (rt.totalMemory() - rt.freeMemory()) / (1024 * 1024);
++            long nativeMb = android.os.Debug.getNativeHeapAllocatedSize() / (1024 * 1024);
++            Log.d("TermuxKittyPerf", "frames=" + n
++                + " validate_us=" + (v / 1000) + " read_us=" + (r / 1000)
++                + " convert_us=" + (c / 1000) + " bitmap_us=" + (b / 1000)
++                + " bitmap_kb=" + (by / 1024) + " rejects=" + rj
++                + " java_mb=" + javaMb + " native_mb=" + nativeMb);
++        }
++    }
+ }

@@ -71,6 +71,14 @@ nueva carrera. No moverlo al parser sin un mecanismo de orden equivalente.
 - No hacer `join()` del decoder desde el hilo principal.
 - No incrementar el budget a 100 ms en producción sin medir jank de UI.
 
+## Ownership de `t=s`
+
+El ring de archivos usa un `seq` por frame y un ack mapeado por slot. El
+productor no reutiliza un slot hasta que el terminal confirma que creó el
+Bitmap. Con ring 2 y 720p60 se completaron 240/240 frames en 4,000 s; con
+consumidor lento el productor se bloquea (backpressure) en vez de pisar el
+frame. Falta extenderlo a fences de GPU y a varias sesiones.
+
 ## Siguiente paso experimental
 
 Un **hilo parser propietario** del `TerminalEmulator`, con el hilo principal

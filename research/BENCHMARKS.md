@@ -96,6 +96,7 @@ calentamiento):
 | 720p30 | 4,000 s | 120/120 | ~34 fps ✅ |
 | 1080p30 | 4,000 s | 120/120 | ~34 fps ✅ |
 | 1080p60 | 4,021 s | 240/240 | ~36 fps ❌ |
+| 720p60, ring 2 + ack | 4,000 s | 240/240 | ownership OK |
 
 GLES nativo (`prototypes/gles-bench`, Adreno 650):
 

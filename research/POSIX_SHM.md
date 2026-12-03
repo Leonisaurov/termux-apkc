@@ -140,9 +140,20 @@ La lectura, la conversión ARGB y `Bitmap.createBitmap` suman <3 ms incluso a
 cuello**: para 60 fps el límite es la presentación Canvas (ver
 `GPU_RENDERER.md`).
 
-Conclusión: `t=s` archivo + ring + Canvas sirve para 720p30/1080p30. Para
-720p60/1080p60/4K hace falta GLES. Para producción faltan ack de consumo,
-doble buffer con fences y `O_NOFOLLOW` nativo.
+### Ownership con ack
+
+Cada archivo lleva un `uint64 seq` (big-endian, `frame+1`) al inicio y un
+archivo hermano `<slot>.ack` de 8 bytes mapeado por ambos procesos. El terminal
+escribe el seq en el ack **después de crear el Bitmap**; el productor, antes de
+reutilizar un slot, espera `ack >= frame - ring + 1`. Medido:
+
+- 720p30, ring 8: 120/120 en 4,000 s.
+- 720p60, ring 2: 240/240 en 4,000 s, sin overrun.
+- `rejects=0`; el productor se bloquea si el consumidor va lento.
+
+Conclusión: `t=s` archivo + ring + ack + Canvas sirve para 720p30/1080p30. Para
+720p60/1080p60/4K hace falta GLES. Para producción faltan `O_NOFOLLOW` nativo,
+fences de GPU y limpieza de archivos huérfanos.
 
 Parche: `patches/ts-file-async-prototype.patch` (prototipo, no release).
 
