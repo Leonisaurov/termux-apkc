@@ -1,0 +1,182 @@
+--- a/com/termux/terminal/KittyGraphicsProtocol.java	2026-12-02 23:33:12.641825460 -0600
++++ b/com/termux/terminal/KittyGraphicsProtocol.java	2026-12-02 23:33:22.823311098 -0600
+@@ -96,6 +96,18 @@
+     private int streamUseful;
+     private boolean streamPadding;
+     private byte[] streamBatch;
++    /** Up to four 6-bit values of the group being decoded by the bulk path. */
++    private int streamQuad;
++    private int streamQuadCount;
++
++    private static final byte[] BASE64_TABLE = new byte[128];
++    static {
++        java.util.Arrays.fill(BASE64_TABLE, (byte) -1);
++        final String alphabet =
++            "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
++        for (int i = 0; i < alphabet.length(); i++)
++            BASE64_TABLE[alphabet.charAt(i)] = (byte) i;
++    }
+ 
+     /**
+      * Start a streamed direct transmission for one APC whose control data ended at ';'. Streaming
+@@ -130,6 +142,8 @@
+         streamBits = 0;
+         streamUseful = 0;
+         streamPadding = false;
++        streamQuad = 0;
++        streamQuadCount = 0;
+         return STREAM_UPLOAD;
+     }
+ 
+@@ -164,33 +178,36 @@
+         final byte[] batch = streamBatch;
+         int batchSize = 0;
+         int remaining = MAX_TRANSMITTED_BYTES - data.size();
+-        int accumulator = streamAccumulator;
+-        int bits = streamBits;
++        int quad = streamQuad;
++        int quadCount = streamQuadCount;
+         for (int i = offset; i < offset + length; i++) {
+-            char c = (char) (buffer[i] & 0xff);
+-            if (c == ' ') continue;
+-            if (c == '=') {
++            int b = buffer[i] & 0xff;
++            if (b == ' ' || b == '\t' || b == '\r' || b == '\n') continue;
++            if (b == '=') {
+                 streamPadding = true;
+                 continue;
+             }
+-            int value;
+-            if (streamPadding || (value = base64Value(c)) < 0) {
+-                streamAccumulator = accumulator;
+-                streamBits = bits;
++            int value = b < 128 ? BASE64_TABLE[b] : -1;
++            if (streamPadding || value < 0) {
++                streamQuad = quad;
++                streamQuadCount = quadCount;
+                 return streamFail("EINVAL:invalid base64 payload");
+             }
+-            accumulator = (accumulator << 6) | value;
+-            bits += 6;
++            quad = ((quad << 6) | value) & 0xFFFFFF;
++            quadCount++;
+             streamUseful++;
+-            if (bits >= 8) {
+-                bits -= 8;
+-                if (remaining == 0) {
+-                    streamAccumulator = accumulator;
+-                    streamBits = bits;
++            if (quadCount == 4) {
++                if (remaining < 3) {
++                    streamQuad = 0;
++                    streamQuadCount = 0;
+                     return streamFail("ENOSPC:image exceeds transmission limit");
+                 }
+-                remaining--;
+-                batch[batchSize++] = (byte) (accumulator >> bits);
++                remaining -= 3;
++                batch[batchSize++] = (byte) (quad >> 16);
++                batch[batchSize++] = (byte) (quad >> 8);
++                batch[batchSize++] = (byte) quad;
++                quad = 0;
++                quadCount = 0;
+                 if (batchSize == batch.length) {
+                     data.write(batch, 0, batchSize);
+                     batchSize = 0;
+@@ -198,19 +215,37 @@
+             }
+         }
+         if (batchSize != 0) data.write(batch, 0, batchSize);
+-        streamAccumulator = accumulator;
+-        streamBits = bits;
++        streamQuad = quad;
++        streamQuadCount = quadCount;
++        streamAccumulator = 0;
++        streamBits = 0;
+         return true;
+     }
+ 
+     /** The ST arrived: validate the base64 tail and dispatch exactly as a buffered chunk would. */
+     void finishStream() {
+         if (!streamOpen) return;
+-        if ((streamUseful & 3) == 1
+-            || (streamBits > 0 && (streamAccumulator & ((1 << streamBits) - 1)) != 0)) {
++        if (streamQuadCount == 1
++            || (streamQuadCount == 2 && (streamQuad & 0xF) != 0)
++            || (streamQuadCount == 3 && (streamQuad & 0x3) != 0)
++            || (streamUseful & 3) == 1) {
+             streamFail("EINVAL:invalid base64 payload");
+             return;
+         }
++        if (streamQuadCount == 2 || streamQuadCount == 3) {
++            ByteArrayOutputStream tail = streamUpload.data;
++            int produced = streamQuadCount - 1;
++            if (MAX_TRANSMITTED_BYTES - tail.size() < produced) {
++                streamFail("ENOSPC:image exceeds transmission limit");
++                return;
++            }
++            if (streamQuadCount == 2) {
++                tail.write((streamQuad >> 4) & 0xff);
++            } else {
++                tail.write((streamQuad >> 10) & 0xff);
++                tail.write((streamQuad >> 2) & 0xff);
++            }
++        }
+         Upload target = streamUpload;
+         Command command = streamCommand;
+         clearStream();
+@@ -245,6 +280,12 @@
+         streamUpload = null;
+         streamCommand = null;
+         streamOpen = false;
++        streamQuad = 0;
++        streamQuadCount = 0;
++        streamAccumulator = 0;
++        streamBits = 0;
++        streamUseful = 0;
++        streamPadding = false;
+     }
+ 
+     /**
+
+--- a/com/termux/terminal/TerminalSession.java	2026-12-02 23:33:12.628189290 -0600
++++ b/com/termux/terminal/TerminalSession.java	2026-12-02 23:33:22.782744283 -0600
+@@ -54,7 +54,7 @@
+ 
+     TerminalEmulator mEmulator;
+ 
+-    static final int PROCESS_OUTPUT_QUEUE_BYTES = 64 * 1024;
++    static final int PROCESS_OUTPUT_QUEUE_BYTES = 1024 * 1024;
+ 
+     /**
+      * A queue written to from a separate thread when the process outputs, and read by main thread to process by
+@@ -616,7 +616,7 @@
+      * budget is spent, so the slice is the granularity of that budget: a turn overruns it by at most
+      * one slice's parsing.
+      */
+-    static final int DRAIN_SLICE_BYTES = 16 * 1024;
++    static final int DRAIN_SLICE_BYTES = 256 * 1024;
+ 
+     /**
+      * How long one main-thread turn may spend parsing shell output before it yields to the frame
+
+--- a/com/termux/terminal/TerminalEmulator.java	2026-12-02 23:33:12.626565821 -0600
++++ b/com/termux/terminal/TerminalEmulator.java	2026-12-02 23:33:22.783305057 -0600
+@@ -5155,6 +5155,16 @@
+             } else if (imageId != 0) {
+                 mMainBuffer.deleteKittyImages(imageId, true);
+                 mAltBuffer.deleteKittyImages(imageId, true);
++            } else {
++                // An anonymous display frame at an anchor replaces the previous anonymous
++                // frame there. Video producers (mpv vo=kitty) send a=T with no i= once per
++                // frame at a fixed cell; keeping every frame would exhaust the pixel budget
++                // after a few dozen frames and stop the picture while playback continues.
++                TerminalBuffer.KittyPlacementFilter sameAnchor = (p, r) ->
++                    p.imageId == 0 && p.placementId == command.placementId
++                        && r == row && p.column == col;
++                mMainBuffer.deleteKittyImages(sameAnchor, false);
++                mAltBuffer.deleteKittyImages(sameAnchor, false);
+             }
+             long previousBytes = placement == null ? 0 : placement.ownedBytes;
+             long addedBytes = ownsBitmap ? Math.max(0, ownedBytes) : 0;
+

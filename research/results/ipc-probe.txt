@@ -1,0 +1,12 @@
+probe_android_ipc pid=13760 uid=2000
+posix shm_open               NO   shm_open=0x0 shm_unlink=0x0
+memfd_create+seals           OK   fd=3 (via syscall(SYS_memfd_create)); initial seals=0x0; add GROW|SHRINK=ok
+System V shmget              NO   shmget errno=38 (Function not implemented)
+/dev/ashmem                  NO   open errno=13 (Permission denied)
+ASharedMemory (libandroid)   OK   ASharedMemory_create=0x73e6e5a77c setProt=0x73e6e5a7d0
+ASharedMemory use            OK   fd=3 mmap=ok ftruncate(8192)=-1 errno=22
+AHardwareBuffer              OK   allocate=0x73e6e62ab0 describe=0x73e6e62fc8 send=0x73e6e63610 recv=0x73e6e637fc
+AHardwareBuffer alloc        OK   allocate ok 64x64 fmt=1 usage=0x143 stride=64
+SCM_RIGHTS + MSG_CMSG_CLOEXEC OK   sent=8 got=8 newfd=11 size=65536 cloexec=1
+private file + mmap          OK   8MiB MAP_SHARED=ok
+Android Media NDK            OK   createDecoder=0x73e4834738 AMediaFormat_new=0x73e48349a0 getOutputBuffer=0x73e4834798

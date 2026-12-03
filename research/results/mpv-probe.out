@@ -1,0 +1,54 @@
+== date
+2026-12-02T22:51:20-06:00
+== termux prefix
+/data/data/com.termux/files/usr
+== uname
+Linux localhost 4.19.113-27223811 #1 SMP PREEMPT Fri Sep 19 18:50:57 KST 2025 aarch64 Android
+== mpv
+mpv v0.42.0 Copyright © 2000-2026 mpv/MPlayer/mplayer2 projects
+ built on Nov 17 2026 21:18:08
+libplacebo version: v7.387.0
+FFmpeg version: 9.0.2 (runtime 9.1)
+FFmpeg library versions:
+   libavcodec      63.1.102 (runtime 63.24.100)
+== ffmpeg
+ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers
+built with Android (16134705, +pgo, +bolt, +lto, +mlgo, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)
+configuration: --arch=aarch64 --as=aarch64-linux-android-clang --cc=aarch64-linux-android-clang --cxx=aarch64-linux-android-clang++ --nm=llvm-nm --ar=llvm-ar --ranlib=llvm-ranlib --pkg-config=/home/builder/.termux-build/_cache/android-r30-api-24-v0/bin/pkg-config --strip=llvm-strip --cross-prefix=aarch64-linux-android- --disable-indevs --disable-outdevs --enable-indev=lavfi --enable-indev=xcbgrab --disable-static --disable-symver --enable-cross-compile --enable-gpl --enable-version3 --enable-jni --enable-lcms2 --enable-libaom --enable-libass --enable-libbluray --enable-libbs2b --enable-libdav1d --enable-libdvdnav --enable-libdvdread --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libgme --enable-libharfbuzz --enable-libjxl --enable-libmysofa --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenmpt --enable-libopus --enable-libplacebo --enable-librav1e --enable-librubberband --enable-libsoxr --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libtheora --enable-libv4l2 --enable-libvidstab --enable-libvmaf --enable-libvo-amrwbenc --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxcb --enable-libxcb-shm --enable-libxcb-xfixes --enable-libxcb-shape --enable-libxml2 --enable-libxvid --enable-libzimg --enable-libzmq --enable-mediacodec --enable-opencl --enable-openssl --enable-shared --prefix=/data/data/com.termux/files/usr --target-os=android --extra-libs='-landroid-glob -landroid-shmem' --enable-vulkan --enable-neon --disable-libfdk-aac
+== vo help
+Available video outputs:
+  gpu-next         Video output based on libplacebo
+  gpu              Shader-based GPU Renderer
+  libmpv           render API for libmpv
+  null             Null video output
+  image            Write video frames to image files
+  tct              true-color terminals
+  caca             libcaca
+  sixel            terminal graphics using sixels
+  kitty            Kitty terminal graphics protocol
+
+== kitty options
+ --vo-kitty-alt-screen            Flag (default: yes)
+ --vo-kitty-auto-multiplexer-passthrough Flag (default: no)
+ --vo-kitty-cols                  Integer (default: 0)
+ --vo-kitty-config-clear          Flag (default: yes)
+ --vo-kitty-height                Integer (default: 0)
+ --vo-kitty-left                  Integer (default: 0)
+ --vo-kitty-rows                  Integer (default: 0)
+ --vo-kitty-top                   Integer (default: 0)
+ --vo-kitty-use-shm               Flag (default: no)
+ --vo-kitty-width                 Integer (default: 0)
+== shm-related options
+ --swapchain-depth                Integer (1 to 8) (default: 2)
+ --vo-kitty-use-shm               Flag (default: no)
+== mpv.conf
+
+# audio-format=s16
+
+# Disable Video Decode and Output. Termux doesn't support video output (with the exception of "tct").
+vid=no
+== packages
+mpv 0.42.0-0
+ffmpeg 9.1-1
+== libraries
+== done

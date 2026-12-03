@@ -1,0 +1,114 @@
+{"size":691200,"mode":"base64","run":1}
+{"mode":"base64","frame_bytes":691200,"frames":40,"mbps":47.50,"frame_us":13878.7,"p50_us":19209.4,"p95_us":20559.4,"p99_us":22680.7,"errors":0,"bytes":27648000,"elapsed_ms":555.1}
+{"size":691200,"mode":"base64","run":2}
+{"mode":"base64","frame_bytes":691200,"frames":40,"mbps":90.70,"frame_us":7267.4,"p50_us":5421.0,"p95_us":19944.9,"p99_us":23392.2,"errors":0,"bytes":27648000,"elapsed_ms":290.7}
+{"size":691200,"mode":"base64","run":3}
+{"mode":"base64","frame_bytes":691200,"frames":40,"mbps":116.71,"frame_us":5647.8,"p50_us":5402.0,"p95_us":8191.8,"p99_us":8332.5,"errors":0,"bytes":27648000,"elapsed_ms":225.9}
+{"size":691200,"mode":"file","run":1}
+parent mapped 691200
+child mapped 691200
+parent wrote seq 1
+{"mode":"file","frame_bytes":691200,"frames":40,"mbps":132.14,"frame_us":4988.6,"p50_us":3970.9,"p95_us":4608.1,"p99_us":5029.3,"errors":0,"bytes":27648000,"elapsed_ms":199.5}
+{"size":691200,"mode":"file","run":2}
+parent mapped 691200
+child mapped 691200
+parent wrote seq 1
+{"mode":"file","frame_bytes":691200,"frames":40,"mbps":133.04,"frame_us":4954.8,"p50_us":3987.8,"p95_us":4351.4,"p99_us":4387.4,"errors":0,"bytes":27648000,"elapsed_ms":198.2}
+{"size":691200,"mode":"file","run":3}
+parent mapped 691200
+child mapped 691200
+parent wrote seq 1
+{"mode":"file","frame_bytes":691200,"frames":40,"mbps":129.69,"frame_us":5082.6,"p50_us":3996.0,"p95_us":4794.9,"p99_us":7175.0,"errors":0,"bytes":27648000,"elapsed_ms":203.3}
+{"size":691200,"mode":"memfd","run":1}
+{"mode":"memfd","frame_bytes":691200,"frames":40,"mbps":220.70,"frame_us":2986.7,"p50_us":2506.5,"p95_us":5197.1,"p99_us":6718.4,"errors":0,"bytes":27648000,"elapsed_ms":119.5}
+{"size":691200,"mode":"memfd","run":2}
+{"mode":"memfd","frame_bytes":691200,"frames":40,"mbps":213.96,"frame_us":3080.8,"p50_us":2560.3,"p95_us":4747.3,"p99_us":6752.8,"errors":0,"bytes":27648000,"elapsed_ms":123.2}
+{"size":691200,"mode":"memfd","run":3}
+{"mode":"memfd","frame_bytes":691200,"frames":40,"mbps":96.36,"frame_us":6841.1,"p50_us":6384.9,"p95_us":6928.4,"p99_us":7426.5,"errors":0,"bytes":27648000,"elapsed_ms":273.6}
+{"size":691200,"mode":"memfdring","run":1}
+{"mode":"memfd-ring","frame_bytes":691200,"frames":40,"mbps":0.00,"frame_us":461168601842529.3,"p50_us":3249.7,"p95_us":14367.6,"p99_us":15659.8,"errors":0,"bytes":27648000,"elapsed_ms":18446744073701.2}
+{"mode":"memfd-ring-producer","elapsed_ms":74.1}
+{"size":691200,"mode":"memfdring","run":2}
+{"mode":"memfd-ring","frame_bytes":691200,"frames":40,"mbps":0.00,"frame_us":461168601842622.1,"p50_us":2225.1,"p95_us":12535.5,"p99_us":12739.4,"errors":0,"bytes":27648000,"elapsed_ms":18446744073704.9}
+{"mode":"memfd-ring-producer","elapsed_ms":74.1}
+{"size":691200,"mode":"memfdring","run":3}
+{"mode":"memfd-ring","frame_bytes":691200,"frames":40,"mbps":0.00,"frame_us":461168601842430.2,"p50_us":2226.6,"p95_us":9047.9,"p99_us":14539.1,"errors":0,"bytes":27648000,"elapsed_ms":18446744073697.2}
+{"mode":"memfd-ring-producer","elapsed_ms":75.1}
+{"size":2764800,"mode":"base64","run":1}
+{"mode":"base64","frame_bytes":2764800,"frames":40,"mbps":87.38,"frame_us":30175.5,"p50_us":28730.4,"p95_us":41004.4,"p99_us":43360.7,"errors":0,"bytes":110592000,"elapsed_ms":1207.0}
+{"size":2764800,"mode":"base64","run":2}
+{"mode":"base64","frame_bytes":2764800,"frames":40,"mbps":94.23,"frame_us":27982.4,"p50_us":25772.1,"p95_us":38784.5,"p99_us":45479.2,"errors":0,"bytes":110592000,"elapsed_ms":1119.3}
+{"size":2764800,"mode":"base64","run":3}
+{"mode":"base64","frame_bytes":2764800,"frames":40,"mbps":108.94,"frame_us":24203.7,"p50_us":23111.0,"p95_us":30850.8,"p99_us":30967.5,"errors":0,"bytes":110592000,"elapsed_ms":968.1}
+{"size":2764800,"mode":"file","run":1}
+parent mapped 2764800
+child mapped 2764800
+parent wrote seq 1
+{"mode":"file","frame_bytes":2764800,"frames":40,"mbps":132.78,"frame_us":19857.4,"p50_us":15923.4,"p95_us":18977.8,"p99_us":26178.2,"errors":0,"bytes":110592000,"elapsed_ms":794.3}
+{"size":2764800,"mode":"file","run":2}
+parent mapped 2764800
+child mapped 2764800
+parent wrote seq 1
+{"mode":"file","frame_bytes":2764800,"frames":40,"mbps":133.67,"frame_us":19725.2,"p50_us":15902.2,"p95_us":17865.2,"p99_us":20419.7,"errors":0,"bytes":110592000,"elapsed_ms":789.0}
+{"size":2764800,"mode":"file","run":3}
+parent mapped 2764800
+child mapped 2764800
+parent wrote seq 1
+{"mode":"file","frame_bytes":2764800,"frames":40,"mbps":130.22,"frame_us":20247.8,"p50_us":15926.7,"p95_us":20436.2,"p99_us":27509.3,"errors":0,"bytes":110592000,"elapsed_ms":809.9}
+{"size":2764800,"mode":"memfd","run":1}
+{"mode":"memfd","frame_bytes":2764800,"frames":40,"mbps":239.64,"frame_us":11003.0,"p50_us":10123.2,"p95_us":10570.1,"p99_us":19020.6,"errors":0,"bytes":110592000,"elapsed_ms":440.1}
+{"size":2764800,"mode":"memfd","run":2}
+{"mode":"memfd","frame_bytes":2764800,"frames":40,"mbps":241.31,"frame_us":10926.5,"p50_us":10094.6,"p95_us":11712.9,"p99_us":14377.1,"errors":0,"bytes":110592000,"elapsed_ms":437.1}
+{"size":2764800,"mode":"memfd","run":3}
+{"mode":"memfd","frame_bytes":2764800,"frames":40,"mbps":208.13,"frame_us":12668.8,"p50_us":11512.1,"p95_us":15999.3,"p99_us":18249.0,"errors":0,"bytes":110592000,"elapsed_ms":506.8}
+{"size":2764800,"mode":"memfdring","run":1}
+{"mode":"memfd-ring","frame_bytes":2764800,"frames":40,"mbps":0.00,"frame_us":461168601842310.8,"p50_us":8864.6,"p95_us":24854.3,"p99_us":26060.3,"errors":0,"bytes":110592000,"elapsed_ms":18446744073692.4}
+{"mode":"memfd-ring-producer","elapsed_ms":222.6}
+{"size":2764800,"mode":"memfdring","run":2}
+{"mode":"memfd-ring","frame_bytes":2764800,"frames":40,"mbps":0.00,"frame_us":461168601842281.2,"p50_us":8861.5,"p95_us":27191.0,"p99_us":28123.6,"errors":0,"bytes":110592000,"elapsed_ms":18446744073691.2}
+{"mode":"memfd-ring-producer","elapsed_ms":222.4}
+{"size":2764800,"mode":"memfdring","run":3}
+{"mode":"memfd-ring","frame_bytes":2764800,"frames":40,"mbps":0.00,"frame_us":461168601842286.0,"p50_us":8870.4,"p95_us":26993.9,"p99_us":27687.1,"errors":0,"bytes":110592000,"elapsed_ms":18446744073691.4}
+{"mode":"memfd-ring-producer","elapsed_ms":221.8}
+{"size":6220800,"mode":"base64","run":1}
+{"mode":"base64","frame_bytes":6220800,"frames":40,"mbps":92.14,"frame_us":64383.9,"p50_us":64482.0,"p95_us":74510.3,"p99_us":78751.6,"errors":0,"bytes":248832000,"elapsed_ms":2575.4}
+{"size":6220800,"mode":"base64","run":2}
+{"mode":"base64","frame_bytes":6220800,"frames":40,"mbps":93.17,"frame_us":63671.9,"p50_us":62759.9,"p95_us":74935.6,"p99_us":77944.7,"errors":0,"bytes":248832000,"elapsed_ms":2546.9}
+{"size":6220800,"mode":"base64","run":3}
+{"mode":"base64","frame_bytes":6220800,"frames":40,"mbps":108.29,"frame_us":54783.3,"p50_us":51012.2,"p95_us":69328.7,"p99_us":97864.6,"errors":0,"bytes":248832000,"elapsed_ms":2191.3}
+{"size":6220800,"mode":"file","run":1}
+parent mapped 6220800
+child mapped 6220800
+parent wrote seq 1
+{"mode":"file","frame_bytes":6220800,"frames":40,"mbps":205.26,"frame_us":28903.5,"p50_us":20700.9,"p95_us":55629.9,"p99_us":59719.5,"errors":0,"bytes":248832000,"elapsed_ms":1156.1}
+{"size":6220800,"mode":"file","run":2}
+parent mapped 6220800
+child mapped 6220800
+parent wrote seq 1
+{"mode":"file","frame_bytes":6220800,"frames":40,"mbps":271.15,"frame_us":21879.1,"p50_us":18469.9,"p95_us":27137.5,"p99_us":33076.0,"errors":0,"bytes":248832000,"elapsed_ms":875.2}
+{"size":6220800,"mode":"file","run":3}
+parent mapped 6220800
+child mapped 6220800
+parent wrote seq 1
+{"mode":"file","frame_bytes":6220800,"frames":40,"mbps":165.45,"frame_us":35857.5,"p50_us":28335.4,"p95_us":65419.4,"p99_us":66766.8,"errors":0,"bytes":248832000,"elapsed_ms":1434.3}
+{"size":6220800,"mode":"memfd","run":1}
+{"mode":"memfd","frame_bytes":6220800,"frames":40,"mbps":201.73,"frame_us":29408.6,"p50_us":23579.8,"p95_us":44453.6,"p99_us":48990.9,"errors":0,"bytes":248832000,"elapsed_ms":1176.3}
+{"size":6220800,"mode":"memfd","run":2}
+{"mode":"memfd","frame_bytes":6220800,"frames":40,"mbps":240.37,"frame_us":24681.4,"p50_us":23203.8,"p95_us":26697.6,"p99_us":31327.7,"errors":0,"bytes":248832000,"elapsed_ms":987.3}
+{"size":6220800,"mode":"memfd","run":3}
+{"mode":"memfd","frame_bytes":6220800,"frames":40,"mbps":222.48,"frame_us":26666.3,"p50_us":23398.1,"p95_us":41111.6,"p99_us":41931.2,"errors":0,"bytes":248832000,"elapsed_ms":1066.7}
+{"size":6220800,"mode":"memfdring","run":1}
+{"mode":"memfd-ring","frame_bytes":6220800,"frames":40,"mbps":0.00,"frame_us":461168601842043.1,"p50_us":19934.4,"p95_us":39079.7,"p99_us":47707.6,"errors":0,"bytes":248832000,"elapsed_ms":18446744073681.7}
+{"mode":"memfd-ring-producer","elapsed_ms":470.6}
+{"size":6220800,"mode":"memfdring","run":2}
+{"mode":"memfd-ring","frame_bytes":6220800,"frames":40,"mbps":0.00,"frame_us":461168601842092.4,"p50_us":19949.9,"p95_us":34635.8,"p99_us":45883.4,"errors":0,"bytes":248832000,"elapsed_ms":18446744073683.7}
+{"mode":"memfd-ring-producer","elapsed_ms":475.2}
+{"size":6220800,"mode":"memfdring","run":3}
+{"mode":"memfd-ring","frame_bytes":6220800,"frames":40,"mbps":0.00,"frame_us":461168601842378.1,"p50_us":19939.6,"p95_us":26552.8,"p99_us":34408.9,"errors":0,"bytes":248832000,"elapsed_ms":18446744073695.1}
+{"mode":"memfd-ring-producer","elapsed_ms":470.0}
+{"size":691200,"mode":"memfdring-slow","run":1}
+{"mode":"memfd-ring","frame_bytes":691200,"frames":20,"mbps":512.34,"frame_us":1286.6,"p50_us":29903.4,"p95_us":33053.1,"p99_us":33053.1,"errors":0,"bytes":13824000,"elapsed_ms":25.7}
+{"mode":"memfd-ring-producer","elapsed_ms":232.4}
+{"size":2764800,"mode":"memfdring-slow","run":1}
+{"mode":"memfd-ring","frame_bytes":2764800,"frames":20,"mbps":1841.24,"frame_us":1432.0,"p50_us":51371.4,"p95_us":54687.2,"p99_us":54687.2,"errors":0,"bytes":55296000,"elapsed_ms":28.6}
+{"mode":"memfd-ring-producer","elapsed_ms":384.4}
