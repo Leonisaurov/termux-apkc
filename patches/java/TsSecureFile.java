@@ -49,8 +49,8 @@ public final class TsSecureFile {
     private static final int MAX_OBSERVED = 64;
     private static final String FRAME_PREFIX = "kitty-frame";
     private static final String LOG_TAG = "TermuxTsSecure";
-    /** Fallback for a frame that is neither drawn nor superseded (e.g. producer exited). */
-    private static final long ACK_TIMEOUT_MS = 500;
+    /** A coalesced frame must release the producer's ring slot before it is reused (~133 ms at 60 fps). */
+    private static final long ACK_TIMEOUT_MS = 120;
     private static final ScheduledExecutorService ACK_TIMEOUT = Executors.newSingleThreadScheduledExecutor(r -> {
         Thread thread = new Thread(r, "TermuxTsAckTimeout");
         thread.setDaemon(true);
@@ -223,7 +223,7 @@ public final class TsSecureFile {
         Pending pending = new Pending(path, seq, uid);
         PENDING.put(bitmap, pending);
         pending.timeout = ACK_TIMEOUT.schedule(() -> {
-            if (PENDING.get(bitmap) == pending) failAndUntrack(bitmap);
+            if (PENDING.get(bitmap) == pending) releaseCoalesced(bitmap);
         }, ACK_TIMEOUT_MS, TimeUnit.MILLISECONDS);
         while (PENDING.size() > MAX_PENDING) {
             Iterator<Map.Entry<Bitmap, Pending>> it = PENDING.entrySet().iterator();
@@ -244,6 +244,18 @@ public final class TsSecureFile {
         if (pending == null) return;
         int code = writeAck(pending.path, pending.seq, pending.uid);
         debug(code == OK ? "ack ok seq=" + pending.seq : "ack reject code=" + code);
+    }
+
+    /**
+     * A frame the vsync loop coalesced away was accepted but never drawn. It still owns a ring
+     * slot, so release it with its own sequence number (not an error): a drop is not a bad frame.
+     */
+    private static void releaseCoalesced(Bitmap bitmap) {
+        Pending pending = resolve(bitmap);
+        if (pending == null) return;
+        int code = writeAck(pending.path, pending.seq, pending.uid);
+        debug(code == OK ? "coalesced ack seq=" + pending.seq
+                         : "coalesced ack reject code=" + code);
     }
 
     /** A decode or placement failure must never leave the producer waiting for an ack forever. */
