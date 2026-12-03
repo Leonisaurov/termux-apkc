@@ -1478,11 +1478,15 @@ def main() -> int:
     run(["git", "apply", "--directory=src", str(ROOT / "patches/sixel-batched-pixels.patch"),
          str(ROOT / "patches/graphics-overhead.patch"),
          str(ROOT / "patches/kitty-transport-optimizations.patch"),
-         str(ROOT / "patches/ts-file-secure.patch")], cwd=ROOT)
+         str(ROOT / "patches/ts-file-secure.patch"),
+         str(ROOT / "patches/bitmap-pool.patch")], cwd=ROOT)
     # Secure t=s helper: android.system.Os exposes O_NOFOLLOW on every supported API, so the
     # open/fstat/pread validation lives in Java (no extra native library or NDK module).
     shutil.copy2(ROOT / "patches/java/TsSecureFile.java",
                  ROOT / "src/com/termux/terminal/TsSecureFile.java")
+    # Reusable ARGB buffers for t=s frames (one pool per session, four ring slots).
+    shutil.copy2(ROOT / "patches/java/KittyFramePool.java",
+                 ROOT / "src/com/termux/terminal/KittyFramePool.java")
     # A4: pace onScreenUpdated() on vsync (last pending frame wins) after the t=s
     # secure helper is staged; no Async prototype or research counters here.
     patch_vsync_invalidate(ROOT)
