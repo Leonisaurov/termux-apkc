@@ -188,7 +188,7 @@ jobs:
           disable-animations: true
           script: |
             adb install build/app.apk
-            sh scripts/android-emulator-smoke.sh
+            bash scripts/android-emulator-smoke.sh
         env:
           ANDROID_SMOKE_ARTIFACT_DIR: ${{ runner.temp }}/termux-android-smoke
 
