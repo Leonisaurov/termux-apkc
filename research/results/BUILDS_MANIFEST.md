@@ -1,0 +1,10 @@
+# Manifiesto de builds
+
+| Variante | Commit | SHA-256 | Tamaño | Fecha | Notas |
+|---|---|---|---|---|---|
+| baseline | termux-apkc 1e7a3db | `3661acf045e8f6bdde82159f9a5e84dfe0fc3ab3061212e0a27b39e28b54928a` | 146.910.046 B | 2026-12-02 | APKC; 4 ABIs; firma testkey |
+| optimized (research) | 1e7a3db + parche 360p24 + trazas | `94f49015f00c1c7d12ce91d5722b7308885ce07d25886081c9afd7e22654a133` | 146.911.148 B | 2026-12-02 | debuggable; cola 1 MiB/slice 256 KiB; Base64 tabla; reemplazo anónimo |
+| t=s async (research) | 1e7a3db + parche 360p24 + t=s asíncrono | `a8446ae92c90b7fa488faa67498b64eb04d6b9f56008d804120700b830e7ce01` | 146.9 MB | 2026-12-03 | debuggable; ring 8; prototipo, no release |
+
+Los APK están en `builds/artifacts/`. La firma es la clave pública de prueba de
+Termux; no es una clave de release confiable.
