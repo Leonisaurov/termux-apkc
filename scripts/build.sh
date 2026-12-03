@@ -16,7 +16,15 @@ if ! command -v "$APKC_DEPS" >/dev/null 2>&1; then
 fi
 
 "$PYTHON" "$ROOT/scripts/prepare.py"
-"$APKC_DEPS" --project "$ROOT" sync
+# Offline builds use the committed Maven bundle; local builds keep the normal online sync.
+if [ "${APKC_DEPS_OFFLINE:-0}" = "1" ]; then
+    # A blackholed proxy makes any accidental HTTP attempt fail fast instead of hanging.
+    http_proxy=http://127.0.0.1:9 https_proxy=http://127.0.0.1:9 \
+    HTTP_PROXY=http://127.0.0.1:9 HTTPS_PROXY=http://127.0.0.1:9 \
+        "$APKC_DEPS" --project "$ROOT" sync --offline
+else
+    "$APKC_DEPS" --project "$ROOT" sync
+fi
 "$PYTHON" "$ROOT/scripts/ensure_startup_metadata.py" "$ROOT/AndroidManifest.xml"
 "$PYTHON" "$ROOT/scripts/prepare.py" --native-only
 "$APKC" build --keystore "$APK_KEYSTORE" --storepass "$APK_STOREPASS" --keyalias "$APK_KEYALIAS"
