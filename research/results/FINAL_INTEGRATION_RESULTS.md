@@ -193,10 +193,50 @@ El SHA del APK instalado coincide con `build/app.apk`. Captura final:
 `research/results/final-phone-stable.png` (panel único, teclado visible,
 vertical, sin vídeo). Flag de diagnóstico apagado (`INFO`).
 
+## Fix de producción 4095 (post-QA)
+
+QA confirmó que `new byte[4096]` no es múltiplo de 3: el decodificador por
+tabla escribe 3 bytes por cuarteto y, al llenarse el lote justo en 4096, el
+siguiente grupo escribe `batch[4096]` → `ArrayIndexOutOfBoundsException`. El
+árbol de tests ya tenía `4095`; el build no. Corrección en
+`patches/graphics-overhead.patch:15` y en el árbol generado
+`src/com/termux/terminal/KittyGraphicsProtocol.java:177`. Sin tocar el flush:
+4095 = 3×1365, así que el bucle sigue vaciando el lote al llenarse.
+
+Rebuild (mismo comando APKC/tcr), `fix4095-build.log`:
+`[apkc] finished in 1m53.113526875s`, `BUILD_RC=0`.
+
+```
+sha256sum build/app.apk
+32c3b80f672af53b9db2e9b07a791a3f20c4b5a36409a94f6694a73cb4237714  build/app.apk
+apksigner verify --verbose build/app.apk
+Verifies
+Verified using v2 scheme (APK Signature Scheme v2): true
+adb install -r build/app.apk → Success
+adb shell sha256sum $(pm path com.termux)
+32c3b80f672af53b9db2e9b07a791a3f20c4b5a36409a94f6694a73cb4237714  .../base.apk
+```
+
+Re-verificación (ruta Base64/streaming de MPV y receptor seguro):
+
+| Caso | Salida | Veredicto |
+|---|---|---|
+| 360p24 MPV real | `rc=0 ms=15225/15246/15750/16046/16063`, `AIOOBE/FATAL: 0`, captura `fix4095-360p24/screenshot-mid.png` con frame `F 36` | ✅ |
+| 720p30 `t=s` | `accept 120 / ack 120 / error 0`, productor `done frames=120 seconds=4.000 fps=30.00` | ✅ |
+| 720p60 `t=s` | `ack 240 span_s=4.126 avg_fps=58.2`, `traversal` 59/57/58, 0 errores | ✅ |
+| 1080p60 `t=s` | `ack 222 span_s=5.447 avg_fps=40.8`, `traversal` 59/54/59/59, 0 errores | ⚠️ mismo límite del decodificador ya documentado; sin GLES |
+
+`grep -cE 'ArrayIndexOutOfBounds|FATAL EXCEPTION|SIGBUS'` = 0 en los tres
+`logcat.txt` nuevos. Estado final: flag `INFO`, `pidof=22471`, rotación `0`,
+batería 85 %, captura `fix4095-phone-stable.png`.
+
 ## Commits
 
 ```
 6e4277e integrate: add A4 vsync invalidate loop to secure graphics branch
 24e3930 fix(ts): ack superseded frames immediately under vsync coalescing
 09c0b37 fix(ts): release coalesced ack slots at 120 ms instead of error-acking
+9bba549 docs: record final graphics integration gates, harnesses and captures
+116f25c docs: record final installed APK and stable phone state
+a7c9e69 fix(kitty): make stream batch length divisible by three (4095)
 ```

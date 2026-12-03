@@ -1,0 +1,231 @@
+HEAD is now at e634d8f Release: v0.119.0-beta.3
+HEAD is now at 677945930 release: v1.3.0
+Prepared Termux 0.119.0-beta.3 (1022), compile SDK 30, API 24-28, source e634d8f981f48b6b89202cf0e04533f0889e03b3
+Internal module AARs staged in ~/.m2 as com.termux.apkc.local:*:0.119.0-beta.3-apkc.e634d8f9
+grafo: 89 componentes (63 aar, 26 jar)
+escritos 1446 ficheros
+
+  RECURSOS ELIMINADOS POR COLISION: 4
+    ! {"config": "drawable", "coord": "com.termux.apkc.local:termux-shared:0.119.0-beta.3-apkc.e634d8f9", "name": "ic_settings", "type": "drawable", "winner": "recurso de igual clave ya instalado"}
+    ! {"coord": "com.termux.apkc.local:terminal-emulator:0.119.0-beta.3-apkc.e634d8f9", "dropped": ["color/main_accent", "color/highlight_accent", "color/opposite_accent", "color/background_accent", "color/hint_accent", "color/icon_accent", "color/icon_accent_bg", "color/icon_opposite_accent", "color/icon_opposite_accent_bg", "color/icon_neutral_accent", "color/icon_neutral_accent_bg"], "file": "values-night-v31/colors.xml", "winner": "proyecto u otra lib"}
+    ! {"coord": "com.termux.apkc.local:terminal-emulator:0.119.0-beta.3-apkc.e634d8f9", "dropped": ["color/main_accent", "color/highlight_accent", "color/opposite_accent", "color/background_accent", "color/hint_accent", "color/icon_accent", "color/icon_accent_bg", "color/icon_opposite_accent", "color/icon_opposite_accent_bg", "color/icon_neutral_accent", "color/icon_neutral_accent_bg"], "file": "values-v31/colors.xml", "winner": "proyecto u otra lib"}
+    ! {"coord": "androidx.appcompat:appcompat:1.6.1", "dropped": ["styleable/SearchView"], "file": "values/values.xml", "winner": "proyecto u otra lib"}
+
+  LIMITACIONES Y AVISOS:
+    ! androidx.appcompat:appcompat:1.6.1: rango [1.6.1] colapsado a 1.6.1 (la version la fija el POM que la declara)
+    ! androidx.emoji2:emoji2-views-helper:1.2.0: rango [1.2.0] colapsado a 1.2.0 (la version la fija el POM que la declara)
+    ! androidx.lifecycle:lifecycle-runtime:2.5.1: rango [2.5.1] colapsado a 2.5.1 (la version la fija el POM que la declara)
+    ! androidx.lifecycle:lifecycle-runtime:2.6.2: rango [2.6.2] colapsado a 2.6.2 (la version la fija el POM que la declara)
+    ! androidx.activity:activity-ktx:1.5.1: rango [1.5.1] colapsado a 1.5.1 (la version la fija el POM que la declara)
+    ! androidx.fragment:fragment-ktx:1.3.6: rango [1.3.6] colapsado a 1.3.6 (la version la fija el POM que la declara)
+    ! androidx.lifecycle:lifecycle-viewmodel-savedstate:2.5.1: rango [2.5.1] colapsado a 2.5.1 (la version la fija el POM que la declara)
+    ! androidx.lifecycle:lifecycle-process:2.4.1: rango [2.4.1] colapsado a 2.4.1 (la version la fija el POM que la declara)
+    ! androidx.arch.core:core-runtime:2.1.0: rango [2.1.0] colapsado a 2.1.0 (la version la fija el POM que la declara)
+    ! androidx.arch.core:core-runtime:2.2.0: rango [2.2.0] colapsado a 2.2.0 (la version la fija el POM que la declara)
+    ! androidx.lifecycle:lifecycle-runtime-ktx:2.5.1: rango [2.5.1] colapsado a 2.5.1 (la version la fija el POM que la declara)
+    ! androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.1: rango [2.5.1] colapsado a 2.5.1 (la version la fija el POM que la declara)
+    ! androidx.savedstate:savedstate-ktx:1.2.0: rango [1.2.0] colapsado a 1.2.0 (la version la fija el POM que la declara)
+    ! androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.1: rango [2.6.1] colapsado a 2.6.1 (la version la fija el POM que la declara)
+    ! androidx.lifecycle:lifecycle-livedata-core:2.5.1: rango [2.5.1] colapsado a 2.5.1 (la version la fija el POM que la declara)
+    ! androidx.lifecycle:lifecycle-livedata-core:2.6.1: rango [2.6.1] colapsado a 2.6.1 (la version la fija el POM que la declara)
+    ! conflicto androidx.activity:activity-ktx: gana 1.5.1 (mas alta), se ignora 1.2.2 (profundidad 3)
+    ! conflicto androidx.activity:activity: gana 1.8.0 (mas alta), se ignora 1.2.4 (profundidad 3)
+    ! conflicto androidx.activity:activity: gana 1.8.0 (mas alta), se ignora 1.5.1 (profundidad 3)
+    ! conflicto androidx.activity:activity: gana 1.8.0 (mas alta), se sustituye 1.6.0 (profundidad 2)
+    ! conflicto androidx.annotation:annotation-experimental: gana 1.4.0 (mas alta), se ignora 1.0.0 (profundidad 2)
+    ! conflicto androidx.annotation:annotation-experimental: gana 1.4.0 (mas alta), se ignora 1.0.0 (profundidad 3)
+    ! conflicto androidx.annotation:annotation: gana la directa declarada 1.9.0, se ignora 1.0.0 (profundidad 2)
+    ! conflicto androidx.annotation:annotation: gana la directa declarada 1.9.0, se ignora 1.0.0 (profundidad 3)
+    ! conflicto androidx.annotation:annotation: gana la directa declarada 1.9.0, se ignora 1.0.0 (profundidad 4)
+    ! conflicto androidx.annotation:annotation: gana la directa declarada 1.9.0, se ignora 1.0.0 (profundidad 5)
+    ! conflicto androidx.annotation:annotation: gana la directa declarada 1.9.0, se ignora 1.1.0 (profundidad 2)
+    ! conflicto androidx.annotation:annotation: gana la directa declarada 1.9.0, se ignora 1.1.0 (profundidad 3)
+    ! conflicto androidx.annotation:annotation: gana la directa declarada 1.9.0, se ignora 1.1.0 (profundidad 4)
+    ! conflicto androidx.annotation:annotation: gana la directa declarada 1.9.0, se ignora 1.1.0 (profundidad 5)
+    ! conflicto androidx.annotation:annotation: gana la directa declarada 1.9.0, se ignora 1.2.0 (profundidad 2)
+    ! conflicto androidx.annotation:annotation: gana la directa declarada 1.9.0, se ignora 1.2.0 (profundidad 3)
+    ! conflicto androidx.annotation:annotation: gana la directa declarada 1.9.0, se ignora 1.2.0 (profundidad 4)
+    ! conflicto androidx.annotation:annotation: gana la directa declarada 1.9.0, se ignora 1.3.0 (profundidad 2)
+    ! conflicto androidx.annotation:annotation: gana la directa declarada 1.9.0, se ignora 1.6.0 (profundidad 2)
+    ! conflicto androidx.annotation:annotation: gana la directa declarada 1.9.0, se ignora 1.6.0 (profundidad 3)
+    ! conflicto androidx.appcompat:appcompat: gana la directa declarada 1.6.1, se ignora 1.1.0 (profundidad 2)
+    ! conflicto androidx.appcompat:appcompat: gana la directa declarada 1.6.1, se ignora 1.2.0 (profundidad 3)
+    ! conflicto androidx.arch.core:core-common: gana 2.2.0 (mas alta), se ignora 2.0.0 (profundidad 5)
+    ! conflicto androidx.arch.core:core-common: gana 2.2.0 (mas alta), se ignora 2.1.0 (profundidad 4)
+    ! conflicto androidx.arch.core:core-common: gana 2.2.0 (mas alta), se ignora 2.1.0 (profundidad 5)
+    ! conflicto androidx.arch.core:core-common: gana 2.2.0 (mas alta), se sustituye 2.1.0 (profundidad 3)
+    ! conflicto androidx.arch.core:core-runtime: gana 2.2.0 (mas alta), se ignora 2.0.0 (profundidad 5)
+    ! conflicto androidx.arch.core:core-runtime: gana 2.2.0 (mas alta), se ignora 2.1.0 (profundidad 4)
+    ! conflicto androidx.arch.core:core-runtime: gana 2.2.0 (mas alta), se ignora 2.1.0 (profundidad 5)
+    ! conflicto androidx.arch.core:core-runtime: gana 2.2.0 (mas alta), se sustituye 2.1.0 (profundidad 3)
+    ! conflicto androidx.collection:collection: gana 1.1.0 (mas alta), se ignora 1.0.0 (profundidad 3)
+    ! conflicto androidx.collection:collection: gana 1.1.0 (mas alta), se ignora 1.0.0 (profundidad 4)
+    ! conflicto androidx.collection:collection: gana 1.1.0 (mas alta), se sustituye 1.0.0 (profundidad 2)
+    ! conflicto androidx.concurrent:concurrent-futures: gana 1.1.0 (mas alta), se sustituye 1.0.0 (profundidad 2)
+    ! conflicto androidx.coordinatorlayout:coordinatorlayout: gana 1.1.0 (mas alta), se ignora 1.0.0 (profundidad 4)
+    ! conflicto androidx.core:core-ktx: gana 1.8.0 (mas alta), se ignora 1.1.0 (profundidad 3)
+    ! conflicto androidx.core:core-ktx: gana 1.8.0 (mas alta), se ignora 1.2.0 (profundidad 4)
+    ! conflicto androidx.core:core: gana la directa declarada 1.13.1, se ignora 1.0.0 (profundidad 2)
+    ! conflicto androidx.core:core: gana la directa declarada 1.13.1, se ignora 1.0.0 (profundidad 3)
+    ! conflicto androidx.core:core: gana la directa declarada 1.13.1, se ignora 1.0.0 (profundidad 4)
+    ! conflicto androidx.core:core: gana la directa declarada 1.13.1, se ignora 1.0.0 (profundidad 5)
+    ! conflicto androidx.core:core: gana la directa declarada 1.13.1, se ignora 1.1.0 (profundidad 3)
+    ! conflicto androidx.core:core: gana la directa declarada 1.13.1, se ignora 1.1.0 (profundidad 4)
+    ! conflicto androidx.core:core: gana la directa declarada 1.13.1, se ignora 1.13.0 (profundidad 3)
+    ! conflicto androidx.core:core: gana la directa declarada 1.13.1, se ignora 1.2.0 (profundidad 2)
+    ! conflicto androidx.core:core: gana la directa declarada 1.13.1, se ignora 1.2.0 (profundidad 3)
+    ! conflicto androidx.core:core: gana la directa declarada 1.13.1, se ignora 1.3.0 (profundidad 3)
+    ! conflicto androidx.core:core: gana la directa declarada 1.13.1, se ignora 1.3.1 (profundidad 3)
+    ! conflicto androidx.core:core: gana la directa declarada 1.13.1, se ignora 1.6.0 (profundidad 2)
+    ! conflicto androidx.core:core: gana la directa declarada 1.13.1, se ignora 1.6.0 (profundidad 3)
+    ! conflicto androidx.core:core: gana la directa declarada 1.13.1, se ignora 1.8.0 (profundidad 2)
+    ! conflicto androidx.core:core: gana la directa declarada 1.13.1, se ignora 1.8.0 (profundidad 3)
+    ! conflicto androidx.core:core: gana la directa declarada 1.13.1, se ignora 1.9.0 (profundidad 2)
+    ! conflicto androidx.customview:customview: gana 1.1.0 (mas alta), se ignora 1.0.0 (profundidad 2)
+    ! conflicto androidx.customview:customview: gana 1.1.0 (mas alta), se ignora 1.0.0 (profundidad 3)
+    ! conflicto androidx.customview:customview: gana 1.1.0 (mas alta), se ignora 1.0.0 (profundidad 4)
+    ! conflicto androidx.drawerlayout:drawerlayout: gana la directa declarada 1.2.0, se ignora 1.0.0 (profundidad 2)
+    ! conflicto androidx.drawerlayout:drawerlayout: gana la directa declarada 1.2.0, se ignora 1.0.0 (profundidad 4)
+    ! conflicto androidx.drawerlayout:drawerlayout: gana la directa declarada 1.2.0, se ignora 1.1.1 (profundidad 2)
+    ! conflicto androidx.fragment:fragment: gana 1.3.6 (mas alta), se ignora 1.1.0 (profundidad 3)
+    ! conflicto androidx.fragment:fragment: gana 1.3.6 (mas alta), se ignora 1.2.5 (profundidad 2)
+    ! conflicto androidx.lifecycle:lifecycle-common: gana 2.5.1 (mas alta), se ignora 2.4.0 (profundidad 3)
+    ! conflicto androidx.lifecycle:lifecycle-common: gana 2.6.2 (mas alta), se ignora 2.3.1 (profundidad 4)
+    ! conflicto androidx.lifecycle:lifecycle-common: gana 2.6.2 (mas alta), se ignora 2.5.1 (profundidad 5)
+    ! conflicto androidx.lifecycle:lifecycle-common: gana 2.6.2 (mas alta), se ignora 2.6.1 (profundidad 4)
+    ! conflicto androidx.lifecycle:lifecycle-common: gana 2.6.2 (mas alta), se ignora 2.6.1 (profundidad 5)
+    ! conflicto androidx.lifecycle:lifecycle-common: gana 2.6.2 (mas alta), se sustituye 2.5.1 (profundidad 3)
+    ! conflicto androidx.lifecycle:lifecycle-livedata-core: gana 2.5.1 (mas alta), se ignora 2.3.1 (profundidad 4)
+    ! conflicto androidx.lifecycle:lifecycle-livedata-core: gana 2.5.1 (mas alta), se sustituye 2.3.1 (profundidad 3)
+    ! conflicto androidx.lifecycle:lifecycle-livedata-core: gana 2.6.1 (mas alta), se ignora 2.0.0 (profundidad 5)
+    ! conflicto androidx.lifecycle:lifecycle-livedata-core: gana 2.6.1 (mas alta), se sustituye 2.5.1 (profundidad 4)
+    ! conflicto androidx.lifecycle:lifecycle-runtime: gana 2.6.2 (mas alta), se ignora 2.0.0 (profundidad 2)
+    ! conflicto androidx.lifecycle:lifecycle-runtime: gana 2.6.2 (mas alta), se ignora 2.4.1 (profundidad 4)
+    ! conflicto androidx.lifecycle:lifecycle-runtime: gana 2.6.2 (mas alta), se ignora 2.5.1 (profundidad 3)
+    ! conflicto androidx.lifecycle:lifecycle-runtime: gana 2.6.2 (mas alta), se ignora 2.5.1 (profundidad 4)
+    ! conflicto androidx.lifecycle:lifecycle-runtime: gana 2.6.2 (mas alta), se ignora 2.6.1 (profundidad 3)
+    ! conflicto androidx.lifecycle:lifecycle-runtime: gana 2.6.2 (mas alta), se sustituye 2.5.1 (profundidad 2)
+    ! conflicto androidx.lifecycle:lifecycle-viewmodel-ktx: gana 2.5.1 (mas alta), se ignora 2.3.1 (profundidad 3)
+    ! conflicto androidx.lifecycle:lifecycle-viewmodel-savedstate: gana 2.5.1 (mas alta), se ignora 2.3.1 (profundidad 3)
+    ! conflicto androidx.lifecycle:lifecycle-viewmodel-savedstate: gana 2.6.1 (mas alta), se sustituye 2.5.1 (profundidad 3)
+    ! conflicto androidx.lifecycle:lifecycle-viewmodel: gana 2.5.1 (mas alta), se ignora 2.3.1 (profundidad 3)
+    ! conflicto androidx.lifecycle:lifecycle-viewmodel: gana 2.6.1 (mas alta), se ignora 2.0.0 (profundidad 4)
+    ! conflicto androidx.lifecycle:lifecycle-viewmodel: gana 2.6.1 (mas alta), se ignora 2.5.1 (profundidad 4)
+    ! conflicto androidx.lifecycle:lifecycle-viewmodel: gana 2.6.1 (mas alta), se sustituye 2.5.1 (profundidad 2)
+    ! conflicto androidx.recyclerview:recyclerview: gana 1.1.0 (mas alta), se sustituye 1.0.0 (profundidad 2)
+    ! conflicto androidx.savedstate:savedstate-ktx: gana 1.2.0 (mas alta), se ignora 1.1.0 (profundidad 3)
+    ! conflicto androidx.savedstate:savedstate: gana 1.2.0 (mas alta), se ignora 1.1.0 (profundidad 3)
+    ! conflicto androidx.savedstate:savedstate: gana 1.2.1 (mas alta), se ignora 1.2.0 (profundidad 4)
+    ! conflicto androidx.savedstate:savedstate: gana 1.2.1 (mas alta), se sustituye 1.2.0 (profundidad 2)
+    ! conflicto androidx.slidingpanelayout:slidingpanelayout: gana 1.2.0 (mas alta), se ignora 1.0.0 (profundidad 4)
+    ! conflicto androidx.startup:startup-runtime: gana 1.1.1 (mas alta), se sustituye 1.0.0 (profundidad 3)
+    ! conflicto androidx.transition:transition: gana 1.5.0 (mas alta), se ignora 1.4.1 (profundidad 3)
+    ! conflicto androidx.window:window: gana la directa declarada 1.1.0, se ignora 1.0.0 (profundidad 3)
+    ! conflicto com.google.errorprone:error_prone_annotations: gana 2.15.0 (mas alta), se ignora 2.1.3 (profundidad 2)
+    ! conflicto com.google.guava:listenablefuture: gana la directa declarada 9999.0-empty-to-avoid-conflict-with-guava, se ignora 1.0 (profundidad 3)
+    ! conflicto com.google.guava:listenablefuture: gana la directa declarada 9999.0-empty-to-avoid-conflict-with-guava, se ignora 1.0 (profundidad 4)
+    ! conflicto com.google.guava:listenablefuture: gana la directa declarada 9999.0-empty-to-avoid-conflict-with-guava, se ignora 1.0 (profundidad 5)
+    ! conflicto org.jetbrains.kotlin:kotlin-stdlib-common: gana 1.8.22 (mas alta), se ignora 1.6.21 (profundidad 4)
+    ! conflicto org.jetbrains.kotlin:kotlin-stdlib-common: gana 1.8.22 (mas alta), se sustituye 1.7.10 (profundidad 3)
+    ! conflicto org.jetbrains.kotlin:kotlin-stdlib-jdk8: gana la directa declarada 1.8.22, se ignora 1.6.21 (profundidad 3)
+    ! conflicto org.jetbrains.kotlin:kotlin-stdlib-jdk8: gana la directa declarada 1.8.22, se ignora 1.6.21 (profundidad 4)
+    ! conflicto org.jetbrains.kotlin:kotlin-stdlib: gana 1.8.22 (mas alta), se ignora 1.3.20 (profundidad 4)
+    ! conflicto org.jetbrains.kotlin:kotlin-stdlib: gana 1.8.22 (mas alta), se ignora 1.4.20 (profundidad 3)
+    ! conflicto org.jetbrains.kotlin:kotlin-stdlib: gana 1.8.22 (mas alta), se ignora 1.4.20 (profundidad 4)
+    ! conflicto org.jetbrains.kotlin:kotlin-stdlib: gana 1.8.22 (mas alta), se ignora 1.6.20 (profundidad 3)
+    ! conflicto org.jetbrains.kotlin:kotlin-stdlib: gana 1.8.22 (mas alta), se ignora 1.6.20 (profundidad 4)
+    ! conflicto org.jetbrains.kotlin:kotlin-stdlib: gana 1.8.22 (mas alta), se ignora 1.6.21 (profundidad 3)
+    ! conflicto org.jetbrains.kotlin:kotlin-stdlib: gana 1.8.22 (mas alta), se ignora 1.6.21 (profundidad 4)
+    ! conflicto org.jetbrains.kotlin:kotlin-stdlib: gana 1.8.22 (mas alta), se ignora 1.7.10 (profundidad 3)
+    ! conflicto org.jetbrains.kotlin:kotlin-stdlib: gana 1.8.22 (mas alta), se ignora 1.8.10 (profundidad 3)
+    ! conflicto org.jetbrains.kotlin:kotlin-stdlib: gana 1.8.22 (mas alta), se ignora 1.8.10 (profundidad 4)
+    ! conflicto org.jetbrains.kotlin:kotlin-stdlib: gana 1.8.22 (mas alta), se ignora 1.8.10 (profundidad 5)
+    ! conflicto org.jetbrains.kotlin:kotlin-stdlib: gana 1.8.22 (mas alta), se ignora 1.8.20 (profundidad 2)
+    ! conflicto org.jetbrains.kotlin:kotlin-stdlib: gana 1.8.22 (mas alta), se ignora 1.8.20 (profundidad 3)
+    ! conflicto org.jetbrains.kotlin:kotlin-stdlib: gana 1.8.22 (mas alta), se sustituye 1.7.10 (profundidad 2)
+    ! conflicto org.jetbrains.kotlinx:kotlinx-coroutines-android: gana 1.6.4 (mas alta), se ignora 1.6.1 (profundidad 4)
+    ! com.google.guava:guava:24.1-jre: usa java.time; con minSdk<26 hace falta core library desugaring, que apkc no pasa a d8
+    ! androidx.emoji2:emoji2:1.2.0: usa java.util.stream; con minSdk<26 hace falta core library desugaring, que apkc no pasa a d8
+    ! io.noties.markwon:recycler:4.6.2: R de libreria sin 14 simbolos que no estan en los recursos fusionados (ej. int bool/abc_allow_stacked_button_bar)
+    ! io.noties.markwon:linkify:4.6.2: R de libreria sin 14 simbolos que no estan en los recursos fusionados (ej. int bool/abc_allow_stacked_button_bar)
+    ! io.noties.markwon:ext-strikethrough:4.6.2: R de libreria sin 14 simbolos que no estan en los recursos fusionados (ej. int bool/abc_allow_stacked_button_bar)
+    ! io.noties.markwon:core:4.6.2: R de libreria sin 14 simbolos que no estan en los recursos fusionados (ej. int bool/abc_allow_stacked_button_bar)
+    ! com.google.android.material:material:1.12.0: R de libreria sin 13 simbolos que no estan en los recursos fusionados (ej. int bool/abc_allow_stacked_button_bar)
+    ! androidx.constraintlayout:constraintlayout:2.0.1: R de libreria sin 13 simbolos que no estan en los recursos fusionados (ej. int bool/abc_allow_stacked_button_bar)
+
+  ARISTAS EXCLUIDAS POR SCOPE/OPTIONAL: 7 (detalle en deps.lock.json)
+HEAD is now at e634d8f Release: v0.119.0-beta.3
+HEAD is now at 677945930 release: v1.3.0
+[ndk:bootstrap] [arm64-v8a] Compile        : termux-bootstrap <= termux-bootstrap-zip.S
+[arm64-v8a] Compile        : termux-bootstrap <= termux-bootstrap.c
+[arm64-v8a] SharedLibrary  : libtermux-bootstrap.so
+[arm64-v8a] Install        : libtermux-bootstrap.so => /home/leonisauro/Develop/Android/termux-apkc-integration/.termux-apkc/native-libs/bootstrap/arm64-v8a/libtermux-bootstrap.so
+[armeabi-v7a] Compile thumb  : termux-bootstrap <= termux-bootstrap-zip.S
+[armeabi-v7a] Compile thumb  : termux-bootstrap <= termux-bootstrap.c
+[armeabi-v7a] SharedLibrary  : libtermux-bootstrap.so
+[armeabi-v7a] Install        : libtermux-bootstrap.so => /home/leonisauro/Develop/Android/termux-apkc-integration/.termux-apkc/native-libs/bootstrap/armeabi-v7a/libtermux-bootstrap.so
+[x86_64] Compile        : termux-bootstrap <= termux-bootstrap-zip.S
+[x86_64] Compile        : termux-bootstrap <= termux-bootstrap.c
+[x86_64] SharedLibrary  : libtermux-bootstrap.so
+[x86_64] Install        : libtermux-bootstrap.so => /home/leonisauro/Develop/Android/termux-apkc-integration/.termux-apkc/native-libs/bootstrap/x86_64/libtermux-bootstrap.so
+[x86] Compile        : termux-bootstrap <= termux-bootstrap-zip.S
+[x86] Compile        : termux-bootstrap <= termux-bootstrap.c
+[x86] SharedLibrary  : libtermux-bootstrap.so
+[x86] Install        : libtermux-bootstrap.so => /home/leonisauro/Develop/Android/termux-apkc-integration/.termux-apkc/native-libs/bootstrap/x86/libtermux-bootstrap.so
+[ndk:terminal-emulator] [arm64-v8a] Compile        : termux <= termux.c
+[arm64-v8a] SharedLibrary  : libtermux.so
+[arm64-v8a] Install        : libtermux.so => /home/leonisauro/Develop/Android/termux-apkc-integration/.termux-apkc/native-libs/terminal-emulator/arm64-v8a/libtermux.so
+[armeabi-v7a] Compile thumb  : termux <= termux.c
+[armeabi-v7a] SharedLibrary  : libtermux.so
+[armeabi-v7a] Install        : libtermux.so => /home/leonisauro/Develop/Android/termux-apkc-integration/.termux-apkc/native-libs/terminal-emulator/armeabi-v7a/libtermux.so
+[x86_64] Compile        : termux <= termux.c
+[x86_64] SharedLibrary  : libtermux.so
+[x86_64] Install        : libtermux.so => /home/leonisauro/Develop/Android/termux-apkc-integration/.termux-apkc/native-libs/terminal-emulator/x86_64/libtermux.so
+[x86] Compile        : termux <= termux.c
+[x86] SharedLibrary  : libtermux.so
+[x86] Install        : libtermux.so => /home/leonisauro/Develop/Android/termux-apkc-integration/.termux-apkc/native-libs/terminal-emulator/x86/libtermux.so
+[ndk:termux-shared] [arm64-v8a] Compile++      : local-socket <= local-socket.cpp
+[arm64-v8a] SharedLibrary  : liblocal-socket.so
+[arm64-v8a] Install        : liblocal-socket.so => /home/leonisauro/Develop/Android/termux-apkc-integration/.termux-apkc/native-libs/termux-shared/arm64-v8a/liblocal-socket.so
+[armeabi-v7a] Compile++ thumb: local-socket <= local-socket.cpp
+[armeabi-v7a] SharedLibrary  : liblocal-socket.so
+[armeabi-v7a] Install        : liblocal-socket.so => /home/leonisauro/Develop/Android/termux-apkc-integration/.termux-apkc/native-libs/termux-shared/armeabi-v7a/liblocal-socket.so
+[x86_64] Compile++      : local-socket <= local-socket.cpp
+[x86_64] SharedLibrary  : liblocal-socket.so
+[x86_64] Install        : liblocal-socket.so => /home/leonisauro/Develop/Android/termux-apkc-integration/.termux-apkc/native-libs/termux-shared/x86_64/liblocal-socket.so
+[x86] Compile++      : local-socket <= local-socket.cpp
+[x86] SharedLibrary  : liblocal-socket.so
+[x86] Install        : liblocal-socket.so => /home/leonisauro/Develop/Android/termux-apkc-integration/.termux-apkc/native-libs/termux-shared/x86/liblocal-socket.so
+Native libraries staged and verified under lib/<abi>/
+[34m[build] compiling resources [0m
+[35m[timing] aapt2 compile 720ms [0m
+[34m[build] bundling resources [0m
+[35m[timing] aapt2 link 1.125s [0m
+[34m[build] dexing dependencies [0m
+[34m[build] dexing dependencies [0m
+[34m[build] dexing dependencies [0m
+[34m[build] dexing dependencies [0m
+[35m[Incremental] javac recompiles 262 java files [0m
+[34m[build] compiling java files [0m
+[35m[timing] d8 bucket deps-906b01d2680489942e4dbccf4a0b55fd39f99f65 26.501s [0m
+[34m[build] dexing dependencies [0m
+[35m[timing] d8 bucket deps-297ad7f9efb51175c3dc22bca7a18a38ca86b929 43.888s [0m
+[34m[build] dexing dependencies [0m
+[33m[javac] Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+ [0m
+[35m[timing] javac 1m19.798s [0m
+[35m[timing] d8 bucket deps-3dd9a992c0cafcb983a07b38f3e0828b2ea88f15 1m32.222s [0m
+[35m[timing] d8 bucket deps-56fa1638869995fddb630df7d58f7de1fd4894c3 1m34.701s [0m
+[35m[timing] d8 bucket deps-64c56f474dfee6803d9cadd6d9bc3d37ee4d3df5 1m37.283s [0m
+[35m[timing] d8 bucket deps-bb66bfd619ff853c16eb5c2d67fb5883d7041f74 27.64s [0m
+[35m[build] dexed 87 jars in 6 buckets, 4 of them at a time [0m
+[35m[timing] d8 deps 1m38.042s [0m
+[34m[build] bundling classes [0m
+[35m[timing] d8 app 11.335s [0m
+[34m[build] packaging and signing inside apkc [0m
+[34m[build] bundling native libs [0m
+[35m[sign] keystore /home/leonisauro/Develop/Android/termux-apkc-integration/.termux-apkc/termux-app/app/testkey_untrusted.jks alias alias certificate APK Signer valid to 2049-10-25 mac algorithm SHA-1 store digest [0m
+[35m[timing] package and sign go 1.821s [0m
+[35m[timing] total 1m53.113s [0m
+[apkc] finished in 1m53.113526875s [0m

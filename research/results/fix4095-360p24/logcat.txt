@@ -1,0 +1,1212 @@
+--------- beginning of system
+12-03 02:38:23.524  1225  1592 W AccessibilityWindowsPopulator: Windows change within in 2 frames continuously over 500 ms and notify windows changed immediately
+12-03 02:38:23.530  1225  1593 I WindowManager: Reparenting to original parent: Surface(name=WindowToken{1f0e283 type=2005 android.os.Binder@b1a4532})/@0x974c2cf, destroy=true, surface=Surface(name=4d1cc39 Toast)/@0xff3872e
+--------- beginning of main
+12-03 02:38:23.548  1106  1106 D SurfaceFlinger: Display 4630947232161729153 HWC layers:
+12-03 02:38:23.548  1106  1106 D SurfaceFlinger:      DEVICE | 0xb4000074994178c0 | 0102 | RGBA_8888    |    0.0    0.0 1080.0 2400.0 |    0    0 1080 2400 | com.termux/com.termux.app.TermuxActivity$_19527#57492
+12-03 02:38:23.548  1106  1106 D SurfaceFlinger:      DEVICE | 0xb40000747f7eeec0 | 0100 | RGBA_8888    |    0.0    0.0 1080.0 2312.0 |    0   88 1080 2400 | InputMethod$_4645#57501
+12-03 02:38:23.548  1106  1106 D SurfaceFlinger:      DEVICE | 0xb40000747f7f0ba0 | 0100 | RGBA_8888    |    0.0    0.0 1080.0   88.0 |    0    0 1080   88 | StatusBar$_2496#93
+12-03 02:38:23.548  1106  1106 D SurfaceFlinger:      DEVICE | 0xb40000747f7f0b30 | 0100 | RGBA_8888    |    0.0    0.0   67.0  342.0 | 1013  418 1080  760 | com.samsung.android.app.cocktailbars[...]rvice.CocktailBarService$_5038#57476
+12-03 02:38:23.548  1106  1106 D SurfaceFlinger:      DEVICE | 0xb40000747f7ef400 | 0100 | RGBA_8888    |    0.0    0.0 1080.0  144.0 |    0 2256 1080 2400 | NavigationBar0$_2496#88
+12-03 02:38:23.548  1106  1106 D SurfaceFlinger:      DEVICE | 0xb400007499417540 | 0140 | RGBA_8888    |    0.0    0.0 1080.0  112.0 |    0    0 1080  112 | ScreenDecorOverlay$_2496#98
+12-03 02:38:23.548  1106  1106 D SurfaceFlinger:      DEVICE | 0xb400007499417070 | 0140 | RGBA_8888    |    0.0    0.0 1080.0  112.0 |    0 2288 1080 
+12-03 02:38:23.548  1106  1106 D SurfaceFlinger: 2400 | ScreenDecorOverlayBottom$_2496#99
+12-03 02:38:23.548  1106  1106 D SurfaceFlinger: 
+12-03 02:38:23.548  1225  1593 I WindowManager: Destroying surface Surface(name=Toast$_19527)/@0xd36bc89 called by com.android.server.wm.WindowStateAnimator.destroySurface:947 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:537 com.android.server.wm.WindowState.removeImmediately:2975 com.android.server.wm.WindowState.handleCompleteDeferredRemoval:6033 com.android.server.wm.WindowContainer.handleCompleteDeferredRemoval:1377 com.android.server.wm.WindowContainer.handleCompleteDeferredRemoval:1377 com.android.server.wm.WindowContainer.handleCompleteDeferredRemoval:1377 com.android.server.wm.WindowContainer.handleCompleteDeferredRemoval:1377 
+12-03 02:38:23.552  1225  1593 D PowerManagerService: [api] release WakeLock SCREEN_BRIGHT_WAKE_LOCK        'WindowManager' ON_AFTER_RELEASE ACQ=-2s478ms (uid=1000 pid=1225 ws=WorkSource{10774} displayId=-1 lock=704680f)
+12-03 02:38:23.552  1225  1593 D EdgeLightingManager: hideForWakeLock packageName=android
+12-03 02:38:23.552  1225  1593 D EdgeLightingManager: hideForWakeLock is no more used
+12-03 02:38:23.552  1225  1593 D PowerManagerService: [api] applyWakeLockFlagsOnReleaseLocked : userActivityNoUpdateLocked is called : SCREEN_BRIGHT_WAKE_LOCK        'WindowManager' ON_AFTER_RELEASE DISABLED (uid=1000 pid=1225 ws=WorkSource{10774} displayId=-1 lock=704680f)
+12-03 02:38:23.561  1106  1106 I Layer   : id=57497 removedFromDrawingState 4d1cc39 Toast#57497 (142)
+12-03 02:38:23.561  1106  1106 I Layer   : id=57499 removedFromDrawingState Toast$_19527#57499 (142)
+12-03 02:38:23.561  1106  1106 I Layer   : id=57502 removedFromDrawingState Surface(name=4d1cc39 Toast)/@0xff3872e - animation-leash of window_animation#57502 (142)
+12-03 02:38:23.561  1106  1106 I Layer   : Layer [Toast$_19527#57499] hidden!! flag(1)
+12-03 02:38:23.561  1106  1106 I Layer   : id=57499 removedFromDrawingState Toast$_19527#57499 (142)
+12-03 02:38:23.561  1106  1106 I Layer   : id=57496 removedFromDrawingState WindowToken{1f0e283 type=2005 android.os.Binder@b1a4532}#57496 (142)
+12-03 02:38:23.561  1106  1106 I SurfaceFlinger: id=57497 Removed 4d1cc39 Toast#57497 (142)
+12-03 02:38:23.561  1106  1106 I SurfaceFlinger: id=57502 Removed Surface(name=4d1cc39 Toast)/@0xff3872e - animation-leash of window_animation#57502 (142)
+12-03 02:38:23.561  1106  1106 I SurfaceFlinger: id=57499 Removed Toast$_19527#57499 (142)
+12-03 02:38:23.561  1106  1106 I SurfaceFlinger: id=57496 Removed WindowToken{1f0e283 type=2005 android.os.Binder@b1a4532}#57496 (142)
+12-03 02:38:23.562  1106  1106 I Layer   : id=57496 Destroyed WindowToken{1f0e283 type=2005 android.os.Binder@b1a4532}#57496
+12-03 02:38:23.562  1106  1106 I Layer   : id=57502 Destroyed Surface(name=4d1cc39 Toast)/@0xff3872e - animation-leash of window_animation#57502
+12-03 02:38:23.562  1106  1106 I Layer   : id=57497 Destroyed 4d1cc39 Toast#57497
+12-03 02:38:23.562  1106  1106 I Layer   : id=57499 Destroyed Toast$_19527#57499
+12-03 02:38:23.579  1225  3412 D InputDispatcher: Inject key (19601/2000): action=0, f=0x0, d=-1, time=93089124466883
+12-03 02:38:23.579  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:23.579  1225  2242 D PowerManagerService: [api] userActivityFromNative :  (event: 1 flags: 0 displayId: 0) eventTime = 93089124
+12-03 02:38:23.580  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:23.586 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: setInTouchMode(false), android.view.ViewRootImpl.checkForLeavingTouchModeAndConsume:9383 android.view.ViewRootImpl.-$$Nest$mcheckForLeavingTouchModeAndConsume:0 android.view.ViewRootImpl$EarlyPostImeInputStage.processKeyEvent:7707 android.view.ViewRootImpl$EarlyPostImeInputStage.onProcess:7691 android.view.ViewRootImpl$InputStage.deliver:7213 android.view.ViewRootImpl$InputStage.onDeliverToNext:7270 android.view.ViewRootImpl$InputStage.forward:7236 android.view.ViewRootImpl$AsyncInputStage.forward:7467 android.view.ViewRootImpl$ImeInputStage.onFinishedInputEvent:7676 android.view.inputmethod.InputMethodManager$PendingEvent.run:3897 
+12-03 02:38:23.586 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:23.587  1225  2236 D InputDispatcher: Touch mode switch rejected, caller (pid=0, uid=10774) doesn't own the focused window nor none of the previously interacted window
+12-03 02:38:23.589  1225  3412 D InputDispatcher: Inject key (19601/2000): action=1, f=0x0, d=-1, time=93089124466883
+12-03 02:38:23.589  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:23.589  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:23.590 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:23.590  1225  3412 D InputDispatcher: Inject key (19601/2000): action=0, f=0x0, d=-1, time=93089124466883
+12-03 02:38:23.591  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:23.591  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:23.592 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:23.592  1225  3412 D InputDispatcher: Inject key (19601/2000): action=1, f=0x0, d=-1, time=93089124466883
+12-03 02:38:23.592  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:23.593  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:23.594 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:23.594  1225  3412 D InputDispatcher: Inject key (19601/2000): action=0, f=0x0, d=-1, time=93089124466883
+12-03 02:38:23.595  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:23.595  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:23.597 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:23.597  1225  3412 D InputDispatcher: Inject key (19601/2000): action=1, f=0x0, d=-1, time=93089124466883
+12-03 02:38:23.597  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:23.598  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:23.598 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:23.599  1225  3412 D InputDispatcher: Inject key (19601/2000): action=0, f=0x0, d=-1, time=93089124466883
+12-03 02:38:23.599  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:23.599  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:23.600 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:23.600  1225  3412 D InputDispatcher: Inject key (19601/2000): action=1, f=0x0, d=-1, time=93089124466883
+12-03 02:38:23.600  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:23.601  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:23.601 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:23.653  1225  3412 D InputDispatcher: Inject key (19610/2000): action=0, f=0x0, d=-1, time=93089199000000
+12-03 02:38:23.653  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:23.654  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:23.655 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:23.655  1225  3412 D InputDispatcher: Inject key (19610/2000): action=1, f=0x0, d=-1, time=93089199000000
+12-03 02:38:23.656  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:23.656  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:23.656 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:23.766  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.03088493]
+12-03 02:38:23.767  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.15232864]
+12-03 02:38:23.767  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.90073115]
+12-03 02:38:23.767  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 1.08349 msecs
+12-03 02:38:23.769  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 2.01875 msecs
+12-03 02:38:23.772  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 2.402969 msecs
+12-03 02:38:23.846  1029 31091 I sensors-hal: handle_sns_std_sensor_event:276, [SSC_LIGHT] P: 0(0),m:0,a:0,b:0,c:0,d:0,ag:0,dg:60,it:1824,br:17
+12-03 02:38:23.961  1225  2459 I Pageboost: Launcher App Execution
+12-03 02:38:24.074 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:38:24.076 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:38:24.230   696   696 D io_stats: !@ 179,0 r 19241 883198 w 397 56553 d 0 0 f 0 0 iot 48008 0 th 0 0 0 pt 0 inp 0 0 93089.776
+12-03 02:38:24.231   696   696 D io_stats: !@   8,0 r 52156449 880681600 w 7201201 93105072 d 4204000 77419960 f 0 0 iot 7069936 0 th 0 0 0 pt 0 inp 0 0 93089.776
+12-03 02:38:24.274  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.04336829]
+12-03 02:38:24.275  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.14726327]
+12-03 02:38:24.275  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.7966441]
+12-03 02:38:24.275  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 1.573854 msecs
+12-03 02:38:24.278  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 2.97651 msecs
+12-03 02:38:24.281  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 2.10526 msecs
+12-03 02:38:24.407  1032 19526 I HYPER-HAL: [ResourceManager.cpp]removeResource(): [CPUMaxFreq] RemoveResource Request ID : 11628267
+12-03 02:38:24.407  1032 19526 I HYPER-HAL: [RequestManager.cpp]releaseLocked(): Released ID : 11628267
+12-03 02:38:24.727  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.728  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.728  1225  2242 D PowerManagerService: [api] userActivityFromNative :  (event: 1 flags: 0 displayId: 0) eventTime = 93090272
+12-03 02:38:24.729  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.731 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.732  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.732  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.733  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.733 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.734  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.734  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.735  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.735 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.736  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.736  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.736  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.737 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.737  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.737  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.737  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.738 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.738  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.738  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.739  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.739 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.739  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.739  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.740  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.740 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.741  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.741  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.741  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.741 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.742  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.742  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.742  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.742 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.743  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.743  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.743  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.744 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.744  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.744  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.744  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.745 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.745  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.745  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.746  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.753 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.753  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.754  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.754  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.754 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.755  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.755  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.756  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.756 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.756  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.756  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.757  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.757 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.758  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.758  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.758  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.759 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.759  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.759  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.759  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.760 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.760  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.760  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.761  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.761 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.761  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.761  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.762  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.762 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.763  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.763  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.764  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.764 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.764  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.765  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.765  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.766 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.766  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.766  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.767  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.768 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.769  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.769  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.770  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.770 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.771  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.771  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.771  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.772 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.772  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.772  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.773  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.773 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.774  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.774  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.774  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.775 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.775  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.775  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.775  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x41, d=0, 'b33b8c2'
+12-03 02:38:24.776 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.777  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.781  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.035336226]
+12-03 02:38:24.781  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.109400935]
+12-03 02:38:24.781  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.8239868]
+12-03 02:38:24.781  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 0.883125 msecs
+12-03 02:38:24.783  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 1.957083 msecs
+12-03 02:38:24.785  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 1.476563 msecs
+12-03 02:38:24.791  1225  3412 D SingleKeyGesture: reset counter=0 mActiveRule=null Callers(5)=com.android.server.policy.SingleKeyGestureDetector.interceptKeyDown:453 com.android.server.policy.SingleKeyGestureDetector.interceptKey:399 com.android.server.policy.PhoneWindowManager.handleKeyGesture:5034 com.android.server.policy.PhoneWindowManager.interceptKeyBeforeQueueing:4564 com.android.server.wm.InputManagerCallback.interceptKeyBeforeQueueing:156 
+12-03 02:38:24.791  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.792  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x41, d=0, 'b33b8c2'
+12-03 02:38:24.793 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.793  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.794  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.794  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x41, d=0, 'b33b8c2'
+12-03 02:38:24.795 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.795  1106  1181 I VSyncReactor: Current= 60, TransitioningTo= 0, hwcPeriod= 60, Distance= 0
+12-03 02:38:24.795  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.796  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.796  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.799 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.799  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.800  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.800  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.801 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.801  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.802  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.802  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.803 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.803  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.803  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.803  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.804 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.805  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.805  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.806  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.806 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.807  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.807  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.807  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.807 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.808  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.808  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.809  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.809 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.809  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.810  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.810  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.811 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.811  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.811  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.812  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.812 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.812  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.813  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.813  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.815 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.816  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.816  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.817  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.817 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.818  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.818  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.818  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.819 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.819  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.820  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.820  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.820 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.821  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.821  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.821  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.821 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.822  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.822  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.822  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.823 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.823  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.823  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.823  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.824 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.824  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.824  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.825  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.825 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.825  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.825  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.826  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.826 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.827  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.827  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.827  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.827 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.827  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.828  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.828  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.828 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.829  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.829  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.829  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.832 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.832  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.832  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.833  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.833 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.834  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.834  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.835  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.835 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.835  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.835  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.836  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.836 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.836  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.837  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.837  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.837 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.837  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.838  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.838  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.838 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.839  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.839  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.839  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.839 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.840  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.840  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.840  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.840 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.841  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.841  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.841  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.842 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.842  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.843  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.843  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.843 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.843  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.844  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.844  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.845 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.845  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.845  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.845  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.845 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.846  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.846  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.846  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.849 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.851  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.851  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.851  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.854 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.855  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.855  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.855  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.856 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.856  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.856  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.857  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.857 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.857  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.858  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.858  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.858 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.858  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.859  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.859  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.859 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.859  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.860  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.860  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.860 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.860  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.860  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.861  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.861 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.861  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.861  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.862  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.862 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.862  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.862  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.863  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.864 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.866  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.867  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.867  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.867 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.868  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.868  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.868  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.868 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.869  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.869  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.870  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.870 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.870  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.870  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.871  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.871 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.871  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.871  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.872  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.872 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.872  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.872  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.873  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.873 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.873  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.873  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.874  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.874 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.874  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.874  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.874  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.875 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.875  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.875  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.875  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.876 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.876  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.876  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.876  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.877 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.877  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.877  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.877  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.878 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.878  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.878  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.878  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.879 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.879  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.879  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.880  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.883 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.885  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.885  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.885  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.886 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.886  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.886  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.887  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.887 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.887  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.888  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.888  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.888 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.889  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.889  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.889  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.890 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.890  1225  3412 D InputDispatcher: Inject key (19618/2000): action=0, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.890  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.890  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.891 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.891  1225  3412 D InputDispatcher: Inject key (19618/2000): action=1, f=0x0, d=-1, time=93090272649018
+12-03 02:38:24.891  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.892  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.892 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.949  1225  3412 D InputDispatcher: Inject key (19623/2000): action=0, f=0x0, d=-1, time=93090495000000
+12-03 02:38:24.950  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.950  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x0 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.952 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 0
+12-03 02:38:24.954  1225  3412 D InputDispatcher: Inject key (19623/2000): action=1, f=0x0, d=-1, time=93090495000000
+12-03 02:38:24.954  1225  3412 D WindowManager: interceptKeyTq interceptKeyResult=1
+12-03 02:38:24.955  1225  2242 I InputDispatcher: Delivering key to (19527): action: 0x1 (0), f=0x0, m=0x0, d=0, 'b33b8c2'
+12-03 02:38:24.956 19527 19527 I ViewRootImpl@7cc922[TermuxActivity]: ViewPostIme key 1
+12-03 02:38:24.972  1225  3412 D CompatibilityChangeReporter: Compat change id reported: 149924527; UID 10774; state: ENABLED
+12-03 02:38:24.973  1225  3412 D CompatibilityChangeReporter: Compat change id reported: 132649864; UID 10774; state: DISABLED
+12-03 02:38:25.023  1225  1592 W WindowManager: Unable to start animation, surface is null or no children.
+12-03 02:38:25.078 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:38:25.079 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:38:25.238  1225  2346 I SemWifiServiceDetector: Traff. tracking stopped
+12-03 02:38:25.339  1029 31120 I sensors-hal: handle_sns_client_event:252, auto_rotation_debug_2 mode,255, type,1,0 acc,0.761,0.079,9.639, ar,0, ver,10
+12-03 02:38:25.600 19660 19661 E pulseaudio: [null-sink] util.c: Failed to connect to system bus: Failed to connect to socket /data/data/com.termux/files/usr/var/run/dbus/system_bus_socket: No such file or directory
+12-03 02:38:25.600 19660 19661 E pulseaudio: [null-sink] util.c: Failed to connect to system bus: Failed to connect to socket /data/data/com.termux/files/usr/var/run/dbus/system_bus_socket: No such file or directory
+12-03 02:38:25.600 19660 19661 E pulseaudio: [null-sink] util.c: Failed to connect to system bus: Failed to connect to socket /data/data/com.termux/files/usr/var/run/dbus/system_bus_socket: No such file or directory
+12-03 02:38:25.600 19660 19661 E pulseaudio: [null-sink] util.c: Failed to connect to system bus: Failed to connect to socket /data/data/com.termux/files/usr/var/run/dbus/system_bus_socket: No such file or directory
+12-03 02:38:25.600 19660 19661 E pulseaudio: [null-sink] util.c: Failed to connect to system bus: Failed to connect to socket /data/data/com.termux/files/usr/var/run/dbus/system_bus_socket: No such file or directory
+12-03 02:38:25.603 19660 19660 E pulseaudio: [pulseaudio] module-console-kit.c: Unable to contact D-Bus system bus: org.freedesktop.DBus.Error.FileNotFound: Failed to connect to socket /data/data/com.termux/files/usr/var/run/dbus/system_bus_socket: No such file or directory
+12-03 02:38:25.603 19660 19660 E pulseaudio: [pulseaudio] module.c: Failed to load module "module-console-kit" (argument: ""): initialization failed.
+12-03 02:38:25.608 19660 19660 W pulseaudio: [pulseaudio] cli-command.c: stat('/data/data/com.termux/files/usr/etc/pulse/default.pa.d'): Unknown error 2
+12-03 02:38:25.883 19660 19660 D pulseaudio: PlayerBase::PlayerBase()
+12-03 02:38:25.889 19660 19660 D pulseaudio: TrackPlayerBase::TrackPlayerBase()
+12-03 02:38:25.889 19660 19660 I libOpenSLES: Emulating old channel mask behavior (ignoring positional mask 0x3, using default mask 0x3 based on channel count of 2)
+12-03 02:38:25.901  1093  1884 I SoundAlive_SRC384 arch64: ~SoundAlive_SRC384(): instance 379
+12-03 02:38:25.904  1093  1435 V APM_AudioPolicyManager: getOutputForAttrInt() attributes={ Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_DEFAULT Flags: 0x400 Tags:  } stream=AUDIO_STREAM_MUSIC session 6505 selectedDeviceId 0
+12-03 02:38:25.906  1093  1435 D APM_AudioPolicyManager: selectOutputFlags remove raw flag for SPEAKER
+12-03 02:38:25.906  1093  1435 I APM_AudioPolicyManager: selectOutputFlags: remove ULL flag for dolby
+12-03 02:38:25.906  1093  1435 V APM_AudioPolicyManager: getOutputForAttrInt() device {AUDIO_DEVICE_OUT_SPEAKER, @:}, sampling rate 44100, format 0x1, channel mask 0x3, flags 0x4 stream AUDIO_STREAM_MUSIC
+12-03 02:38:25.907  1093  1435 V APM_AudioPolicyManager: selectOutput new bestOutput 13 criteria 0 100 0 0 0 0 4 2 
+12-03 02:38:25.907  1093  1435 V APM_AudioPolicyManager: selectOutput new bestOutput 29 criteria 0 100 0 0 0 1 4 0 
+12-03 02:38:25.907  1093  1435 V APM_AudioPolicyManager: getOutputForAttrInt returns output 29 selectedDeviceId 3
+12-03 02:38:25.907  1093  1435 V APM_AudioPolicyManager: getOutputForAttr() returns output 29 requestedPortId 0 selectedDeviceId 3 for port ID 777
+12-03 02:38:25.908  1093  1435 I AudioFlinger: nonSecFlag 104, secFlag 0, outputFlags 4
+12-03 02:38:25.908  1093  1435 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000104) and output flags (00000004)
+12-03 02:38:25.908  1093  1435 D AudioFlinger: AUDIO_OUTPUT_FLAG_FAST denied: sharedBuffer=0x0 frameCount=0 mFrameCount=192 format=0x1 mFormat=0x5 isLinear=1 channelMask=0x3 sampleRate=44100 mSampleRate=48000 hasFastMixer=1 tid=19665 fastTrackAvailMask=0xfe
+12-03 02:38:25.909  1093  1435 I AudioFlinger: FastTrack denied, resize fc 1764
+12-03 02:38:25.909  1093  1435 D AudioFlinger: Client defaulted notificationFrames to 882 for frameCount 1764
+12-03 02:38:25.910  1093  1435 D AF::TrackHandle: OpPlayAudio: track:772 usage:1 not muted
+12-03 02:38:25.913  1093  1435 I AF::Track: setMixerOutConfig expectKey 202
+12-03 02:38:25.913  1093  1435 I AF::Track: setMixerOutConfig select, mixer out f 5, s 48000, thread out f 5, s 48000
+12-03 02:38:25.913 19660 19660 I AudioTrack: Need throttle time for OpenSLES player
+12-03 02:38:25.916  1093  1435 I AF::Track: setMixerOutConfig expectKey 202
+12-03 02:38:25.916  1093  1435 I AF::Track: setMixerOutConfig select, mixer out f 5, s 48000, thread out f 5, s 48000
+12-03 02:38:25.916  1093  1435 I AudioPolicyEffectException: MySpaceHandler::checkDetachCondition media 1, ring 0, mp 0
+12-03 02:38:25.916  1093  1435 I AudioPolicyEffectException: MySpace detach value 1
+12-03 02:38:25.916  1093  1435 V APM_AudioPolicyManager: startOutput portId 777
+12-03 02:38:25.916  1093  1435 V APM_AudioPolicyManager: startOutput() output 29, stream 3, session 6505
+12-03 02:38:25.917  1093  1435 V APM_AudioPolicyManager: setBeaconMute(1) mBeaconMuteRefCount=1 mBeaconPlayingRefCount=0
+12-03 02:38:25.917  1093  1435 V APM_AudioPolicyManager: selectOutputForMusicEffects activeOnly 1 output 29 flags 0x00000004
+12-03 02:38:25.917  1093  1435 V APM_AudioPolicyManager: selectOutputForMusicEffects selected output 13
+12-03 02:38:25.917  1093  1435 V APM_AudioPolicyManager: getNewOutputDevices selected devices {AUDIO_DEVICE_OUT_SPEAKER, @:}
+12-03 02:38:25.917  1093  1435 V APM_AudioPolicyManager: setOutputDevices device {AUDIO_DEVICE_OUT_SPEAKER, @:} delayMs 0
+12-03 02:38:25.917  1093  1435 V APM_AudioPolicyManager: setOutputDevices() prevDevice {AUDIO_DEVICE_OUT_SPEAKER, @:}
+12-03 02:38:25.917  1093  1435 V APM_AudioPolicyManager: setOutputDevices: suppressing checkDeviceMuteStrategies
+12-03 02:38:25.917  1093  1435 V APM_AudioPolicyManager: setOutputDevices setting same device {AUDIO_DEVICE_OUT_SPEAKER, @:} or null device, force=0, patch handle=8
+12-03 02:38:25.917  1093  1435 V APM_AudioPolicyManager: computeVolume: stream 3, index 0, volume 0.000000, deviceTypes 0x2
+12-03 02:38:25.917  1093  1435 V APM_AudioPolicyManager: computeVolume: stream 3, index 1, volume 0.002512, deviceTypes 0x2
+12-03 02:38:25.918  1225  1225 D AudioPlayerStateMonitor: Found a new active media playback. AudioPlaybackConfiguration piid:8279 deviceId:3 type:OpenSL ES AudioPlayer (Buffer Queue) u/pid:10774/19660 state:started attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x0 tags= bundle=null sessionId:6505
+12-03 02:38:25.922  1225  2308 D AS.SoundAliveHelper: notify dvfs state : 2, screen : true
+12-03 02:38:25.925  1225  2308 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10121; state: DISABLED
+12-03 02:38:25.926  1225  2308 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10121; state: DISABLED
+12-03 02:38:25.926  1225  2308 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10121; state: DISABLED
+12-03 02:38:25.926  1225  2308 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10121; state: ENABLED
+12-03 02:38:25.927  1225  1656 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10121; state: ENABLED
+12-03 02:38:25.931  1016  1908 V sec_audio_hw: sec_dev_set_parameters : l_stream_music_active=true
+12-03 02:38:25.932  1016  1908 D audio_hw_primary: adev_set_parameters: enter: l_stream_music_active=true
+12-03 02:38:25.933  1016  1908 D audio_hw_hfp: hfp_set_parameters: enter
+12-03 02:38:25.933  1016  1908 V audio_hw_sec: sec_set_parameters: enter
+12-03 02:38:25.934  1016  1908 D AudioSAEffectOffload: update offload effect: VM,0,0,0,0,2,0
+12-03 02:38:25.935  1016  1908 D audio_hw_extn: audio_extn_fm_set_parameters: Enter
+12-03 02:38:25.935  1016  1908 D audio_hw_primary: adev_set_parameters: exit with code(0)
+12-03 02:38:25.936   916   916 D Zygote  : Forked child process 19669
+12-03 02:38:25.937  1225  1656 D DeviceReportingSecurityChecker: mIsICDStatus === true mIsSim == false mIsMyAccountSignature== true mIsEchoAppSignature== true mIsSprintHubSignature== false
+12-03 02:38:25.937  1225  1656 I ActivityManager: Start proc 19669:com.sec.android.app.soundalive/u0a121 for content provider {com.sec.android.app.soundalive/com.sec.android.app.soundalive.compatibility.SAContentProvider}
+12-03 02:38:25.938  1016  1908 I Audio_a2dpsink_hw: adev_set_parameters: kevpairs=[l_stream_music_active=true]
+12-03 02:38:25.941  1093  1435 I AudioFlinger: updateStageIndex new -2902
+12-03 02:38:25.942 19660 19665 D pulseaudio: PlayerBase::stop() from IPlayer
+12-03 02:38:25.942 19660 19665 D AudioTrack: stop(777): called with 0 frames delivered
+12-03 02:38:25.944  1016 22954 D audio_hw_primary: start_output_stream: enter: stream(0xf5fbd800)usecase(2: low-latency-playback) devices(0x2) is_haptic_usecase(0)
+12-03 02:38:25.944  1016 22954 D audio_hw_primary: select_devices for use case (low-latency-playback)
+12-03 02:38:25.944  1016 22954 I sm8250_platform: platform_check_and_set_codec_backend_cfg:becf: afe: bitwidth 24, samplerate 48000 channels 2, backend_idx 0 usecase = 2 device (speaker)
+12-03 02:38:25.944  1016 22954 D sm8250_platform: platform_split_snd_device: snd_device(2) num devices(1) new_snd_devices(0)
+12-03 02:38:25.944  1016 22954 I sm8250_platform: platform_check_and_set_codec_backend_cfg: new_snd_devices[0] is 2
+12-03 02:38:25.944  1016 22954 I sm8250_platform: platform_check_codec_backend_cfg:becf: afe: bitwidth 24, samplerate 48000 channels 2, backend_idx 0 usecase = 2 device (speaker)
+12-03 02:38:25.944  1016 22954 D sm8250_platform: platform_check_codec_backend_cfg:becf: updated afe: bitwidth 24, samplerate 48000 channels 2,backend_idx 0 usecase = 2 device (speaker)
+12-03 02:38:25.944  1016 22954 D sm8250_platform: platform_check_codec_backend_cfg:becf: afe: playback on codec device not supporting native playback set default Sample Rate(48k)
+12-03 02:38:25.944  1016 22954 I sm8250_platform: platform_check_codec_backend_cfg:becf: afe: Codec selected backend: 0 updated bit width: 24 and sample rate: 48000
+12-03 02:38:25.944  1016 22954 D audio_hw_primary: check_usecases_codec_backend:becf: force routing 1
+12-03 02:38:25.944  1016 22954 E sm8250_platform: platform_check_backends_match: Invalid snd_device = 
+12-03 02:38:25.945  1016 22954 D audio_hw_primary: check_usecases_codec_backend:becf: (81) check_usecases curr device: speaker, usecase device: backends match 0
+12-03 02:38:25.945  1016 22954 D audio_hw_primary: check_usecases_codec_backend:becf: check_usecases num.of Usecases to switch 0
+12-03 02:38:25.945  1016 22954 D hardware_info: hw_info_append_hw_type : device_name = speaker
+12-03 02:38:25.945  1016 22954 V audio_hw_sec: sec_dsm_spkr_prot_control_tx_topology() enable:1, dsm_is_enabled:0
+12-03 02:38:25.945  1016 22954 D hardware_info: hw_info_append_hw_type : device_name = vi-feedback
+12-03 02:38:25.945  1016 22954 D audio_hw_primary: enable_snd_device: snd_device(299: vi-feedback)
+12-03 02:38:25.945  1016 22954 D sm8250_platform: platform_get_island_cfg_on_device:island cfg status on snd_device = (vi-feedback 0)
+12-03 02:38:25.945 19660 19660 W pulseaudio: [pulseaudio] server-lookup.c: Unable to contact D-Bus: org.freedesktop.DBus.Error.NotSupported: Unable to autolaunch a dbus-daemon without a $DISPLAY for X11
+12-03 02:38:25.945  1016 22954 I soundtrigger: audio_extn_sound_trigger_update_device_status: device 0x12b of type 1 for Event 1, with Raise=0
+12-03 02:38:25.945 19660 19660 W pulseaudio: [pulseaudio] main.c: Unable to contact D-Bus: org.freedesktop.DBus.Error.NotSupported: Unable to autolaunch a dbus-daemon without a $DISPLAY for X11
+12-03 02:38:25.945  1016 22954 D audio_route: Apply path: vi-feedback
+12-03 02:38:25.946  1016 22954 D soundtrigger: audio_extn_sound_trigger_update_stream_status: uc_info->id 79 of type 1 for Event 3, with Raise=0
+12-03 02:38:25.946  1016 22954 D audio_hw_utils: audio_extn_utils_send_app_type_cfg: usecase->in_snd_device vi-feedback
+12-03 02:38:25.946  1016 22954 E voice   : voice_is_in_call_rec_stream: input stream is NULL
+12-03 02:38:25.946  1016 22954 D sm8250_platform: platform_split_snd_device: snd_device(299) num devices(0) new_snd_devices(0)
+12-03 02:38:25.946  1016 22954 E voice   : voice_is_in_call_rec_stream: input stream is NULL
+12-03 02:38:25.946  1016 22954 I audio_hw_utils: send_app_type_cfg_for_device default app_type 69938, acdb_dev_id 102, sample_rate 48000, snd_device_be_idx 56
+12-03 02:38:25.946  1016 22954 D sm8250_platform: platform_split_snd_device: snd_device(299) num devices(1) new_snd_devices(0)
+12-03 02:38:25.947  1016 22954 D ACDB-LOADER: ACDB -> send_audio_cal, acdb_id = 102, path = 1, app id = 0x11132, sample rate = 48000, afe_sample_rate = 48000
+12-03 02:38:25.947  1016 22954 D ACDB-LOADER: ACDB -> send_asm_topology
+12-03 02:38:25.947  1016 22954 D ACDB-LOADER: ACDB -> ACDB_CMD_GET_AUDPROC_STREAM_TOPOLOGY_ID
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: ACDB -> send_adm_topology
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: ACDB -> ACDB_CMD_GET_AUDPROC_COMMON_TOPOLOGY_ID
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: ACDB -> send_audtable
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: ACDB -> ACDB_CMD_GET_AUDPROC_INSTANCE_COMMON_TABLE_SIZE
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: ACDB -> ACDB_CMD_GET_AUDPROC_INSTANCE_COMMON_TABLE
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: ACDB -> AUDIO_SET_AUDPROC_CAL cal_type[11] acdb_id[102] app_type[69938]
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: ACDB -> ACDB_CMD_GET_PERSISTENT_AUDPROC_INSTANCE_COMMON_TABLE_SIZE
+12-03 02:38:25.948  1016 22954 D android.hardware.audio.service: [Data Manager]-> No data found
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: Error: ACDB_CMD_GET_PERSISTENT_AUDPROC_INSTANCE_COMMON_TABLE_SIZE returned -18
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: ACDB -> send_audproc_persist_table -18 
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: Error: Invalid Audproc persist size = -18
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: ACDB -> ACDB_CMD_GET_AUDPROC_INSTANCE_STREAM_TABLE_SIZE
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: ACDB -> send_audstrmtable
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: ACDB -> ACDB_CMD_GET_AUDPROC_INSTANCE_STREAM_TABLE
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: ACDB -> audstrm_cal->cal_type.cal_data.cal_size = 20
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: ACDB -> send_afe_topology
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: ACDB -> ACDB_CMD_GET_AFE_TOPOLOGY_ID
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: ACDB -> GET_AFE_TOPOLOGY_ID for adcd_id 102, Topology Id 112fb
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: ACDB -> send_afe_cal
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: ACDB -> ACDB_CMD_GET_AFE_INSTANCE_COMMON_TABLE_SIZE
+12-03 02:38:25.948  1016 22954 D android.hardware.audio.service: Failed to fetch the lookup information of the device 00000066 
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: Error: ACDB_CMD_GET_AFE_INSTANCE_COMMON_TABLE_SIZE Returned = -19
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: ACDB -> ACDB_CMD_GET_AFE_INSTANCE_COMMON_TABLE
+12-03 02:38:25.948  1016 22954 D android.hardware.audio.service: Failed to fetch the lookup information of the device 00000066 
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: Error: ACDB AFE returned = -19
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: ACDB -> AUDIO_SET_AFE_CAL cal_type[17] acdb_id[102]
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: ACDB -> send_hw_delay : acdb_id = 102 path = 1
+12-03 02:38:25.948  1016 22954 D ACDB-LOADER: ACDB -> ACDB_AVSYNC_INFO: ACDB_CMD_GET_DEVICE_PROPERTY
+12-03 02:38:25.948  1016 22954 D audio_hw_primary: enable_audio_route: apply mixer and update path: spkr-vi-feedback
+12-03 02:38:25.949  1016 22954 D audio_route: Apply path: spkr-vi-feedback
+12-03 02:38:25.949  1016 22954 D AudioSAEffectOffload: update offload effect: VM,0,0,0,0,2,0
+12-03 02:38:25.969 19669 19669 I .app.soundalive: Using CollectorTypeCC GC.
+12-03 02:38:25.971  1016 22954 V audio_hw_sec: sec_dsm_spkr_prot_control_tx_topology() dsm enabled (c:0 d:1 m:0)
+12-03 02:38:25.971  1016 22954 D audio_hw_primary: enable_snd_device: snd_device(2: dual-speaker)
+12-03 02:38:25.971  1016 22954 D sm8250_platform: platform_get_island_cfg_on_device:island cfg status on snd_device = (speaker 0)
+12-03 02:38:25.972  1016 22954 I soundtrigger: audio_extn_sound_trigger_update_device_status: device 0x2 of type 0 for Event 1, with Raise=0
+12-03 02:38:25.972  1016 22954 D audio_route: Apply path: dual-speaker
+12-03 02:38:25.977 19669 19669 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-03 02:38:25.983 19669 19669 D ActivityThread: setConscryptValidator
+12-03 02:38:25.983 19669 19669 D ActivityThread: setConscryptValidator - put
+12-03 02:38:25.991  1225  2527 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10121; state: DISABLED
+12-03 02:38:25.993  1225  2527 I ActivityManager: DSS OFF for com.sec.android.app.soundalive
+12-03 02:38:25.995  1016 22954 I audio_hw_utils: set_app_type_cfg app_type_cfg->app_type 69937, app_type_cfg->sample_rate 48000, app_type_cfg->bit_width 16
+12-03 02:38:25.995  1016 22954 E soundtrigger: audio_extn_sound_trigger_update_stream_status: invalid input device 0x0, for event 3
+12-03 02:38:25.995  1016 22954 D soundtrigger: audio_extn_sound_trigger_update_stream_status: uc_info->id 2 of type 0 for Event 3, with Raise=0
+12-03 02:38:25.995  1016 22954 D audio_hw_utils: audio_extn_utils_send_app_type_cfg: usecase->out_snd_device speaker
+12-03 02:38:25.995  1016 22954 D sm8250_platform: platform_split_snd_device: snd_device(2) num devices(0) new_snd_devices(0)
+12-03 02:38:25.996  1016 22954 I audio_hw_utils: send_app_type_cfg_for_device PLAYBACK app_type 69937, acdb_dev_id 13, sample_rate 48000, snd_device_be_idx 55
+12-03 02:38:25.996  1016 22954 D sm8250_platform: platform_split_snd_device: snd_device(2) num devices(1) new_snd_devices(0)
+12-03 02:38:25.996  1016 22954 D ACDB-LOADER: ACDB -> send_audio_cal, acdb_id = 13, path = 0, app id = 0x11131, sample rate = 48000, afe_sample_rate = 48000
+12-03 02:38:25.996  1016 22954 D ACDB-LOADER: ACDB -> send_asm_topology
+12-03 02:38:25.996  1016 22954 D ACDB-LOADER: ACDB -> ACDB_CMD_GET_AUDPROC_STREAM_TOPOLOGY_ID
+12-03 02:38:25.996  1016 22954 D ACDB-LOADER: ACDB -> send_adm_topology
+12-03 02:38:25.996  1016 22954 D ACDB-LOADER: ACDB -> ACDB_CMD_GET_AUDPROC_COMMON_TOPOLOGY_ID
+12-03 02:38:25.996  1016 22954 D ACDB-LOADER: ACDB -> send_audtable
+12-03 02:38:25.996  1016 22954 D ACDB-LOADER: ACDB -> ACDB_CMD_GET_AUDPROC_INSTANCE_COMMON_TABLE_SIZE
+12-03 02:38:25.996  1016 22954 D ACDB-LOADER: ACDB -> ACDB_CMD_GET_AUDPROC_INSTANCE_COMMON_TABLE
+12-03 02:38:25.996  1016 22954 D ACDB-LOADER: ACDB -> AUDIO_SET_AUDPROC_CAL cal_type[11] acdb_id[13] app_type[69937]
+12-03 02:38:25.997  1016 22954 D ACDB-LOADER: ACDB -> send_audvoltable
+12-03 02:38:25.997  1016 22954 D ACDB-LOADER: ACDB -> ACDB_CMD_GET_AUDPROC_INSTANCE_GAIN_DEP_STEP_TABLE_SIZE
+12-03 02:38:25.997  1016 22954 D android.hardware.audio.service: Failed to fetch the lookup information of the device 0000000D 
+12-03 02:38:25.997  1016 22954 D ACDB-LOADER: Error: ACDB_CMD_GET_AUDPROC_INSTANCE_GAIN_DEP_STEP_TABLE_SIZE Returned = -19
+12-03 02:38:25.997  1016 22954 D ACDB-LOADER: ACDB -> ACDB_CMD_GET_AUDPROC_INSTANCE_GAIN_DEP_STEP_TABLE, vol index 0
+12-03 02:38:25.997  1016 22954 D android.hardware.audio.service: Failed to fetch the lookup information of the device 0000000D 
+12-03 02:38:25.997  1016 22954 D ACDB-LOADER: Error: ACDB AudProc vol returned = -19
+12-03 02:38:25.997  1016 22954 D ACDB-LOADER: ACDB -> AUDIO_SET_VOL_CAL cal type = 12
+12-03 02:38:25.997  1016 22954 D ACDB-LOADER: ACDB -> ACDB_CMD_GET_AUDPROC_INSTANCE_STREAM_TABLE_SIZE
+12-03 02:38:25.997  1016 22954 D ACDB-LOADER: ACDB -> send_audstrmtable
+12-03 02:38:25.997  1016 22954 D ACDB-LOADER: ACDB -> ACDB_CMD_GET_AUDPROC_INSTANCE_STREAM_TABLE
+12-03 02:38:25.997  1016 22954 D ACDB-LOADER: ACDB -> audstrm_cal->cal_type.cal_data.cal_size = 20
+12-03 02:38:25.997  1016 22954 D ACDB-LOADER: ACDB -> send_afe_topology
+12-03 02:38:25.997  1016 22954 D ACDB-LOADER: ACDB -> ACDB_CMD_GET_AFE_TOPOLOGY_ID
+12-03 02:38:25.997  1016 22954 D ACDB-LOADER: ACDB -> GET_AFE_TOPOLOGY_ID for adcd_id 13, Topology Id 112fc
+12-03 02:38:25.997  1016 22954 D ACDB-LOADER: ACDB -> send_afe_cal
+12-03 02:38:25.997  1016 22954 D ACDB-LOADER: ACDB -> ACDB_CMD_GET_AFE_INSTANCE_COMMON_TABLE_SIZE
+12-03 02:38:25.997  1016 22954 D android.hardware.audio.service: Failed to fetch the lookup information of the device 0000000D 
+12-03 02:38:25.997  1016 22954 D ACDB-LOADER: Error: ACDB_CMD_GET_AFE_INSTANCE_COMMON_TABLE_SIZE Returned = -19
+12-03 02:38:25.997  1016 22954 D ACDB-LOADER: ACDB -> ACDB_CMD_GET_AFE_INSTANCE_COMMON_TABLE
+12-03 02:38:25.997  1016 22954 D android.hardware.audio.service: Failed to fetch the lookup information of the device 0000000D 
+12-03 02:38:25.997  1016 22954 D ACDB-LOADER: Error: ACDB AFE returned = -19
+12-03 02:38:25.997  1016 22954 D ACDB-LOADER: ACDB -> AUDIO_SET_AFE_CAL cal_type[16] acdb_id[13]
+12-03 02:38:25.997  1016 22954 D ACDB-LOADER: ACDB -> send_hw_delay : acdb_id = 13 path = 0
+12-03 02:38:25.997  1016 22954 D ACDB-LOADER: ACDB -> ACDB_AVSYNC_INFO: ACDB_CMD_GET_DEVICE_PROPERTY
+12-03 02:38:25.997  1016 22954 D sm8250_platform: platform_split_snd_device: snd_device(2) num devices(0) new_snd_devices(0)
+12-03 02:38:25.997  1016 22954 I sm8250_platform: platform_get_custom_mtmx_params: no matching param with id 0 ip_ch 2 op_ch 2 uc_id 2 snd_dev 2
+12-03 02:38:25.997  1016 22954 D audio_hw_primary: enable_audio_route: apply mixer and update path: low-latency-playback speaker
+12-03 02:38:25.997  1016 22954 D audio_route: Apply path: low-latency-playback speaker
+12-03 02:38:25.998  1016 22954 D AudioSAEffectOffload: update offload effect: VM,0,0,0,0,2,0
+12-03 02:38:25.998  1016 22954 D audio_hw_primary: select_devices: done
+12-03 02:38:26.007 19669 19669 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10121; state: ENABLED
+12-03 02:38:26.035  2590  3247 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 33 up
+12-03 02:38:26.040 19669 19669 I CapsuleProvider_1.0.23: onCreate
+12-03 02:38:26.041 19669 19669 I RoutineActionProvider: onCreate() : application context is null, so use context of this
+12-03 02:38:26.043 19669 19669 I SoundAliveApplication: onCreate()
+12-03 02:38:26.044 19669 19669 I PreferencesManager: getInstance() : user unlocked is true
+12-03 02:38:26.045 19669 19679 I SAContentProvider:  getType() : screen on is true
+12-03 02:38:26.045 19669 19669 I PreferencesManager: getInstance() : preferences is moved to decrypted storage
+12-03 02:38:26.045 19669 19669 I PreferencesManager: PreferencesManager() : user unlocked is true
+12-03 02:38:26.045 19669 19679 I FeatureManager: FeatureManager() : soundalive features are eq_custom,uhq_onoff,karaoke,adapt,spk_stereo,dvfs_35_percent
+12-03 02:38:26.045 19669 19679 I FeatureManager: FeatureManager() : country code is USA
+12-03 02:38:26.045 19669 19669 I PreferencesManager: create() : preferences manager has created successfully
+12-03 02:38:26.045 19669 19679 I FeatureManager: FeatureManager() : product is r8qsqx
+12-03 02:38:26.045 19669 19669 I SoundAliveApplication: onCreate() : creating preferences is done
+12-03 02:38:26.045 19669 19679 I DVFSHelper: getHintIDFromDVFSType() : dvfs type is 35 percent
+12-03 02:38:26.047  1016 22954 D sm8250_platform: platform_set_channel_map mixer_ctl_name:Playback Channel Map9
+12-03 02:38:26.047  1016 22954 D sm8250_platform: platform_set_channel_map: set mapping(1 2 0 0 0 0 0 0) for channel:2
+12-03 02:38:26.047  1225  2527 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10121; state: DISABLED
+12-03 02:38:26.047  1093 26374 V APM_AudioPolicyManager: listAudioPorts() role 0 type 0 num_ports 0 ports 0xb4000073fb4471a8
+12-03 02:38:26.047  1093 26374 V APM_AudioPolicyManager: listAudioPorts() got 0 ports needed 14
+12-03 02:38:26.047  1093 26374 V APM_AudioPolicyManager: listAudioPorts() role 0 type 0 num_ports 14 ports 0xb4000073f6af2dc0
+12-03 02:38:26.047  1093 26374 V APM_AudioPolicyManager: listAudioPorts() got 14 ports needed 14
+12-03 02:38:26.047  1106  1181 I VSyncReactor: Current= 60, TransitioningTo= 0, hwcPeriod= 60, Distance= 0
+12-03 02:38:26.048  1016 22954 D audio_hw_primary: start_output_stream: exit
+12-03 02:38:26.048  1016 22954 D audio_hw_sec: sec_set_soundbooster_rotation: SB rotation set 1, 0
+12-03 02:38:26.048  1225  2308 W AS.AudioExecutor: Slow 126 in com.android.server.audio.AudioService.handleCustomMessage:13526
+12-03 02:38:26.048  1016 22954 D audio_hw_sec: sec_set_soundbooster_flatmotion: SB flatmotion set 1
+12-03 02:38:26.048  1016 22954 V audio_hw_sec: sec_set_mixer_value_int set SB flatmotion as 1
+12-03 02:38:26.049  1016 22954 D AudioSAEffectOffload: update offload effect: VM,0,0,0,0,2,0
+12-03 02:38:26.050 19669 19669 I SoundAliveApplication: onCreate() : registering audio device callback is done
+12-03 02:38:26.052 19669 19669 I AudioPathManager: isAudioPathChanged() : saved path is speaker (0), current path is speaker (0)
+12-03 02:38:26.052 19669 19669 I SoundAliveApplication: onCreate() : no need to update audio path
+12-03 02:38:26.052 19669 19669 I AudioPathManager: loadAudioPath() : loaded audio path is speaker (0)
+12-03 02:38:26.053 19669 19669 I SoundAssistantManager: sound assistant is not installed, android.content.pm.PackageManager$NameNotFoundException: com.samsung.android.soundassistant
+12-03 02:38:26.053 19669 19669 I SoundAssistantManager: sound assistant is not installed, android.content.pm.PackageManager$NameNotFoundException: com.samsung.android.soundassistant
+12-03 02:38:26.076  1093 26374 I AudioSASecPlus: setGlobalEffectInfo changed mContentType = 1, mGlobalSAPlus = 0, mGlobalTubeAmp = 0, mGlobalConcertHall = 0 , mGlobalAudioHDR = 0
+12-03 02:38:26.076  1093  1884 I AudioMixer: create resampler src 44100, 2, dst 48000, 2, f 0x5, q 8
+12-03 02:38:26.076  1016  1879 I AudioSASecPlus: setGlobalEffectInfo changed mContentType = 1, mGlobalSAPlus = 0, mGlobalTubeAmp = 0, mGlobalConcertHall = 0 , mGlobalAudioHDR = 0
+12-03 02:38:26.076  1093 26374 I AudioSASecPlus: setGlobalEffectInfo changed mContentType = 1, mGlobalSAPlus = 0, mGlobalTubeAmp = 0, mGlobalConcertHall = 0 , mGlobalAudioHDR = 0
+12-03 02:38:26.076  1093 26374 I AudioSASecPlus: setGlobalEffectInfo changed mContentType = 1, mGlobalSAPlus = 0, mGlobalTubeAmp = 0, mGlobalConcertHall = 0 , mGlobalAudioHDR = 0
+12-03 02:38:26.076  1093 26374 I AudioSASecPlus: setGlobalEffectInfo changed mContentType = 1, mGlobalSAPlus = 0, mGlobalTubeAmp = 0, mGlobalConcertHall = 0 , mGlobalAudioHDR = 0
+12-03 02:38:26.076  1093 26374 I AudioSASecPlus: setGlobalEffectInfo changed mContentType = 1, mGlobalSAPlus = 0, mGlobalTubeAmp = 0, mGlobalConcertHall = 0 , mGlobalAudioHDR = 0
+12-03 02:38:26.077 19669 19669 I SoundAliveApplication: onCreate() : resetting unsupported effects is done
+12-03 02:38:26.077  1093  1884 I SoundAlive_SRC384 arch64: SoundAlive_SRC384() ID = 380 GID = 381
+12-03 02:38:26.077  1093  1884 I SoundAlive_SRC384 arch64: SoundAlive_SRC384: Instance 380 Init(outFs 7, InFs 7, chnum 0, outBW 0, inBW 0)
+12-03 02:38:26.077  1093  1884 I Samsung_SoundAlive_SRC arch64: SRC384 version Samsung SoundAlive SRC ver320 arch64  2021.08.04 (Cppref for ARM64, ver.300.c 32bit 07_10_2016 based)
+12-03 02:38:26.077  1093  1884 D SoundAliveResampler: [SoundAliveResampler] Init+++
+12-03 02:38:26.077  1093  1884 I SoundAlive_SRC384 arch64: SoundAlive_SRC384: Instance 380 Init(outFs 8, InFs 7, chnum 2, outBW 3, inBW 3)
+12-03 02:38:26.077  1093  1884 I Samsung_SoundAlive_SRC arch64: SRC384 version Samsung SoundAlive SRC ver320 arch64  2021.08.04 (Cppref for ARM64, ver.300.c 32bit 07_10_2016 based)
+12-03 02:38:26.077 19669 19669 I CapsuleProvider_1.0.23: releasing initialize wait lock.
+12-03 02:38:26.077 19669 19669 I SoundAliveApplication: onCreate() : creating bixby2 manager is done
+12-03 02:38:26.079  1225  2527 D SGM:GameManager: getVersion.
+12-03 02:38:26.080 19669 19669 I GameManager: isGameServiceBindingNeeded() : version of game manager is 130.016
+12-03 02:38:26.080 19669 19669 I SoundAliveApplication: onCreate() : no need to bind game service
+12-03 02:38:26.080 19669 19669 I SoundAliveApplication: onCreate() : subscription for game service is already canceled
+12-03 02:38:26.081 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:38:26.084 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:38:26.115  1093  1884 I SoundAlive_Interface a64: [ 3 ][ 48000 ]Set_Preset() Preset : 0  
+12-03 02:38:26.115  1093  1884 I SoundAlive_PrePost: [ 3 ][ 48000 ]Set_Preset()  Preset : 0
+12-03 02:38:26.116  1093  1884 I SoundAlive_Interface a64: [ 3 ][ 48000 ]Set_User_CH() : 0
+12-03 02:38:26.116  1093  1884 I SoundAlive_PrePost: [ 3 ][ 48000 ]Set_User_CH() OnOff : 0
+12-03 02:38:26.233   696   696 D io_stats: !@   8,0 r 52161109 880784880 w 7201248 93106852 d 4204000 77419960 f 0 0 iot 7070460 0 th 0 0 0 pt 0 inp 0 0 93091.779
+12-03 02:38:26.301  1225  4205 D SemWifiUsabilityStatsMonitor: onWifiUsabilityStats - seqNum 23033, isSameBssidAndFreq true
+12-03 02:38:26.302  1225  2348 I SemWifiLinkQualityMonitor: Link Qos Query: 0.009 ms / 936.877 Mbps (1200 / 0.002 / 1.000)
+12-03 02:38:26.385 19527 19547 D OpenGLRenderer: setSurface called with nullptr
+12-03 02:38:26.550 19669 19669 I AudioPathManager: loadAudioPath() : loaded audio path is speaker (0)
+12-03 02:38:26.550 19669 19669 I AudioManager: getParameters keys = g_effect_active_sound_info=track
+12-03 02:38:26.551  1093 26374 I SecAudioParamFlinger: getActiveSoundInfo 1, trackFormat 1, outputFormat 5
+12-03 02:38:26.551 19669 19669 I AudioManagerWrapper: getActiveSoundFormat() : active sound format is 1
+12-03 02:38:26.551 19669 19669 I RestrictModeUtil: isOwnerMode() : user id is 0
+12-03 02:38:26.553 19669 19669 I RestrictModeUtil: isDexMode() : DeX mode is off
+12-03 02:38:26.553 19669 19669 I RestrictModeUtil: isEmergencyMode() : emergency mode is disabled
+12-03 02:38:26.553 19669 19669 I EffectManager: isSupportDolbyAtmosOnThisAudioPath() : path is speaker (0)
+12-03 02:38:26.553 19669 19669 I EffectManager: isSupportDolbyAtmosOnThisAudioPath() : speaker type is stereo
+12-03 02:38:26.553 19669 19669 I EffectManager: isSpatialAudioActive() : mode is off (0)
+12-03 02:38:26.565  1093 26374 D DlbEffectContext: getParam() received parameter EFFECT_PARAM_PROFILE
+12-03 02:38:26.565  1093 26374 D DlbEffectContext: getParam() received parameter EFFECT_PARAM_PROFILE
+12-03 02:38:26.566  1093 26374 D DlbEffectContext: getParam() received parameter EFFECT_PARAM_PROFILE
+12-03 02:38:26.566  1093 26374 D DlbEffectContext: getParam() received parameter EFFECT_PARAM_PROFILE
+12-03 02:38:26.566  1093 26374 D DlbEffectContext: getParam() received parameter EFFECT_PARAM_PROFILE
+12-03 02:38:26.566  1093 26374 D DlbEffectContext: getParam() received parameter EFFECT_PARAM_PROFILE
+12-03 02:38:26.566  1093 26374 D DlbEffectContext: getParam() received parameter EFFECT_PARAM_PROFILE
+12-03 02:38:26.566  1093 26374 D DlbEffectContext: getParam() received parameter EFFECT_PARAM_PROFILE
+12-03 02:38:26.567 19669 19669 I DolbyAtmosWrapper: getProfile() : for dolby atmos, -1
+12-03 02:38:26.567 19669 19669 I AudioManager: setParameters keyValuePairs = g_effect_dolby_enable=0;g_effect_dolby_profile=5
+12-03 02:38:26.569  1093 26374 V APM_AudioPolicyManager: setAudioPolicyConfig: g_effect_dolby_enable=0;g_effect_dolby_profile=5
+12-03 02:38:26.572  1093 26374 D DlbSpatializerEffectContext: setParam() received parameter SPATIALIZER_PARAM_ENABLE
+12-03 02:38:26.572  1093 26374 D DlbSpatializerEffectContext: setParam() received parameter SPATIALIZER_PARAM_ENABLE
+12-03 02:38:26.572  1093 26374 D DlbEffectContext: setParam() received parameter EFFECT_PARAM_ENABLE
+12-03 02:38:26.572  1093 26374 D DlbEffectContext: setParam() received parameter EFFECT_PARAM_ENABLE
+12-03 02:38:26.573  1016  1879 D DlbEffectContext: setParam() received parameter EFFECT_PARAM_ENABLE
+12-03 02:38:26.574  1016  1879 D AudioSAEffectOffload: offload_param_dump() : status[-1] value[ DLB,0,2,5 ] 
+12-03 02:38:26.574  1093 26374 D DlbEffectContext: setParam() received parameter EFFECT_PARAM_ENABLE
+12-03 02:38:26.574  1093 26374 D DlbEffectContext: setParam() received parameter EFFECT_PARAM_ENABLE
+12-03 02:38:26.574  1093 26374 D DlbEffectContext: setParam() received parameter EFFECT_PARAM_ENABLE
+12-03 02:38:26.574  1093 26374 D DlbEffectContext: setParam() received parameter EFFECT_PARAM_ENABLE
+12-03 02:38:26.574  1093 26374 D DlbEffectContext: setParam() received parameter EFFECT_PARAM_ENABLE
+12-03 02:38:26.574  1093 26374 D DlbEffectContext: setParam() received parameter EFFECT_PARAM_ENABLE
+12-03 02:38:26.574  1093 26374 D DlbEffectContext: setParam() received parameter EFFECT_PARAM_PROFILE
+12-03 02:38:26.574  1093 26374 D DlbEffectContext: setProfile(profile=5) stageIdx:-1302
+12-03 02:38:26.574  1093 26374 D DlbEffectContext: setParam() received parameter EFFECT_PARAM_PROFILE
+12-03 02:38:26.574  1093 26374 D DlbEffectContext: setProfile(profile=5) stageIdx:-1307
+12-03 02:38:26.574  1016  1879 D DlbEffectContext: setParam() received parameter EFFECT_PARAM_PROFILE
+12-03 02:38:26.574  1016  1879 D DlbEffectContext: setProfile(profile=5) stageIdx:-1308
+12-03 02:38:26.575  1016  1879 D AudioSAEffectOffload: offload_param_dump() : status[-1] value[ DLB,0,2,5 ] 
+12-03 02:38:26.575  1093 26374 D DlbEffectContext: setParam() received parameter EFFECT_PARAM_PROFILE
+12-03 02:38:26.575  1093 26374 D DlbEffectContext: setProfile(profile=5) stageIdx:-2105
+12-03 02:38:26.575  1093 26374 D DlbEffectContext: setParam() received parameter EFFECT_PARAM_PROFILE
+12-03 02:38:26.575  1093 26374 D DlbEffectContext: setProfile(profile=5) stageIdx:-2108
+12-03 02:38:26.575  1093 26374 D DlbEffectContext: setParam() received parameter EFFECT_PARAM_PROFILE
+12-03 02:38:26.575  1093 26374 D DlbEffectContext: setProfile(profile=5) stageIdx:-2113
+12-03 02:38:26.575  1093 26374 D DlbEffectContext: setParam() received parameter EFFECT_PARAM_PROFILE
+12-03 02:38:26.575  1093 26374 D DlbEffectContext: setProfile(profile=5) stageIdx:-2902
+12-03 02:38:26.575  1093 26374 D DlbEffectContext: setParam() received parameter EFFECT_PARAM_PROFILE
+12-03 02:38:26.575  1093 26374 D DlbEffectContext: setProfile(profile=5) stageIdx:-3702
+12-03 02:38:26.575  1093 26374 D DlbEffectContext: setParam() received parameter EFFECT_PARAM_PROFILE
+12-03 02:38:26.575  1093 26374 D DlbEffectContext: setProfile(profile=5) stageIdx:-29002
+12-03 02:38:26.575 19669 19669 I DolbyAtmosWrapper: setProfile() : for dolby atmos, 5
+12-03 02:38:26.575 19669 19669 I EffectManager: setEffectDolbyAtmos() : enable is false, mode is off (5)
+12-03 02:38:26.575 19669 19669 I AudioPathManager: loadAudioPath() : loaded audio path is speaker (0)
+12-03 02:38:26.575 19669 19669 I EffectManager: setEffectDolbyAtmos() : concert hall will be restored as 0
+12-03 02:38:26.576  1093 26374 I AudioSASecPlus: setGlobalEffectInfo changed mContentType = 1, mGlobalSAPlus = 0, mGlobalTubeAmp = 0, mGlobalConcertHall = 0 , mGlobalAudioHDR = 0
+12-03 02:38:26.576  1016  1879 I AudioSASecPlus: setGlobalEffectInfo changed mContentType = 1, mGlobalSAPlus = 0, mGlobalTubeAmp = 0, mGlobalConcertHall = 0 , mGlobalAudioHDR = 0
+12-03 02:38:26.576  1093 26374 I AudioSASecPlus: setGlobalEffectInfo changed mContentType = 1, mGlobalSAPlus = 0, mGlobalTubeAmp = 0, mGlobalConcertHall = 0 , mGlobalAudioHDR = 0
+12-03 02:38:26.576  1093 26374 I AudioSASecPlus: setGlobalEffectInfo changed mContentType = 1, mGlobalSAPlus = 0, mGlobalTubeAmp = 0, mGlobalConcertHall = 0 , mGlobalAudioHDR = 0
+12-03 02:38:26.576  1093 26374 I AudioSASecPlus: setGlobalEffectInfo changed mContentType = 1, mGlobalSAPlus = 0, mGlobalTubeAmp = 0, mGlobalConcertHall = 0 , mGlobalAudioHDR = 0
+12-03 02:38:26.576  1093 26374 I AudioSASecPlus: setGlobalEffectInfo changed mContentType = 1, mGlobalSAPlus = 0, mGlobalTubeAmp = 0, mGlobalConcertHall = 0 , mGlobalAudioHDR = 0
+12-03 02:38:26.577 19669 19669 I EffectManager: isSupportDolbyAtmosOnThisAudioPath() : path is speaker (0)
+12-03 02:38:26.577 19669 19669 I EffectManager: isSupportDolbyAtmosOnThisAudioPath() : speaker type is stereo
+12-03 02:38:26.577 19669 19669 I PreferencesManager: getDolbyAtmosForGamingSwitch() : default value is 1
+12-03 02:38:26.577 19669 19669 I AudioPathManager: loadAudioPath() : loaded audio path is speaker (0)
+12-03 02:38:26.577 19669 19669 I EffectManager: isSupportDolbyAtmosOnThisAudioPath() : path is speaker (0)
+12-03 02:38:26.577 19669 19669 I EffectManager: isSupportDolbyAtmosOnThisAudioPath() : speaker type is stereo
+12-03 02:38:26.577 19669 19669 I AudioManager: setParameters keyValuePairs = g_effect_game_dolby_enable=1
+12-03 02:38:26.577  1093 26374 V APM_AudioPolicyManager: setAudioPolicyConfig: g_effect_game_dolby_enable=1
+12-03 02:38:26.578  1093 26374 D DlbEffectContext: setParam() received parameter EFFECT_PARAM_ENABLE
+12-03 02:38:26.578  1093 26374 D DlbEffectContext: setParam() received parameter EFFECT_PARAM_ENABLE
+12-03 02:38:26.579  1093 26374 D DlbEffectContext: setParam() received parameter EFFECT_PARAM_PROFILE
+12-03 02:38:26.579  1093 26374 D DlbEffectContext: setParam() received parameter EFFECT_PARAM_PROFILE
+12-03 02:38:26.579 19669 19669 I DolbyAtmosWrapper: setProfile() : for dolby atmos for gaming, 4
+12-03 02:38:26.579 19669 19669 I AudioPathManager: loadAudioPath() : loaded audio path is speaker (0)
+12-03 02:38:26.579 19669 19669 I RestrictModeUtil: isOwnerMode() : user id is 0
+12-03 02:38:26.580 19669 19669 I RestrictModeUtil: isDexMode() : DeX mode is off
+12-03 02:38:26.580 19669 19669 I RestrictModeUtil: isEmergencyMode() : emergency mode is disabled
+12-03 02:38:26.581  1016  1879 D AudioSAEffectOffload: offload_param_dump() : status[-1] value[ SA,2,0,0,0,0,0,2,2,3,-2,-4,0,0,0,0,0,0,4,4,1,1,0,0,0,0,0 ] 
+12-03 02:38:26.582 19669 19669 I SoundAliveWrapper: setEqualizer() : preset is pop (1), levels for 9 bands are 0 0 0 0 2 2 3 -2 -4 
+12-03 02:38:26.582 19669 19669 I EffectManager: updateEqualizerAdvancedState() : this device doesn't support advanced equalizer
+12-03 02:38:26.582 19669 19669 I AudioPathManager: loadAudioPath() : loaded audio path is speaker (0)
+12-03 02:38:26.583 19669 19669 I EffectManager: isSupportUHQUpscalerOnCurrentAudioPath() : path is speaker (0), device type is builtin speaker (2)
+12-03 02:38:26.583 19669 19669 I EffectManager: updateUHQUpscalerState() : uhq upscaler is not available on current audio path
+12-03 02:38:26.583 19669 19669 I EffectManager: updateUHQUpscalerState() : audio path is speaker, so skip writing mode to settings db
+12-03 02:38:26.583 19669 19669 I LocalBroadcastManager: sendLocalBroadcast() : action is 1
+12-03 02:38:26.583 19669 19669 I AudioManagerWrapper: getCurrentMediaVolume() : current media volume is 0
+12-03 02:38:26.583 19669 19669 I DVFSHelper: handleScreenStateChanged() : current media volume is 0, so no need to boost cpu
+12-03 02:38:26.608  4808  4808 I SDHMS:LOAD: type: LoadsFreqs, value: 0:23:0:1140480:2841600:844800:1097088:2419200:710400:305:305:305
+12-03 02:38:26.615  1093  1884 I SoundAlive_Interface a64: [ 3 ][ 48000 ]Set_USER_EQ() : 0, 0, 0, 0, 2, 2, 3, -2, -4
+12-03 02:38:26.615  1093  1884 I SoundAlive_PrePost: [ 3 ][ 48000 ]Set_UI_Tab 1
+12-03 02:38:26.615  1093  1884 I SoundAlive_PrePost: [ 3 ][ 48000 ]Set_USER_EQ() : 0, 0, 0, 0, 2, 2, 3, -2, -4
+12-03 02:38:26.615  1093  1884 I SoundAlive_Interface a64: [ 3 ][ 48000 ]Set_Preset() Preset : 0  
+12-03 02:38:26.615  1093  1884 I SoundAlive_PrePost: [ 3 ][ 48000 ]Set_Preset()  Preset : 0
+12-03 02:38:26.615  1093  1884 I SoundAlive_Interface a64: [ 3 ][ 48000 ]Set_User_CH() : 0
+12-03 02:38:26.615  1093  1884 I SoundAlive_PrePost: [ 3 ][ 48000 ]Set_User_CH() OnOff : 0
+12-03 02:38:26.666  2442  2442 I wpa_supplicant: Heartbeat 12090
+12-03 02:38:26.727  1029 31091 I sensors-hal: handle_sns_std_sensor_event:276, [SSC_LIGHT] P: 0(0),m:0,a:0,b:0,c:0,d:0,ag:0,dg:60,it:1824,br:17
+12-03 02:38:26.904  1024  1024 I android.hardware.health@2.1-service-samsung: updateLrpSysfs: write: 299
+12-03 02:38:27.085 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:38:27.086 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:38:28.087 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:38:28.089 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:38:28.235   696   696 D io_stats: !@   8,0 r 52161131 880785856 w 7201248 93106852 d 4204000 77419960 f 0 0 iot 7070472 0 th 0 0 0 pt 0 inp 0 0 93093.781
+12-03 02:38:28.485  1225  2236 D SGM:GameManager: identifyForegroundApp. com.termux, mCurrentUserId: 0, callerUserId: 0
+12-03 02:38:28.485  1225  2236 D SGM:PkgDataHelper: getGamePkgData(). com.termux
+12-03 02:38:28.486 23151 23219 I PolicyManager: [#CMH#] Is foreground game app: false
+12-03 02:38:29.061 26476 26476 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.telemetry.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-03 02:38:29.065  1225  2236 W ProcessStats: Tracking association SourceState{27d06e3 system/1000 BTopFgs #343044} whose proc state 2 is better than process ProcessState{99edd7b com.kms.free/10413 pkg=com.kms.free} proc state 3 (35 skipped)
+12-03 02:38:29.091 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:38:29.092 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:38:29.327  1225  4205 D SemWifiUsabilityStatsMonitor: onWifiUsabilityStats - seqNum 23034, isSameBssidAndFreq true
+12-03 02:38:29.329  1225  2348 I SemWifiLinkQualityMonitor: Link Qos Query: 0.009 ms / 897.785 Mbps (1200 / 0.002 / 1.000)
+12-03 02:38:29.766  1029 31091 I sensors-hal: handle_sns_std_sensor_event:276, [SSC_LIGHT] P: 0(0),m:0,a:0,b:0,c:0,d:0,ag:0,dg:60,it:1824,br:17
+12-03 02:38:30.094 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:38:30.097 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:38:30.236   696   696 D io_stats: !@   8,0 r 52161137 880785956 w 7201264 93107252 d 4204000 77419960 f 0 0 iot 7070484 0 th 0 0 0 pt 0 inp 0 0 93095.782
+12-03 02:38:30.871  1106  1181 I VSyncReactor: Current= 60, TransitioningTo= 60, hwcPeriod= 60, Distance= 0
+12-03 02:38:30.947  1225  3550 D FreecessController: com.google.android.gm(10246) is important[!isUidIdle]
+12-03 02:38:30.948  1225  3550 D FreecessController: ch.protonmail.android(10354) is important[!isUidIdle]
+12-03 02:38:30.948 19660 19660 D pulseaudio: PlayerBase::stop() from IPlayer
+12-03 02:38:30.949 19660 19660 D AudioTrack: stop(777): called with 216972 frames delivered
+12-03 02:38:31.052  1093  1381 V APM_AudioPolicyManager: stopOutput portId 777
+12-03 02:38:31.052  1093  1381 V APM_AudioPolicyManager: stopOutput() output 29, stream 3, session 6505
+12-03 02:38:31.053  1093  1381 V APM_AudioPolicyManager: setBeaconMute(1) mBeaconMuteRefCount=0 mBeaconPlayingRefCount=0
+12-03 02:38:31.053  1093  1381 V APM_AudioPolicyManager: getNewOutputDevices selected devices AUDIO_DEVICE_NONE
+12-03 02:38:31.054  1093  1381 V APM_AudioPolicyManager: setOutputDevices device AUDIO_DEVICE_NONE delayMs 96
+12-03 02:38:31.054  1093  1381 V APM_AudioPolicyManager: setOutputDevices() prevDevice {AUDIO_DEVICE_OUT_SPEAKER, @:}
+12-03 02:38:31.057  1093  1381 V APM_AudioPolicyManager: setOutputDevices setting same device AUDIO_DEVICE_NONE or null device, force=0, patch handle=8
+12-03 02:38:31.061  1093  1381 V APM_AudioPolicyManager: selectOutputForMusicEffects selected output 13
+12-03 02:38:31.063  1016  1908 V sec_audio_hw: sec_dev_set_parameters : l_stream_music_active=false
+12-03 02:38:31.063  1016  1908 D audio_hw_primary: adev_set_parameters: enter: l_stream_music_active=false
+12-03 02:38:31.064  1016  1908 D audio_hw_hfp: hfp_set_parameters: enter
+12-03 02:38:31.064  1016  1908 V audio_hw_sec: sec_set_parameters: enter
+12-03 02:38:31.064  1016  1908 D AudioSAEffectOffload: update offload effect: VM,0,0,0,0,2,0
+12-03 02:38:31.064  1016  1908 D AudioSAEffectOffload: update offload effect: VM reset mixer with all 0
+12-03 02:38:31.064  1016  1908 D audio_hw_extn: audio_extn_fm_set_parameters: Enter
+12-03 02:38:31.064  1016  1908 D audio_hw_primary: adev_set_parameters: exit with code(0)
+12-03 02:38:31.065  1016  1046 I Audio_a2dpsink_hw: adev_set_parameters: kevpairs=[l_stream_music_active=false]
+12-03 02:38:31.099 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:38:31.100 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:38:32.102 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:38:32.103 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:38:32.237   696   696 D io_stats: !@   8,0 r 52161186 880786772 w 7201292 93107712 d 4204000 77419960 f 0 0 iot 7070516 0 th 0 0 0 pt 0 inp 0 0 93097.783
+12-03 02:38:32.311  1225  3550 D FreecessController: com.sec.android.app.myfiles(10113) is important[!isUidIdle]
+12-03 02:38:32.353  1225  4205 D SemWifiUsabilityStatsMonitor: onWifiUsabilityStats - seqNum 23035, isSameBssidAndFreq true
+12-03 02:38:32.356  2496  2496 D NetworkController.WifiSignalController: notifyListener: visible=true, connected=true, inetCondition=1, isDefault=true, wifiTestReported=true, receivedInetCondition=-1, hideDuringMobileSwitching=false
+12-03 02:38:32.358  1225  2348 I SemWifiLinkQualityMonitor: Link Qos query: inf. ms / 0 Mbps
+12-03 02:38:32.377  1106  1181 I VSyncReactor: Current= 60, TransitioningTo= 60, hwcPeriod= 60, Distance= 0
+12-03 02:38:32.805  1029 31091 I sensors-hal: handle_sns_std_sensor_event:276, [SSC_LIGHT] P: 0(0),m:0,a:0,b:0,c:0,d:0,ag:0,dg:60,it:1824,br:17
+12-03 02:38:33.105 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:38:33.106 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:38:33.985  1016  1046 D audio_hw_primary: out_standby: enter: stream (0xf5fbd800) usecase(2: low-latency-playback)
+12-03 02:38:34.006  1225  1225 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@b1a4532
+12-03 02:38:34.031  1016  1046 D audio_hw_primary: disable_audio_route: reset and update mixer path: low-latency-playback speaker
+12-03 02:38:34.032  1016  1046 E soundtrigger: audio_extn_sound_trigger_update_stream_status: invalid input device 0x0, for event 2
+12-03 02:38:34.032  1016  1046 D soundtrigger: audio_extn_sound_trigger_update_stream_status: uc_info->id 2 of type 0 for Event 2, with Raise=0
+12-03 02:38:34.032  1016  1046 D sm8250_platform: platform_split_snd_device: snd_device(2) num devices(0) new_snd_devices(0)
+12-03 02:38:34.032  1016  1046 I sm8250_platform: platform_get_custom_mtmx_params: no matching param with id 0 ip_ch 2 op_ch 2 uc_id 2 snd_dev 2
+12-03 02:38:34.032  1016  1046 D hardware_info: hw_info_append_hw_type : device_name = speaker
+12-03 02:38:34.032  1016  1046 D audio_hw_primary: disable_snd_device: snd_device(2: dual-speaker)
+12-03 02:38:34.032  1016  1046 V audio_hw_sec: sec_dsm_spkr_prot_control_tx_topology() enable:0, dsm_is_enabled:1
+12-03 02:38:34.043  1016  1046 D hardware_info: hw_info_append_hw_type : device_name = vi-feedback
+12-03 02:38:34.043  1016  1046 D audio_hw_primary: disable_snd_device: snd_device(299: vi-feedback)
+12-03 02:38:34.043  1016  1046 I soundtrigger: audio_extn_sound_trigger_update_device_status: device 0x12b of type 1 for Event 0, with Raise=0
+12-03 02:38:34.043  1016  1046 D audio_hw_primary: disable_audio_route: reset and update mixer path: spkr-vi-feedback
+12-03 02:38:34.043  1016  1046 D soundtrigger: audio_extn_sound_trigger_update_stream_status: uc_info->id 79 of type 1 for Event 2, with Raise=0
+12-03 02:38:34.043  1016  1046 V audio_hw_sec: sec_dsm_spkr_prot_control_tx_topology() dsm disabled
+12-03 02:38:34.049  1016  1046 I soundtrigger: audio_extn_sound_trigger_update_device_status: device 0x2 of type 0 for Event 0, with Raise=0
+12-03 02:38:34.049  1016  1046 D audio_hw_primary: out_standby: exit
+12-03 02:38:34.108 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:38:34.109 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:38:34.157  1225  2236 I EDMNativeHelperService: isScreenCaptureEnabled
+12-03 02:38:34.163  1225  2236 D RestrictionPolicy: isScreenCaptureEnabled : ret=true userId=0
+12-03 02:38:34.164 19689 19689 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-03 02:38:34.238   696   696 D io_stats: !@ 179,0 r 19241 883198 w 397 56553 d 0 0 f 0 0 iot 48008 0 th 0 0 0 pt 0 inp 0 0 93099.783
+12-03 02:38:34.238   696   696 D io_stats: !@   8,0 r 52161414 880791428 w 7201292 93107712 d 4204000 77419960 f 0 0 iot 7070568 0 th 0 0 0 pt 0 inp 0 0 93099.784
+12-03 02:38:34.254   627   638 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-03 02:38:35.111 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:38:35.114 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:38:35.190  1029 31120 I sensors-hal: handle_sns_client_event:252, auto_rotation_debug_2 mode,255, type,1,0 acc,0.709,0.160,9.617, ar,0, ver,10
+12-03 02:38:35.425  1225  4205 D SemWifiUsabilityStatsMonitor: onWifiUsabilityStats - seqNum 23036, isSameBssidAndFreq true
+12-03 02:38:35.430  1225  2348 I SemWifiLinkQualityMonitor: Link Qos Query: 0.009 ms / 902.167 Mbps (1200 / 0.002 / 1.000)
+12-03 02:38:35.430  2496  2496 D NetworkController.WifiSignalController: notifyListener: visible=true, connected=true, inetCondition=1, isDefault=true, wifiTestReported=true, receivedInetCondition=-1, hideDuringMobileSwitching=false
+12-03 02:38:35.440  1106  1181 I VSyncReactor: Current= 60, TransitioningTo= 60, hwcPeriod= 60, Distance= 0
+12-03 02:38:35.848  1029 31091 I sensors-hal: handle_sns_std_sensor_event:276, [SSC_LIGHT] P: 0(0),m:0,a:0,b:0,c:0,d:0,ag:0,dg:60,it:1824,br:17
+12-03 02:38:35.918  1032 19564 I HYPER-HAL: [RequestManager.cpp]releaseLocked(): Released ID : 773164
+12-03 02:38:36.118 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:38:36.121 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:38:36.239   696   696 D io_stats: !@   8,0 r 52161483 880793604 w 7201301 93107856 d 4204000 77419960 f 0 0 iot 7070596 0 th 0 0 0 pt 0 inp 0 0 93101.784
+12-03 02:38:36.250 26476 19502 D ConnectivityManager: StackLog: [android.net.ConnectivityManager.reportNetworkConnectivity(ConnectivityManager.java:3687)] [cotn.a(:com.google.android.gms@264531029@26.45.31 (190400-1020418964):15)] [cowg.m(:com.google.android.gms@264531029@26.45.31 (190400-1020418964):6)] [couq.b(:com.google.android.gms@264531029@26.45.31 (190400-1020418964):517)] [covt.run(:com.google.android.gms@264531029@26.45.31 (190400-1020418964):13)] [cowr.run(:com.google.android.gms@264531029@26.45.31 (190400-1020418964):6)] [icaf.run(:com.google.android.gms@264531029@26.45.31 (190400-1020418964):23)] [bshk.d(:com.google.android.gms@264531029@26.45.31 (190400-1020418964):50)] [bshk.c(:com.google.android.gms@264531029@26.45.31 (190400-1020418964):5)] [bshk.run(:com.google.android.gms@264531029@26.45.31 (190400-1020418964):32)] [java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1154)] [java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:652)] [bsnl.run(:com.google.android.gms@264531029@26.45.31 (190400-1020418964):8)] [java.lang.Thread.run(Thread.java:1564)]
+12-03 02:38:36.272 26476 19503 I AlarmManager: setExactAndAllowWhileIdle [name: FcmRetry type: 2 triggerAtMillis: 204044573]
+12-03 02:38:36.278  1225  1653 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10246; state: DISABLED
+12-03 02:38:36.278  1225  1653 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10246; state: DISABLED
+12-03 02:38:36.278  1225  1653 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10246; state: ENABLED
+12-03 02:38:36.279  1225  1656 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10246; state: ENABLED
+12-03 02:38:36.288  2496  2595 D MobileStatusTracker(0/1): onSignalStrengthsChanged level=4, vendorLevel=5
+12-03 02:38:36.291  2496  2595 D MobileSignalController(0/1): notifyListener: enabled=true, connected=true, dataConnected=false, networkType=LTE (LTE_TMO), emergencyOnly=false, roaming=false, isDefault=false, dataActivity=, level=5, ca=false, mmWave=false, disabledDataIcon=false, simCard=ETC
+12-03 02:38:36.291  2496  2595 D NetworkController: SignalStrength from intent slotId=0
+12-03 02:38:36.299   916   916 D Zygote  : Forked child process 19695
+12-03 02:38:36.299  1225  1656 D DeviceReportingSecurityChecker: mIsICDStatus === true mIsSim == false mIsMyAccountSignature== true mIsEchoAppSignature== true mIsSprintHubSignature== false
+12-03 02:38:36.299  1225  1656 I ActivityManager: Start proc 19695:com.google.android.gm/u0a246 for broadcast {com.google.android.gm/com.google.firebase.iid.FirebaseInstanceIdReceiver}
+12-03 02:38:36.335 19695 19695 I ogle.android.gm: Using CollectorTypeCC GC.
+12-03 02:38:36.357 19695 19695 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-03 02:38:36.359 19695 19695 D ActivityThread: setConscryptValidator
+12-03 02:38:36.359 19695 19695 D ActivityThread: setConscryptValidator - put
+12-03 02:38:36.366 13516 13522 I adbd    : jdwp connection from 19695
+12-03 02:38:36.367  1225  2236 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10246; state: DISABLED
+12-03 02:38:36.368  1225  2236 I ActivityManager: DSS OFF for com.google.android.gm
+12-03 02:38:36.377  1225  2236 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10774; state: DISABLED
+12-03 02:38:36.378  1225  2236 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10774; state: DISABLED
+12-03 02:38:36.384 19695 19695 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10246; state: ENABLED
+12-03 02:38:36.397 19695 19695 D nativeloader: Configuring clns-4 for other apk /system/framework/org.apache.http.legacy.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~tQ99OyVVeHlG6h_g7zqsJA==/com.google.android.gm-lBljCWhBfZFbsrTUIOAHNQ==/lib/arm64:/data/app/~~tQ99OyVVeHlG6h_g7zqsJA==/com.google.android.gm-lBljCWhBfZFbsrTUIOAHNQ==/base.apk!/lib/arm64-v8a:/data/app/~~tQ99OyVVeHlG6h_g7zqsJA==/com.google.android.gm-lBljCWhBfZFbsrTUIOAHNQ==/split_config.arm64_v8a.apk!/lib/arm64-v8a:/data/app/~~tQ99OyVVeHlG6h_g7zqsJA==/com.google.android.gm-lBljCWhBfZFbsrTUIOAHNQ==/split_config.es.apk!/lib/arm64-v8a:/data/app/~~tQ99OyVVeHlG6h_g7zqsJA==/com.google.android.gm-lBljCWhBfZFbsrTUIOAHNQ==/split_config.xxhdpi.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gm
+12-03 02:38:36.397 19695 19695 D nativeloader: Extending system_exposed_libraries: libhumantracking.arcsoft.so:libPortraitDistortionCorrection.arcsoft.so:libPortraitDistortionCorrectionCali.arcsoft.so:libface_landmark.arcsoft.so:libFacialStickerEngine.arcsoft.so:libveengine.arcsoft.so:lib_pet_detection.arcsoft.so:libhigh_res.arcsoft.so:libimage_enhancement.arcsoft.so:liblow_light_hdr.arcsoft.so:libhigh_dynamic_range.arcsoft.so:libsuperresolution.arcsoft.so:libFacialAttributeDetection.arcsoft.so:libobjectcapture_jni.arcsoft.so:libobjectcapture.arcsoft.so:libBeauty_v4.camera.samsung.so:libexifa.camera.samsung.so:libjpega.camera.samsung.so:libOpenCv.camera.samsung.so:libVideoClassifier.camera.samsung.so:libtensorflowLite.dynamic_viewing.camera.samsung.so:libImageScreener.camera.samsung.so:libMyFilter.camera.samsung.so:libtflite2.myfilters.camera.samsung.so:libHIDTSnapJNI.camera.samsung.so:libSmartScan.camera.samsung.so:libRectify.camera.samsung.so:libDocRectifyWrapper.camera.samsung.so:libUltraWideDistortionCorrection.camera.samsung.so:libWideDistortionCorr
+12-03 02:38:36.474  1225  2163 D CompatibilityChangeReporter: Compat change id reported: 218533173; UID 10246; state: ENABLED
+12-03 02:38:36.530 19695 19695 W ogle.android.gm: Failed to find entry 'classes.dex': Entry not found
+12-03 02:38:36.532 19695 19695 W ogle.android.gm: Failed to find entry 'classes.dex': Entry not found
+12-03 02:38:36.533 19695 19695 W ogle.android.gm: Failed to find entry 'classes.dex': Entry not found
+12-03 02:38:36.534 19695 19695 D nativeloader: Configuring clns-5 for other apk /data/app/~~tQ99OyVVeHlG6h_g7zqsJA==/com.google.android.gm-lBljCWhBfZFbsrTUIOAHNQ==/base.apk:/data/app/~~tQ99OyVVeHlG6h_g7zqsJA==/com.google.android.gm-lBljCWhBfZFbsrTUIOAHNQ==/split_config.arm64_v8a.apk:/data/app/~~tQ99OyVVeHlG6h_g7zqsJA==/com.google.android.gm-lBljCWhBfZFbsrTUIOAHNQ==/split_config.es.apk:/data/app/~~tQ99OyVVeHlG6h_g7zqsJA==/com.google.android.gm-lBljCWhBfZFbsrTUIOAHNQ==/split_config.xxhdpi.apk. target_sdk_version=37, uses_libraries=libOpenCL.so:libcdsprpc.so, library_path=/data/app/~~tQ99OyVVeHlG6h_g7zqsJA==/com.google.android.gm-lBljCWhBfZFbsrTUIOAHNQ==/lib/arm64:/data/app/~~tQ99OyVVeHlG6h_g7zqsJA==/com.google.android.gm-lBljCWhBfZFbsrTUIOAHNQ==/base.apk!/lib/arm64-v8a:/data/app/~~tQ99OyVVeHlG6h_g7zqsJA==/com.google.android.gm-lBljCWhBfZFbsrTUIOAHNQ==/split_config.arm64_v8a.apk!/lib/arm64-v8a:/data/app/~~tQ99OyVVeHlG6h_g7zqsJA==/com.google.android.gm-lBljCWhBfZFbsrTUIOAHNQ==/split_config.es.apk!/lib/arm64-v8a:/data/app/~~tQ99OyVVeHlG6h_g7zqsJA==/com.google
+12-03 02:38:36.553 19695 19695 D nativeloader: Load libframework-connectivity-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity.jar: ok
+12-03 02:38:36.560 19695 19695 V GraphicsEnvironment: ANGLE Developer option for 'com.google.android.gm' set to: 'default'
+12-03 02:38:36.560 19695 19695 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.gm: false
+12-03 02:38:36.561 19695 19695 V GraphicsEnvironment: App is not on the allowlist for updatable production driver.
+12-03 02:38:36.565 19695 19695 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-03 02:38:36.573 19695 19695 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-03 02:38:36.615 19695 19695 W AndroidLoggerBackend: AndroidLoggerBackend configured with enableAndroidLogger:false; no logs will be emitted.
+12-03 02:38:36.674  2442  2442 I wpa_supplicant: Heartbeat 12091
+12-03 02:38:36.701  1225  2236 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10246; state: DISABLED
+12-03 02:38:36.732  4808  4808 I SDHMS:LOAD: type: LoadsFreqs, value: 0:11:0:869376:2073600:844800:834048:2150400:710400:305:305:305
+12-03 02:38:36.740  1225 19707 D WifiConnectivityMonitor.DnsThread:  [|206] []
+12-03 02:38:36.740  1225  2366 D WifiConnectivityMonitor.NetworkStatsAnalyzer: DNS resultType : 0, responseTime : 206
+12-03 02:38:36.744  1225  2364 D OpenNetworkQos[4.00]: updateBssidLatestDnsResultType - result: 0
+12-03 02:38:36.744  1225  2364 D OpenNetworkQos[4.00]: updateBssidNoInternet: mBssidNoInternet = false
+12-03 02:38:36.744  1225  2364 D OpenNetworkQos[4.00]: getOpenNetworkQosNoInternetStatus: false
+12-03 02:38:36.744  1225  2364 D OpenNetworkQos[4.00]: getOpenNetworkQosScores: 30 0 0 
+12-03 02:38:36.744  1225  2364 D SettingsProvider: isChangeAllowed() : name = wifi_wcm_qos_sharing_score_summary
+12-03 02:38:36.745  1225  2364 I WifiProfileShare: network QoS data was changed (internet), updateQoSData networkType: true, qosData: false
+12-03 02:38:36.745  1225  3605 D WifiProfileShare: nearby scanning settings stop
+12-03 02:38:36.745  1225  3605 V WifiProfileShare.Caster: checkAndGetShareData - nearby scanning
+12-03 02:38:36.785 19695 19728 D nativeloader: Load /data/app/~~tQ99OyVVeHlG6h_g7zqsJA==/com.google.android.gm-lBljCWhBfZFbsrTUIOAHNQ==/split_config.arm64_v8a.apk!/lib/arm64-v8a/libnative_crash_handler_jni.so using class loader ns clns-5 (caller=/data/app/~~tQ99OyVVeHlG6h_g7zqsJA==/com.google.android.gm-lBljCWhBfZFbsrTUIOAHNQ==/base.apk!classes2.dex): ok
+12-03 02:38:36.787 19695 19725 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10246; state: ENABLED
+12-03 02:38:36.812  1225  2236 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10230; state: DISABLED
+12-03 02:38:36.812  1225  2236 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10230; state: DISABLED
+12-03 02:38:36.812  1225  2236 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10230; state: DISABLED
+12-03 02:38:36.812  1225  2236 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10230; state: ENABLED
+12-03 02:38:36.813  1225  1656 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10230; state: ENABLED
+12-03 02:38:36.826   916   916 D Zygote  : Forked child process 19749
+12-03 02:38:36.827  1225  1656 D DeviceReportingSecurityChecker: mIsICDStatus === true mIsSim == false mIsMyAccountSignature== true mIsEchoAppSignature== true mIsSprintHubSignature== false
+12-03 02:38:36.827  1225  1656 I ActivityManager: Start proc 19749:com.google.process.gservices/u0a230 for content provider {com.google.android.gsf/com.google.android.gsf.gservices.GservicesProvider}
+12-03 02:38:36.841  1225  2236 D PackageManager: setEnabledSetting : userId = 0 packageName = com.google.android.gm cmp = com.google.android.libraries.communications.conference.ui.intents.ChitChatGatewayActivity newState = 1 callingPackage = 10246/com.google.android.gm
+12-03 02:38:36.844  1225  2236 D ApplicationPolicy: getApplicationStateEnabled : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.845  1225  2236 D ApplicationPolicy: getApplicationComponentState : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.850 19749 19749 I ocess.gservices: Using CollectorTypeCC GC.
+12-03 02:38:36.852 26476 26476 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.common.telemetry.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-03 02:38:36.856 19749 19749 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-03 02:38:36.857 19749 19749 D ActivityThread: setConscryptValidator
+12-03 02:38:36.858 19749 19749 D ActivityThread: setConscryptValidator - put
+12-03 02:38:36.860  1225  2236 I ActivityManager: DSS OFF for com.google.android.gsf
+12-03 02:38:36.866 19749 19749 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10230; state: ENABLED
+12-03 02:38:36.868  1225  4990 D CompatibilityChangeReporter: Compat change id reported: 74210811; UID 10246; state: ENABLED
+12-03 02:38:36.881  1225  4990 I GenerationRegistry: mBackingStore.isClosed() : false
+12-03 02:38:36.891 19749 19749 D nativeloader: Configuring clns-shared-4 for other apk /system/framework/org.apache.http.legacy.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/system/system_ext/priv-app/GoogleServicesFramework/lib/arm64:/system/system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk!/lib/arm64-v8a:/system/lib64:/system/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gsf:/system/system_ext/priv-app/GoogleServicesFramework:/system/lib64:/system/system_ext/lib64
+12-03 02:38:36.891 19749 19749 D nativeloader: Extending system_exposed_libraries: libhumantracking.arcsoft.so:libPortraitDistortionCorrection.arcsoft.so:libPortraitDistortionCorrectionCali.arcsoft.so:libface_landmark.arcsoft.so:libFacialStickerEngine.arcsoft.so:libveengine.arcsoft.so:lib_pet_detection.arcsoft.so:libhigh_res.arcsoft.so:libimage_enhancement.arcsoft.so:liblow_light_hdr.arcsoft.so:libhigh_dynamic_range.arcsoft.so:libsuperresolution.arcsoft.so:libFacialAttributeDetection.arcsoft.so:libobjectcapture_jni.arcsoft.so:libobjectcapture.arcsoft.so:libBeauty_v4.camera.samsung.so:libexifa.camera.samsung.so:libjpega.camera.samsung.so:libOpenCv.camera.samsung.so:libVideoClassifier.camera.samsung.so:libtensorflowLite.dynamic_viewing.camera.samsung.so:libImageScreener.camera.samsung.so:libMyFilter.camera.samsung.so:libtflite2.myfilters.camera.samsung.so:libHIDTSnapJNI.camera.samsung.so:libSmartScan.camera.samsung.so:libRectify.camera.samsung.so:libDocRectifyWrapper.camera.samsung.so:libUltraWideDistortionCorrection.camera.samsung.so:libWideDistortionCorr
+12-03 02:38:36.907 19749 19749 D nativeloader: Configuring clns-shared-5 for other apk /system/system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk. target_sdk_version=33, uses_libraries=, library_path=/system/system_ext/priv-app/GoogleServicesFramework/lib/arm64:/system/system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk!/lib/arm64-v8a:/system/lib64:/system/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gsf:/system/system_ext/priv-app/GoogleServicesFramework:/system/lib64:/system/system_ext/lib64
+12-03 02:38:36.925 26476 26476 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.auth.aang.events.services.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-03 02:38:36.939 19749 19749 D nativeloader: Load libframework-connectivity-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity.jar: ok
+12-03 02:38:36.942  1024  1024 I android.hardware.health@2.1-service-samsung: updateLrpSysfs: write: 300
+12-03 02:38:36.950 19749 19749 V GraphicsEnvironment: ANGLE Developer option for 'com.google.android.gsf' set to: 'default'
+12-03 02:38:36.950 19749 19749 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.gsf: false
+12-03 02:38:36.954 19749 19749 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-03 02:38:36.955  1225  4990 D PackageManager: setEnabledSetting : userId = 0 packageName = com.google.android.gm cmp = com.google.android.apps.dynamite.features.hub.navigation.PeopleActivity newState = 1 callingPackage = 10246/com.google.android.gm
+12-03 02:38:36.956  1225  4990 D ApplicationPolicy: getApplicationStateEnabled : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.956  1225  4990 D ApplicationPolicy: getApplicationComponentState : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.957  1225  4990 D PackageManager: setEnabledSetting : userId = 0 packageName = com.google.android.gm cmp = com.google.android.apps.dynamite.features.hub.navigation.RoomsActivity newState = 1 callingPackage = 10246/com.google.android.gm
+12-03 02:38:36.957  1225  4990 D ApplicationPolicy: getApplicationStateEnabled : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.957  1225  4990 D ApplicationPolicy: getApplicationComponentState : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.958  1225  2236 D PackageManager: setEnabledSetting : userId = 0 packageName = com.google.android.gm cmp = com.google.android.apps.dynamite.services.notification.NotificationService newState = 1 callingPackage = 10246/com.google.android.gm
+12-03 02:38:36.958  1225  2236 D ApplicationPolicy: getApplicationStateEnabled : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.959  1225  2236 D ApplicationPolicy: getApplicationComponentState : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.959 19749 19749 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-03 02:38:36.959  1225  2236 D PackageManager: setEnabledSetting : userId = 0 packageName = com.google.android.gm cmp = com.google.android.apps.dynamite.DynamiteDeepLinkMultiple newState = 1 callingPackage = 10246/com.google.android.gm
+12-03 02:38:36.960  1225  2236 D ApplicationPolicy: getApplicationStateEnabled : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.960  1225  2236 D ApplicationPolicy: getApplicationComponentState : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.960  1225  2236 D PackageManager: setEnabledSetting : userId = 0 packageName = com.google.android.gm cmp = com.google.android.libraries.communications.conference.ui.callui.SingleCallActivity newState = 1 callingPackage = 10246/com.google.android.gm
+12-03 02:38:36.961  1225  2236 D ApplicationPolicy: getApplicationStateEnabled : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.961  1225  2236 D ApplicationPolicy: getApplicationComponentState : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.963  1225  4990 D PackageManager: setEnabledSetting : userId = 0 packageName = com.google.android.gm cmp = com.google.android.libraries.communications.conference.ui.callui.chat.ChatActivity newState = 1 callingPackage = 10246/com.google.android.gm
+12-03 02:38:36.963  1225  4990 D ApplicationPolicy: getApplicationStateEnabled : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.963  1225  4990 D ApplicationPolicy: getApplicationComponentState : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.965  1225  2527 D PackageManager: setEnabledSetting : userId = 0 packageName = com.google.android.gm cmp = com.google.android.libraries.communications.conference.ui.intents.ChitChatGatewayActivity newState = 1 callingPackage = 10246/com.google.android.gm
+12-03 02:38:36.967  1225  2527 D ApplicationPolicy: getApplicationStateEnabled : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.968  1225  2527 D ApplicationPolicy: getApplicationComponentState : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.969  1225  2236 D PackageManager: setEnabledSetting : userId = 0 packageName = com.google.android.gm cmp = com.google.android.libraries.communications.conference.ui.greenroom.GreenroomActivity newState = 1 callingPackage = 10246/com.google.android.gm
+12-03 02:38:36.969  1225  2236 D ApplicationPolicy: getApplicationStateEnabled : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.969  1225  2236 D ApplicationPolicy: getApplicationComponentState : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.970  1225  2236 D PackageManager: setEnabledSetting : userId = 0 packageName = com.google.android.gm cmp = com.google.android.libraries.communications.conference.ui.largescreen.HomeActivity newState = 1 callingPackage = 10246/com.google.android.gm
+12-03 02:38:36.971  1225  2236 D ApplicationPolicy: getApplicationStateEnabled : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.971  1225  2236 D ApplicationPolicy: getApplicationComponentState : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.971  1225  2236 D PackageManager: setEnabledSetting : userId = 0 packageName = com.google.android.gm cmp = com.google.android.libraries.communications.conference.ui.intents.ConferenceUrlHandlerActivity newState = 1 callingPackage = 10246/com.google.android.gm
+12-03 02:38:36.972  1225  2236 D ApplicationPolicy: getApplicationStateEnabled : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.972  1225  2236 D ApplicationPolicy: getApplicationComponentState : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.973  1225  2236 D PackageManager: setEnabledSetting : userId = 0 packageName = com.google.android.gm cmp = com.google.android.libraries.communications.conference.ui.intents.TransferCallHandlerActivity newState = 1 callingPackage = 10246/com.google.android.gm
+12-03 02:38:36.973  1225  2236 D ApplicationPolicy: getApplicationStateEnabled : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.973  1225  2236 D ApplicationPolicy: getApplicationComponentState : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.974  1225  2527 D PackageManager: setEnabledSetting : userId = 0 packageName = com.google.android.gm cmp = com.google.android.libraries.communications.conference.ui.intents.ConferenceGatewayActivity newState = 1 callingPackage = 10246/com.google.android.gm
+12-03 02:38:36.974  1225  2527 D ApplicationPolicy: getApplicationStateEnabled : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.974  1225  2527 D ApplicationPolicy: getApplicationComponentState : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.975  1225  2527 D PackageManager: setEnabledSetting : userId = 0 packageName = com.google.android.gm cmp = com.google.android.libraries.communications.conference.ui.intents.AssistantNewUrlHandlerActivity newState = 1 callingPackage = 10246/com.google.android.gm
+12-03 02:38:36.975  1225  2527 D ApplicationPolicy: getApplicationStateEnabled : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.975  1225  2527 D ApplicationPolicy: getApplicationComponentState : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.976  1225  2527 D PackageManager: setEnabledSetting : userId = 0 packageName = com.google.android.gm cmp = com.google.android.libraries.communications.conference.ui.intents.LivestreamHandlerActivity newState = 1 callingPackage = 10246/com.google.android.gm
+12-03 02:38:36.976  1225  2527 D ApplicationPolicy: getApplicationStateEnabled : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.977  1225  2527 D ApplicationPolicy: getApplicationComponentState : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.977  1225  3412 D PackageManager: setEnabledSetting : userId = 0 packageName = com.google.android.gm cmp = com.google.android.libraries.communications.conference.ui.settings.SettingsActivity newState = 1 callingPackage = 10246/com.google.android.gm
+12-03 02:38:36.977  1225  3412 D ApplicationPolicy: getApplicationStateEnabled : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.978  1225  3412 D ApplicationPolicy: getApplicationComponentState : pkg = com.google.android.gm userId : 0
+12-03 02:38:36.978 26476 22651 I MdiSyncModule: (REDACTED) Receiving API connection from package '%s'...
+12-03 02:38:36.981 26476 22651 I MdiSyncModule: API connection successful!
+12-03 02:38:36.982 19749 19749 I GservicesProvider: Gservices pushing to system: true; secure/global: true
+12-03 02:38:36.984 26476 22651 I MdiSyncModule: (REDACTED) Receiving API connection from package '%s'...
+12-03 02:38:36.985  1225  3412 I GenerationRegistry: mBackingStore.isClosed() : false
+12-03 02:38:36.986 26476 22651 I MdiSyncModule: API connection successful!
+12-03 02:38:36.988  1225  4990 I GenerationRegistry: mBackingStore.isClosed() : false
+12-03 02:38:36.989 26476 22651 I MdiSyncModule: (REDACTED) Receiving API connection from package '%s'...
+12-03 02:38:36.991 26476 22651 I MdiSyncModule: API connection successful!
+12-03 02:38:36.993 26476 22651 I MdiSyncModule: (REDACTED) Receiving API connection from package '%s'...
+12-03 02:38:37.001 26476 22651 I MdiSyncModule: API connection successful!
+12-03 02:38:37.014  1225  3412 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.gservices.START pkg=com.google.android.gms } U=0: not found
+12-03 02:38:37.028  1225  4990 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@2f21221
+12-03 02:38:37.031 19749 19779 E GmsClient: unable to connect to service: com.google.android.gms.gservices.START on com.google.android.gms
+12-03 02:38:37.052 19695 19725 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10246; state: ENABLED
+12-03 02:38:37.090 26476 26476 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.auth.service.START pkg=com.google.android.gms }
+12-03 02:38:37.090 26476 26476 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.auth.service.START pkg=com.google.android.gms }
+12-03 02:38:37.122 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:38:37.123 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:38:37.215 19695 19742 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10246; state: ENABLED
+12-03 02:38:37.216  1225  2272 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10246; state: ENABLED
+12-03 02:38:37.230  1225  2272 I ActivityManager: Changes in 10096 19 to 5, 0 to 8
+12-03 02:38:37.241  1225  1651 I SemExecuteManagerService: onShortcutChanged: com.google.android.gm0
+12-03 02:38:37.247  1225  1255 I system_server: Background concurrent copying GC freed 20MB AllocSpace bytes, 51(9368KB) LOS objects, 14% free, 146MB/170MB, paused 106us,411us total 357.620ms
+12-03 02:38:37.247 19695 19807 D HttpFlagsLoader: Found application exporting HTTP flags: com.google.android.gms
+12-03 02:38:37.247 19695 19807 D HttpFlagsLoader: HTTP flags file path: /data/user_de/0/com.google.android.gms/app_httpflags/flags.binarypb
+12-03 02:38:37.257  1225  1257 W System  : A resource failed to call close. 
+12-03 02:38:37.258  1225  1257 W System  : A resource failed to call close. 
+12-03 02:38:37.265 19695 19807 I HttpFlagsLoader: HTTP flags log line (Impl): Using live production flag values from Google
+12-03 02:38:37.270  1225  1591 D SettingsProvider: isChangeAllowed() : name = enabled_notification_listeners
+12-03 02:38:37.272  1225  2346 I SemWifiServiceDetector: Traff. tracking started
+12-03 02:38:37.293 19695 19807 D ConnectivityManager: StackLog: [android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4740)] [android.net.ConnectivityManager.registerDefaultNetworkCallbackForUid(ConnectivityManager.java:5465)] [android.net.ConnectivityManager.registerDefaultNetworkCallback(ConnectivityManager.java:5432)] [android.net.http.internal.org.chromium.net.NetworkChangeNotifierAutoDetect$ConnectivityManagerDelegate.registerDefaultNetworkCallback(NetworkChangeNotifierAutoDetect.java:448)] [android.net.http.internal.org.chromium.net.NetworkChangeNotifierAutoDetect.register(NetworkChangeNotifierAutoDetect.java:1165)] [android.net.http.internal.org.chromium.net.NetworkChangeNotifierAutoDetect$RegistrationPolicy.register(NetworkChangeNotifierAutoDetect.java:932)] [android.net.http.internal.org.chromium.net.RegistrationPolicyAlwaysRegister.init(RegistrationPolicyAlwaysRegister.java:16)] [android.net.http.internal.org.chromium.net.NetworkChangeNotifierAutoDetect.<init>(NetworkChangeNotifierAutoDetect.java:1087)] [android.net.http.internal.org.chromium.net.NetworkChangeNotifier.setAutoDetectConnectivityStateInternal(NetworkChangeNotifier.java:223)] [android.net.http.internal.org.chromium.net.NetworkChangeNotifier.setAutoDetectConnectivityState(NetworkChangeNotifier.java:198)] [android.net.http.internal.org.chromium.net.impl.CronetLibraryLoader.initializeOnInitThread(CronetLibraryLoader.java:263)] [android.net.http.internal.org.chromium.net.impl.CronetLibraryLoader.lambda$ensureInitialized$0(CronetLibraryLoader.java:127)] [android.net.http.internal.org.chromium.net.impl.CronetLibraryLoader$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)]
+12-03 02:38:37.294  1225  2527 D ConnectivityService: requestNetwork for uid/pid:10246/19695 activeRequest: null callbackRequest: 11520 [NetworkRequest [ REQUEST id=11521, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10246 RequestorUid: 10246 RequestorPkg: com.google.android.gm UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOST|NC|LP
+12-03 02:38:37.295  1225  2289 D ConnectivityService:    accepting network in place of null for NetworkRequest [ REQUEST id=11521, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10246 RequestorUid: 10246 RequestorPkg: com.google.android.gm UnderlyingNetworks: Null] ]
+12-03 02:38:37.296  1225  2277 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=11521, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10246 RequestorUid: 10246 RequestorPkg: com.google.android.gm UnderlyingNetworks: Null] ]
+12-03 02:38:37.297  1225  2289 D ConnectivityService: Rematched networks [computed 0ms] [applied 1ms] [issued 1]
+12-03 02:38:37.297  1225  2277 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=11521, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10246 RequestorUid: 10246 RequestorPkg: com.google.android.gm UnderlyingNetworks: Null] ]
+12-03 02:38:37.297  1225  2289 D ConnectivityService: NetworkReassignment :
+12-03 02:38:37.297  1225  2289 D ConnectivityService:   11521 : null → 103
+12-03 02:38:37.297  1225  2277 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=11521, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10246 RequestorUid: 10246 RequestorPkg: com.google.android.gm UnderlyingNetworks: Null] ]
+12-03 02:38:37.297  1225  2277 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=11521, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10246 RequestorUid: 10246 RequestorPkg: com.google.android.gm UnderlyingNetworks: Null] ]
+12-03 02:38:37.300 19695 19807 D ConnectivityManager: StackLog: [android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4740)] [android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4908)] [android.net.ConnectivityManager.registerNetworkCallback(ConnectivityManager.java:5325)] [android.net.http.internal.org.chromium.net.NetworkChangeNotifierAutoDetect$ConnectivityManagerDelegate.registerNetworkCallback(NetworkChangeNotifierAutoDetect.java:434)] [android.net.http.internal.org.chromium.net.NetworkChangeNotifierAutoDetect.register(NetworkChangeNotifierAutoDetect.java:1191)] [android.net.http.internal.org.chromium.net.NetworkChangeNotifierAutoDetect$RegistrationPolicy.register(NetworkChangeNotifierAutoDetect.java:932)] [android.net.http.internal.org.chromium.net.RegistrationPolicyAlwaysRegister.init(RegistrationPolicyAlwaysRegister.java:16)] [android.net.http.internal.org.chromium.net.NetworkChangeNotifierAutoDetect.<init>(NetworkChangeNotifierAutoDetect.java:1087)] [android.net.http.internal.org.chromium.net.NetworkChangeNotifier.setAutoDetectConnectivityStateInternal(NetworkChangeNotifier.java:223)] [android.net.http.internal.org.chromium.net.NetworkChangeNotifier.setAutoDetectConnectivityState(NetworkChangeNotifier.java:198)] [android.net.http.internal.org.chromium.net.impl.CronetLibraryLoader.initializeOnInitThread(CronetLibraryLoader.java:263)] [android.net.http.internal.org.chromium.net.impl.CronetLibraryLoader.lambda$ensureInitialized$0(CronetLibraryLoader.java:127)] [android.net.http.internal.org.chromium.net.impl.CronetLibraryLoader$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)]
+12-03 02:38:37.301  1225  2527 D CompatibilityChangeReporter: Compat change id reported: 319212206; UID 10246; state: ENABLED
+12-03 02:38:37.303  1225  2289 D ConnectivityService: Rematched networks [computed 0ms] [applied 0ms] [issued 1]
+12-03 02:38:37.303  1225  2289 D ConnectivityService: NetworkReassignment : no changes
+12-03 02:38:37.310 19695 19724 I cn_CronetLibraryLoader: Cronet version: 144.0.7500.8, arch: aarch64
+12-03 02:38:37.324  1225  2272 D CompatibilityChangeReporter: Compat change id reported: 201794303; UID 10246; state: ENABLED
+12-03 02:38:37.325  1225  2272 D SyncManager: userId - 0 auto - true
+12-03 02:38:37.552 19695 19802 W bmwd    : Sync subscriptions not available
+12-03 02:38:37.557 19695 19822 W DynamiteModule: Local module descriptor class for com.google.android.gms.providerinstaller.dynamite not found.
+12-03 02:38:37.571 26476 26488 W ProviderHelper: Unknown dynamite feature providerinstaller.dynamite
+12-03 02:38:37.572 19695 19822 W ProviderInstaller: Failed to load providerinstaller module: No acceptable module com.google.android.gms.providerinstaller.dynamite found. Local version is 0 and remote version is 0.
+12-03 02:38:37.579 19695 19822 D nativeloader: Configuring clns-6 for other apk /system_ext/framework/org.carconnectivity.android.digitalkey.timesync.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~55sU65fMhNxJ6ichdF2pAQ==/com.google.android.gms-r3gRYQnDvaa7ZvGTwi3kag==/lib/arm64:/data/app/~~55sU65fMhNxJ6ichdF2pAQ==/com.google.android.gms-r3gRYQnDvaa7ZvGTwi3kag==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-03 02:38:37.579 19695 19822 D nativeloader: Extending system_exposed_libraries: libhumantracking.arcsoft.so:libPortraitDistortionCorrection.arcsoft.so:libPortraitDistortionCorrectionCali.arcsoft.so:libface_landmark.arcsoft.so:libFacialStickerEngine.arcsoft.so:libveengine.arcsoft.so:lib_pet_detection.arcsoft.so:libhigh_res.arcsoft.so:libimage_enhancement.arcsoft.so:liblow_light_hdr.arcsoft.so:libhigh_dynamic_range.arcsoft.so:libsuperresolution.arcsoft.so:libFacialAttributeDetection.arcsoft.so:libobjectcapture_jni.arcsoft.so:libobjectcapture.arcsoft.so:libBeauty_v4.camera.samsung.so:libexifa.camera.samsung.so:libjpega.camera.samsung.so:libOpenCv.camera.samsung.so:libVideoClassifier.camera.samsung.so:libtensorflowLite.dynamic_viewing.camera.samsung.so:libImageScreener.camera.samsung.so:libMyFilter.camera.samsung.so:libtflite2.myfilters.camera.samsung.so:libHIDTSnapJNI.camera.samsung.so:libSmartScan.camera.samsung.so:libRectify.camera.samsung.so:libDocRectifyWrapper.camera.samsung.so:libUltraWideDistortionCorrection.camera.samsung.so:libWideDistortionCorr
+12-03 02:38:37.589 19695 19822 D nativeloader: Configuring clns-7 for other apk /system/framework/com.android.location.provider.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~55sU65fMhNxJ6ichdF2pAQ==/com.google.android.gms-r3gRYQnDvaa7ZvGTwi3kag==/lib/arm64:/data/app/~~55sU65fMhNxJ6ichdF2pAQ==/com.google.android.gms-r3gRYQnDvaa7ZvGTwi3kag==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-03 02:38:37.589 19695 19822 D nativeloader: Extending system_exposed_libraries: libhumantracking.arcsoft.so:libPortraitDistortionCorrection.arcsoft.so:libPortraitDistortionCorrectionCali.arcsoft.so:libface_landmark.arcsoft.so:libFacialStickerEngine.arcsoft.so:libveengine.arcsoft.so:lib_pet_detection.arcsoft.so:libhigh_res.arcsoft.so:libimage_enhancement.arcsoft.so:liblow_light_hdr.arcsoft.so:libhigh_dynamic_range.arcsoft.so:libsuperresolution.arcsoft.so:libFacialAttributeDetection.arcsoft.so:libobjectcapture_jni.arcsoft.so:libobjectcapture.arcsoft.so:libBeauty_v4.camera.samsung.so:libexifa.camera.samsung.so:libjpega.camera.samsung.so:libOpenCv.camera.samsung.so:libVideoClassifier.camera.samsung.so:libtensorflowLite.dynamic_viewing.camera.samsung.so:libImageScreener.camera.samsung.so:libMyFilter.camera.samsung.so:libtflite2.myfilters.camera.samsung.so:libHIDTSnapJNI.camera.samsung.so:libSmartScan.camera.samsung.so:libRectify.camera.samsung.so:libDocRectifyWrapper.camera.samsung.so:libUltraWideDistortionCorrection.camera.samsung.so:libWideDistortionCorr
+12-03 02:38:37.603 19695 19822 D nativeloader: Configuring clns-8 for other apk /system/framework/com.android.media.remotedisplay.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~55sU65fMhNxJ6ichdF2pAQ==/com.google.android.gms-r3gRYQnDvaa7ZvGTwi3kag==/lib/arm64:/data/app/~~55sU65fMhNxJ6ichdF2pAQ==/com.google.android.gms-r3gRYQnDvaa7ZvGTwi3kag==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-03 02:38:37.604 19695 19822 D nativeloader: Extending system_exposed_libraries: libhumantracking.arcsoft.so:libPortraitDistortionCorrection.arcsoft.so:libPortraitDistortionCorrectionCali.arcsoft.so:libface_landmark.arcsoft.so:libFacialStickerEngine.arcsoft.so:libveengine.arcsoft.so:lib_pet_detection.arcsoft.so:libhigh_res.arcsoft.so:libimage_enhancement.arcsoft.so:liblow_light_hdr.arcsoft.so:libhigh_dynamic_range.arcsoft.so:libsuperresolution.arcsoft.so:libFacialAttributeDetection.arcsoft.so:libobjectcapture_jni.arcsoft.so:libobjectcapture.arcsoft.so:libBeauty_v4.camera.samsung.so:libexifa.camera.samsung.so:libjpega.camera.samsung.so:libOpenCv.camera.samsung.so:libVideoClassifier.camera.samsung.so:libtensorflowLite.dynamic_viewing.camera.samsung.so:libImageScreener.camera.samsung.so:libMyFilter.camera.samsung.so:libtflite2.myfilters.camera.samsung.so:libHIDTSnapJNI.camera.samsung.so:libSmartScan.camera.samsung.so:libRectify.camera.samsung.so:libDocRectifyWrapper.camera.samsung.so:libUltraWideDistortionCorrection.camera.samsung.so:libWideDistortionCorr
+12-03 02:38:37.623  1225  4990 D SyncManager: userId - 0 auto - true
+12-03 02:38:37.723 19695 19822 I ogle.android.gm: Failed to add image file: Dex cache count and dex file count mismatch while trying to initialize from image
+12-03 02:38:37.730 19695 19822 D nativeloader: Configuring clns-9 for other apk /data/app/~~55sU65fMhNxJ6ichdF2pAQ==/com.google.android.gms-r3gRYQnDvaa7ZvGTwi3kag==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~55sU65fMhNxJ6ichdF2pAQ==/com.google.android.gms-r3gRYQnDvaa7ZvGTwi3kag==/lib/arm64:/data/app/~~55sU65fMhNxJ6ichdF2pAQ==/com.google.android.gms-r3gRYQnDvaa7ZvGTwi3kag==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-03 02:38:37.774  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.03149193]
+12-03 02:38:37.774  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.13539334]
+12-03 02:38:37.774  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.88156974]
+12-03 02:38:37.774  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 0.30125 msecs
+12-03 02:38:37.775  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 0.544167 msecs
+12-03 02:38:37.775  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 0.504322 msecs
+12-03 02:38:37.838 19695 19822 I ProviderInstaller: Installed default security provider AndroidOpenSSL (via CompatProvider)
+12-03 02:38:38.126 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:38:38.130 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:38:38.245   696   696 D io_stats: !@   8,0 r 52165208 880872544 w 7201474 93109164 d 4204175 77421756 f 0 0 iot 7071200 0 th 0 0 0 pt 0 inp 0 0 93103.790
+12-03 02:38:38.277  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.031748015]
+12-03 02:38:38.277  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.17171328]
+12-03 02:38:38.278  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.77804637]
+12-03 02:38:38.278  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 1.300729 msecs
+12-03 02:38:38.281  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 2.585312 msecs
+12-03 02:38:38.283  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 2.424844 msecs
+12-03 02:38:38.445  1225  1631 E Watchdog: !@Sync: 3101 heap: 148 / 170 FD: 1142 [2026-12-03 02:38:38.444]
+12-03 02:38:38.511  1225  4205 D SemWifiUsabilityStatsMonitor: onWifiUsabilityStats - seqNum 23037, isSameBssidAndFreq true
+12-03 02:38:38.514  1225  2348 I SemWifiLinkQualityMonitor: Link Qos Query: 0.013 ms / 592.667 Mbps (1200 / 0.007 / 1.000)
+12-03 02:38:38.515  2496  2496 D NetworkController.WifiSignalController: notifyListener: visible=true, connected=true, inetCondition=1, isDefault=true, wifiTestReported=true, receivedInetCondition=-1, hideDuringMobileSwitching=false
+12-03 02:38:38.538  1106  1181 I VSyncReactor: Current= 60, TransitioningTo= 60, hwcPeriod= 60, Distance= 0
+12-03 02:38:38.726  1029 31091 I sensors-hal: handle_sns_std_sensor_event:276, [SSC_LIGHT] P: 0(0),m:0,a:0,b:0,c:0,d:0,ag:0,dg:60,it:1824,br:17
+12-03 02:38:38.785  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.029163335]
+12-03 02:38:38.786  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.19206059]
+12-03 02:38:38.786  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.80128634]
+12-03 02:38:38.786  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 1.590989 msecs
+12-03 02:38:38.789  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 2.813802 msecs
+12-03 02:38:38.792  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 2.073073 msecs
+12-03 02:38:39.132 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:38:39.135 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:38:39.292  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.12463978]
+12-03 02:38:39.293  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.046558682]
+12-03 02:38:39.293  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.9459914]
+12-03 02:38:39.293  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 1.38099 msecs
+12-03 02:38:39.296  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 2.749375 msecs
+12-03 02:38:39.299  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 2.191406 msecs
+12-03 02:38:39.800  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.04654375]
+12-03 02:38:39.800  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.12298358]
+12-03 02:38:39.801  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.83935803]
+12-03 02:38:39.801  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 1.326718 msecs
+12-03 02:38:39.803  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 2.405989 msecs
+12-03 02:38:39.805  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 1.455886 msecs
+12-03 02:38:39.988  1225  2236 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10230; state: DISABLED
+12-03 02:38:40.040  1225  4990 W ProcessStats: Tracking association SourceState{27d06e3 system/1000 BTopFgs #343138} whose proc state 2 is better than process ProcessState{99edd7b com.kms.free/10413 pkg=com.kms.free} proc state 3 (42 skipped)
+12-03 02:38:40.045 26476 19692 I NetworkScheduler.Stats: (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+12-03 02:38:40.051 26476 19693 I NetworkScheduler.Stats: (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+12-03 02:38:40.101  2496  2595 D MobileStatusTracker(0/1): onSignalStrengthsChanged level=4, vendorLevel=5
+12-03 02:38:40.105  2496  2595 D MobileSignalController(0/1): notifyListener: enabled=true, connected=true, dataConnected=false, networkType=LTE (LTE_TMO), emergencyOnly=false, roaming=false, isDefault=false, dataActivity=, level=5, ca=false, mmWave=false, disabledDataIcon=false, simCard=ETC
+12-03 02:38:40.106  2496  2595 D NetworkController: SignalStrength from intent slotId=0
+12-03 02:38:40.137 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:38:40.138 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:38:40.246   696   696 D io_stats: !@   8,0 r 52165703 880880304 w 7201542 93109644 d 4204228 77422236 f 0 0 iot 7071292 0 th 0 0 0 pt 0 inp 0 0 93105.792
+12-03 02:38:40.767  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.04947858]
+12-03 02:38:40.768  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.5335707]
+12-03 02:38:40.768  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.70239264]
+12-03 02:38:40.768  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 1.516667 msecs
+12-03 02:38:40.771  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 2.730208 msecs
+12-03 02:38:40.773  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 1.971875 msecs
+12-03 02:38:40.965  1225  3550 D FreecessController: ch.protonmail.android(10354) is important[!isUidIdle]
+12-03 02:38:40.966  1225  3550 D FreecessController: com.google.android.gm(state: Initial -> Freezeable, Reason: uidIdle)
+12-03 02:38:41.140 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:38:41.141 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:38:41.274  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.0228508]
+12-03 02:38:41.275  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.32535782]
+12-03 02:38:41.275  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.568181]
+12-03 02:38:41.275  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 1.295104 msecs
+12-03 02:38:41.278  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 2.195157 msecs
+12-03 02:38:41.280  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 1.832083 msecs
+12-03 02:38:41.582  1225  4205 D SemWifiUsabilityStatsMonitor: onWifiUsabilityStats - seqNum 23038, isSameBssidAndFreq true
+12-03 02:38:41.586  1225  2348 I SemWifiLinkQualityMonitor: Link Qos Query: 0.009 ms / 852.780 Mbps (1200 / 0.003 / 1.000)
+12-03 02:38:41.766  1029 31091 I sensors-hal: handle_sns_std_sensor_event:276, [SSC_LIGHT] P: 0(0),m:0,a:0,b:0,c:0,d:0,ag:0,dg:60,it:1824,br:17
+12-03 02:38:41.781  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.04716445]
+12-03 02:38:41.782  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.11659864]
+12-03 02:38:41.783  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.62254804]
+12-03 02:38:41.783  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 1.675416 msecs
+12-03 02:38:41.786  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 2.781042 msecs
+12-03 02:38:41.788  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 2.081146 msecs
+12-03 02:38:42.068 26476 26476 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.telemetry.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-03 02:38:42.144 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:38:42.144 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:38:42.247   696   696 D io_stats: !@   8,0 r 52165707 880880368 w 7201570 93109852 d 4204228 77422236 f 0 0 iot 7071300 0 th 0 0 0 pt 0 inp 0 0 93107.793
+12-03 02:38:42.290  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.06775125]
+12-03 02:38:42.291  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.12365911]
+12-03 02:38:42.291  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.7498411]
+12-03 02:38:42.291  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 1.229687 msecs
+12-03 02:38:42.294  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 2.221562 msecs
+12-03 02:38:42.295  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 1.534948 msecs
+12-03 02:38:42.312  1225  3550 D FreecessController: com.sec.android.app.myfiles(10113) is important[!isUidIdle]
+12-03 02:38:42.797  1225  2346 D SemNscXgbMsL1: Probability - Cloud gaming: [0.031116618]
+12-03 02:38:42.798  1225  2346 D SemNscXgbMsL1: Probability - Real time: [0.25123248]
+12-03 02:38:42.798  1225  2346 D SemNscXgbMsL1: Probability - Non real time: [0.7968888]
+12-03 02:38:42.798  1225  2346 D SemNscXgbMsL1: 1 sample inference time: 1.504792 msecs
+12-03 02:38:42.801  1225  2346 D SemNscXgbL2Rt: L2 RT 1 sample inference time: 2.73849 msecs
+12-03 02:38:42.804  1225  2346 D SemNscXgbL2Nrt: L2 NRT 1 sample inference time: 2.286563 msecs
+12-03 02:38:43.146 27700 27700 I ResourceOverlayService_0: waitAndQuit called
+12-03 02:38:43.148 27700 27700 I ResourceOverlayService_0: activity user id 0 process id 0
+12-03 02:38:43.265  1225  1651 I ActivityManager: Changes in 10096 5 to 15, 8 to 0
+12-03 02:38:43.273  1225  2346 I SemWifiServiceDetector: Traff. tracking stopped
+12-03 02:38:43.667  1225  2527 I EDMNativeHelperService: isScreenCaptureEnabled
+12-03 02:38:43.668  1225  2527 D RestrictionPolicy: isScreenCaptureEnabled : ret=true userId=0
+12-03 02:38:43.668 19835 19835 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-03 02:38:43.725   627   740 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
