@@ -1200,7 +1200,13 @@ def main() -> int:
         source_project = terminal_upstream if module in ("terminal-emulator", "terminal-view") else upstream
         copy_tree(source_project / module / "src/main/java", ROOT / "src", overwrite=True)
     run(["git", "apply", "--directory=src", str(ROOT / "patches/sixel-batched-pixels.patch"),
-         str(ROOT / "patches/graphics-overhead.patch")], cwd=ROOT)
+         str(ROOT / "patches/graphics-overhead.patch"),
+         str(ROOT / "patches/kitty-transport-optimizations.patch"),
+         str(ROOT / "patches/ts-file-secure.patch")], cwd=ROOT)
+    # Secure t=s helper: android.system.Os exposes O_NOFOLLOW on every supported API, so the
+    # open/fstat/pread validation lives in Java (no extra native library or NDK module).
+    shutil.copy2(ROOT / "patches/java/TsSecureFile.java",
+                 ROOT / "src/com/termux/terminal/TsSecureFile.java")
     copy_tree(upstream / "app/src/main/res", ROOT / "res")
     for module, _package in MODULES:
         copy_tree(upstream / module / "src/main/assets", ROOT / "assets")
