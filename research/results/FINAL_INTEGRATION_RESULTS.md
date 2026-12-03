@@ -179,6 +179,20 @@ Capturas inspeccionadas visualmente en `final-interaction/`:
 - `log.tag.TermuxTsSecure` se usa sólo durante las mediciones; se restablece al
   terminar. Los logs de investigación A4 no existen en esta rama.
 
+## Estado final del teléfono
+
+```
+device-lock.sh sh -c 'adb shell setprop log.tag.TermuxTsSecure INFO; adb shell getprop log.tag.TermuxTsSecure; adb shell am force-stop com.termux; adb shell am start -n com.termux/.app.TermuxActivity >/dev/null; sleep 3; adb shell pidof com.termux; adb shell settings get system user_rotation; p=$(adb shell pm path com.termux | sed "s/package://" | tr -d "\r"); adb shell sha256sum "$p"; adb exec-out screencap -p > research/results/final-phone-stable.png'
+INFO
+14491
+0
+8a21016d542fc2f7f78118c83d2fad5d5485d5ab2de8436dcf8fe2995fa26c77  /data/app/~~h6_xRzFqT5H8FMYVYMynEA==/com.termux-wfDvBviQFNUL7Q1Oe-envQ==/base.apk
+```
+
+El SHA del APK instalado coincide con `build/app.apk`. Captura final:
+`research/results/final-phone-stable.png` (panel único, teclado visible,
+vertical, sin vídeo). Flag de diagnóstico apagado (`INFO`).
+
 ## Commits
 
 ```
