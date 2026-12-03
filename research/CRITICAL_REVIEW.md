@@ -47,6 +47,43 @@ C2 exige captura con `z<0`, `z>=0` y placeholder, no sólo fps.
 - **C2 aprobado con condiciones**: overlay `z>=0` con `TextureView`, clip de
   celdas, transformaciones de teclado/paneles, y `z<0`/placeholder por Canvas.
 
+## Estado de resolución (modo B, 2026-12-03)
+
+| ID | Estado | Evidencia |
+|---|---|---|
+| C1 | ✅ confirmado | `TsSecureFile` `O_NOFOLLOW`/`fstat`/`pread`; adversarias symlink/FIFO/truncado |
+| C2 | ✅ confirmado (sin GLES) | Se descartó el overlay; Canvas+vsync; capturas keyboard/selection/paneles/rotación |
+| C3 | ✅ confirmado con matiz | Ack de presentación en `KittyLayerPainter:143`; superseded/coalesced ack es de flujo, documentado |
+| A1 | ✅ confirmado | `MAX_DECODED_BYTES=32 MiB` como presupuesto de frames; 1080p30 120/120 |
+| A2 | ✅ confirmado | `.ack` con `O_NOFOLLOW`/`fstat`; symlink rechazado |
+| A3 | ✅ descartado | AHB no cambia la cadencia de invalidación |
+| A4 | ✅ confirmado | Bucle vsync; 720p60 57,9 fps; 1080p60 presentación 55–60 |
+| M1 | ✅ confirmado | Teclado/selección/paneles/rotación con vídeo; sin FATAL/SIGBUS |
+| M2 | ⏳ en curso | QA sólo-host ejecutando tests JVM; ver `FINAL_EVIDENCE.md` |
+
+## Modo B — veredicto inicial y cierre
+
+El `critico` rechazó el cierre por **evidencia faltante**, no por un defecto de
+código confirmado: M2, presupuesto A1, cableado de `onFramePresented`, capturas
+y SHA instalado. Tras verificar:
+
+- SHA instalado = APK construido.
+- `onFramePresented` está en `KittyLayerPainter:143`.
+- Presupuesto de frames = 32 MiB; lectura por frame ≤16 MiB.
+- Capturas 360p24/720p60/1080p60 sin derrame; interacción y adversarias verdes.
+- Sin GLES/async/Perf en el DEX.
+
+Queda **M2** y el contrato de ack de flujo vs presentación. Si M2 no se puede
+ejecutar en APKC, se documenta el bloqueo y no se marca ✅.
+
+## Reevaluación A4/C2 (2026-12-03)
+
+- **A3 descartado**: AHB no cambia la cadencia de `invalidate()`.
+- **A4 abierto**: probar bucle vsync "último frame gana" en Canvas antes de GLES.
+  Si Canvas llega a 60, la mejor opción es no integrar GLES.
+- **C2 aprobado con condiciones**: overlay `z>=0` con `TextureView`, clip de
+  celdas, transformaciones de teclado/paneles, y `z<0`/placeholder por Canvas.
+
 ## Estado de resolución
 
 | ID | Estado | Responsable |
