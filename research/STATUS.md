@@ -21,9 +21,9 @@ Actualizado: 2026-12-02 (fase 3: objetivo 360p24 cumplido).
 | Bench SHM nativo | ✅ | ring 364–515 MB/s |
 | `t=s` archivo asíncrono + ring | ⚠️ | renderiza 720p/1080p; ~15 fps a 720p; falta GPU/pool para 30 |
 | Sixel en dispositivo | ✅ | chafa OK; MPV aborta en libsixel |
-| GPU/AHB | ✅ benchmark | GLES 720p 529 fps, 1080p 267, 4K 71 |
+| GPU/AHB | ✅/⚠️ | benchmark 720p 529, 1080p 267, 4K 71; GLES no integrado |
 | Handoff | ✅ | 23 documentos |
-| Proyecto definitivo | ⏳ | checkout en `Develop/Android` |
+| Proyecto definitivo | ✅ | `feat/graphics-final` + APK final; pendiente critico B |
 | Prompt segundo agente | ⏳ | en preparación |
 
 ## Hechos clave
