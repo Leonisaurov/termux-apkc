@@ -12,7 +12,7 @@
      boolean streamFeed(byte[] buffer, int offset, int length) {
          if (!streamOpen) return false;
          ByteArrayOutputStream data = streamUpload.data;
-+        if (streamBatch == null) streamBatch = new byte[4096];
++        if (streamBatch == null) streamBatch = new byte[4095];
 +        final byte[] batch = streamBatch;
 +        int batchSize = 0;
 +        int remaining = MAX_TRANSMITTED_BYTES - data.size();
