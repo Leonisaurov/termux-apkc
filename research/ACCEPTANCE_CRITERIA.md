@@ -16,8 +16,8 @@
 
 | # | Criterio | Objetivo | Estado |
 |---|---|---|---|
-| B1 | 720×1280@30 por `t=s` | ≥ 28 fps visuales | ❌ no implementado |
-| B2 | 1080×1920@30 por `t=s` | ≥ 28 fps visuales | ❌ no implementado |
+| B1 | 720×1280@30 por `t=s` | ≥ 28 fps visuales | ⚠️ renderiza; ~15 fps |
+| B2 | 1080×1920@30 por `t=s` | ≥ 28 fps visuales | ⚠️ renderiza a 5 fps de prueba |
 | B3 | 720p60 | ≥ 55 fps | ❌ probablemente requiere GPU |
 | B4 | 1080p60 | ≥ 55 fps | ❌ límite del hardware/transporte |
 
@@ -29,7 +29,7 @@
 | C2 | Truncado de archivo `t=s` no produce SIGBUS | ❌ receptor no implementado |
 | C3 | Ruta/uid/mode inválidos rechazados | ❌ receptor no implementado |
 | C4 | Dos sesiones concurrentes no se bloquean | ⚠️ executor único; pendiente |
-| C5 | Sixel no corrompe el terminal | ❌ no reproducido aún |
+| C5 | Sixel no corrompe el terminal | ✅ chafa; MPV aborta en libsixel, terminal intacto |
 | C6 | Rotación/redimensionado/segundo plano | ⚠️ no medido |
 
 ## D. Protocolo
@@ -39,7 +39,7 @@
 | D1 | Matriz Kitty `d/f/t/s`, `a=q/T/p/d/f/a/c` documentada | ✅ |
 | D2 | `t=s` responde `ENOSYS` hasta receptor seguro | ✅ |
 | D3 | Reemplazo anónimo documentado y testeado | ⚠️ implementado; falta test |
-| D4 | Base64 tabla pasa tests de padding | ⚠️ implementado; falta test |
+| D4 | Base64 tabla pasa tests de padding | ⚠️ implementado; falta test JVM |
 
 ## E. Entrega
 
