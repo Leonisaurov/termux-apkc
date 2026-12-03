@@ -49,7 +49,7 @@ public final class TsSecureFile {
     private static final int MAX_OBSERVED = 64;
     private static final String FRAME_PREFIX = "kitty-frame";
     private static final String LOG_TAG = "TermuxTsSecure";
-    /** A frame coalesced away before its draw still has to release the producer's slot. */
+    /** Fallback for a frame that is neither drawn nor superseded (e.g. producer exited). */
     private static final long ACK_TIMEOUT_MS = 500;
     private static final ScheduledExecutorService ACK_TIMEOUT = Executors.newSingleThreadScheduledExecutor(r -> {
         Thread thread = new Thread(r, "TermuxTsAckTimeout");
@@ -207,6 +207,18 @@ public final class TsSecureFile {
         if (bitmap == null) {
             writeAck(path, ERROR_SEQ, uid);
             return;
+        }
+        // The vsync loop keeps only the newest frame: once a newer frame targets the same ack
+        // slot, an older pending frame can no longer be drawn. Release that slot now (with its
+        // own sequence, not an error) instead of letting the watchdog stall the producer's ring.
+        for (Map.Entry<Bitmap, Pending> entry : PENDING.entrySet()) {
+            Pending older = entry.getValue();
+            if (!older.path.equals(path) || older.seq >= seq) continue;
+            if (!PENDING.remove(entry.getKey(), older)) continue;
+            if (older.timeout != null) older.timeout.cancel(false);
+            int code = writeAck(older.path, older.seq, older.uid);
+            debug(code == OK ? "superseded ack seq=" + older.seq
+                             : "superseded ack reject code=" + code);
         }
         Pending pending = new Pending(path, seq, uid);
         PENDING.put(bitmap, pending);
