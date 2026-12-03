@@ -45,7 +45,7 @@
              mCurX = 0;
              mCurY += SIXEL__LINE_LEN;
              return true;
-@@ -121,23 +138,51 @@
+@@ -121,23 +138,55 @@
                  mHeight = mCurY + SIXEL__LINE_LEN;
              }
  
@@ -79,6 +79,10 @@
      }
  
 +    private boolean growBand(int stride) {
++        if (stride <= 0 || stride > Integer.MAX_VALUE / SIXEL__LINE_LEN) {
++            Logger.logWarn(mClient, LOG_TAG, "Sixel band size is not representable");
++            return false;
++        }
 +        final int[] pixels;
 +        try {
 +            pixels = new int[stride * SIXEL__LINE_LEN];
