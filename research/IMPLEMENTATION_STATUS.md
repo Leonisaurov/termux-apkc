@@ -7,8 +7,8 @@ Fecha: 2026-12-03.
 | Línea | Sesión | Worktree/rama | Alcance | Estado |
 |---|---|---|---|---|
 | Crítico (modo A) | `ses_dc5583ecdffevcI7azwZWUKbi4` | — | Auditar plan y composición | informe recibido; reevaluación A3/C2 en curso |
-| GLES | `ses_dc5583eccffelRmc4SfFZw4b8D` | `~/Develop/Android/termux-apkc-gles` (`feat/gles-renderer`) | Overlay GLES `z>=0`, textura persistente, fallback Canvas | en curso |
-| Seguridad `t=s` | `ses_dc5583ecbffeBGJr3Ic3tQlwb3` | `~/Develop/Android/termux-apkc-security` (`feat/ts-security`) | `O_NOFOLLOW`/`fstat`/`pread`, ack, límites, tests | en curso |
+| GLES/A4 | `ses_dc5583eccffelRmc4SfFZw4b8D` | `~/Develop/Android/termux-apkc-gles` (`feat/gles-renderer`) | Bucle vsync Canvas; overlay GLES no integrado | ✅ cerrado |
+| Seguridad `t=s` | `ses_dc5583ecbffeBGJr3Ic3tQlwb3` | `~/Develop/Android/termux-apkc-security` (`feat/ts-security`) | `O_NOFOLLOW`/`fstat`/`pread`, ack, regresión 360p24/720p30/1080p30 | en curso (teléfono exclusivo) |
 
 ## Reglas de coordinación
 
@@ -27,10 +27,18 @@ Fecha: 2026-12-03.
 5. M2: tests JVM verdes.
 6. A3: cerrar AHB con dato o argumento `draw`/`traversal`.
 
+## A4 cerrado (2026-12-03)
+
+- 720p60: 58,8–60,3 fps de acks; `traversal` 59–61.
+- 1080p60: 47,5–54,2 fps de acks; `traversal` 56–60; decode 16,3 ms/frame.
+- 360p24, selección, teclado, paneles y rotación verificados.
+- Veredicto: Canvas+vsync; **no** overlay GLES. GLES sólo si se exige ≥55
+  frames únicos a 1080p60.
+
 ## Próximo paso del orquestador
 
-1. Recibir informes de builders.
-2. Integrar diffs en worktrees separados; revisar coherencia.
-3. Pasar `critico` modo B sobre los artefactos finales.
-4. Verificar en dispositivo con capturas y `atrace`.
+1. Recibir regresión de seguridad.
+2. Crear `feat/graphics-final` combinando `ts-file-secure.patch` + vsync.
+3. `critico` modo B sobre el build final.
+4. Verificar en dispositivo sin solapar con otro agente.
 5. Actualizar `handoff/` y el checkout definitivo.

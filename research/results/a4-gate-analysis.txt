@@ -1,0 +1,30 @@
+dir: /home/leonisauro/Develop/Android/termux-apkc-gles/research/results/gate-720-r1
+traversal(B): events=303 span_s=7.374 avg_fps=41.1
+  per second: [23, 52, 59, 59, 60, 49, 0, 1]
+t=s ack: events=240 span_s=3.980 avg_fps=60.3
+  per second: [60, 60, 60, 60]
+dir: /home/leonisauro/Develop/Android/termux-apkc-gles/research/results/gate-720-r2
+traversal(B): events=302 span_s=5.829 avg_fps=51.8
+  per second: [32, 51, 59, 61, 55, 44]
+t=s ack: events=240 span_s=4.081 avg_fps=58.8
+  per second: [61, 60, 60, 52, 7]
+dir: /home/leonisauro/Develop/Android/termux-apkc-gles/research/results/gate-720-r3
+traversal(B): events=298 span_s=5.846 avg_fps=51.0
+  per second: [30, 49, 49, 59, 61, 50]
+t=s ack: events=240 span_s=3.980 avg_fps=60.3
+  per second: [48, 72, 61, 59]
+dir: /home/leonisauro/Develop/Android/termux-apkc-gles/research/results/gate-1080-r1
+traversal(B): events=375 span_s=6.981 avg_fps=53.7
+  per second: [30, 52, 58, 58, 60, 59, 58]
+t=s ack: events=240 span_s=5.050 avg_fps=47.5
+  per second: [43, 37, 51, 65, 40, 4]
+dir: /home/leonisauro/Develop/Android/termux-apkc-gles/research/results/gate-1080-r2
+traversal(B): events=335 span_s=6.370 avg_fps=52.6
+  per second: [30, 52, 56, 60, 56, 59, 22]
+t=s ack: events=240 span_s=4.510 avg_fps=53.2
+  per second: [58, 54, 57, 46, 25]
+dir: /home/leonisauro/Develop/Android/termux-apkc-gles/research/results/gate-1080-r3
+traversal(B): events=335 span_s=6.337 avg_fps=52.9
+  per second: [31, 48, 59, 59, 59, 59, 20]
+t=s ack: events=240 span_s=4.431 avg_fps=54.2
+  per second: [55, 44, 49, 67, 25]

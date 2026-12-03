@@ -11,14 +11,15 @@ Sin root. APK compilada con APKC.
 | 360×640@24 | Base64/PTY (parche) | — | Canvas | ✅ 24,45 fps; 15,225 s para 15 s |
 | 720×1280@30 | `t=s` archivo + ring | 120/120 frames en 4 s | Canvas ~34 fps | ✅ |
 | 1920×1080@30 | `t=s` archivo + ring | 120/120 en 4 s | Canvas ~34 fps | ✅ |
-| 720×1280@60 | `t=s` archivo + ring | 240/240 en 4 s | Canvas ~34 fps | ❌ Canvas; GLES sí |
-| 1920×1080@60 | `t=s` archivo + ring | 240/240 en 4 s | Canvas ~36 fps | ❌ Canvas; GLES sí |
+| 720×1280@60 | `t=s` + ring + ack | 240/240 en 4 s | Canvas+vsync 59–61 fps | ✅ |
+| 1920×1080@60 | `t=s` + ring + ack | 240/240 en 5 s | Canvas+vsync 56–60; únicos 47–54 | ⚠️ GLES para ≥55 únicos |
 | 3840×2160 | `t=s` archivo | — | GLES 70 fps upload+draw | ⚠️ experimental |
 
-**Conclusión:** el transporte y el decode ya no son el cuello. Canvas aguanta
-hasta 30 fps a 720p/1080p; para 60 fps o 4K hace falta un renderer GLES
-dedicado. La GPU medida tiene margen de sobra: 1080p RGB tarda 3,74 ms/frame
-(267 fps) y 720p 1,89 ms (529 fps).
+**Conclusión:** el cuello era la **cadencia de invalidación**, no el render. El
+bucle vsync en Canvas lleva 720p60 a 60 fps reales y 1080p60 a 56–60 fps de
+presentación. No se integra GLES para composición. A 1080p60 los frames únicos
+quedan en 47–54 fps por el decodificador (16,3 ms/frame: RGB→ARGB + Bitmap);
+para ≥55 únicos hace falta GLES RGB24 directo o conversión NEON/paralela.
 
 ## Desglose por etapa (720p/1080p, `t=s` asíncrono)
 

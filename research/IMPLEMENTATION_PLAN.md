@@ -45,20 +45,25 @@ durante 60 s de vídeo.
 deliberado; CPU del terminal < 40 % de un core a 720p30; capturas con números
 de frame correctos.
 
-## Fase D — GLES sólo para 60 fps / 4K (5–8 días)
+## Fase D — vsync Canvas; GLES sólo para 1080p60 único / 4K (5–8 días)
 
-Medición ya hecha: Canvas ~34 fps a 720p/1080p; GLES RGB24 529 fps a 720p,
-267 fps a 1080p, 71 fps a 4K. El decode hace 60 fps a 1080p.
+Medición A4: el bucle `Choreographer` "último frame gana" en Canvas da 60 fps de
+presentación a 720p60 y 56–60 a 1080p60. **No integrar GLES para composición.**
 
-1. Para 720p30/1080p30 **no** introducir GLES: Canvas cumple.
-2. Para 720p60/1080p60, integrar `SurfaceView`/`GLSurfaceView` con textura
-   persistente y `glTexSubImage2D` (`GL_RGB`, `GL_UNPACK_ALIGNMENT=1`).
-3. Componer texto Canvas + imagen GL; respetar `z` y clip de la colocación.
-4. Añadir fence/doble buffer y fallback a Canvas.
-5. AHB/EGLImage sólo si se busca zero-copy o 4K60 sostenido.
+1. Integrar el bucle vsync en la rama final (ya existe en `feat/gles-renderer`).
+2. 720p30/1080p30/720p60: Canvas + vsync; no GLES.
+3. 1080p60: los frames únicos quedan en 47–54 por el decodificador
+   (`read 4,2 + ARGB 7,2 + Bitmap 4,4 ms`). Para ≥55 únicos:
+   - opción A: GLES RGB24 directo (`glTexSubImage2D`, 3,74 ms/frame), sin
+     `rawPixelsToArgb`/Bitmap; o
+   - opción B: conversión NEON/paralela y `copyPixelsFromBuffer`; medir antes.
+4. Si se integra GLES, alimentarlo por el bucle vsync, no por
+   `postTerminalUpdate`; `TextureView`, clip de celdas, teclado/paneles, ack
+   tras presentar.
+5. AHB/EGLImage sólo para zero-copy/4K.
 
-**Done:** 720p60/1080p60 ≥ 55 fps con captura; sin regresión de texto; fallback
-Canvas funcional.
+**Done:** 720p60 ≥55 con captura; 1080p60 ≥55 únicos si se elige A/B; sin
+regresión de texto; fallback Canvas.
 
 ## Fase E — MediaCodec (opcional, 3–5 días)
 

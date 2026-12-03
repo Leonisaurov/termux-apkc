@@ -18,8 +18,8 @@
 |---|---|---|---|
 | B1 | 720×1280@30 por `t=s` | ≥ 28 fps visuales | ✅ decode 120/120; Canvas 34 |
 | B2 | 1080×1920@30 por `t=s` | ≥ 28 fps visuales | ✅ decode 120/120; Canvas 34 |
-| B3 | 720p60 | ≥ 55 fps | ⚠️ Canvas 34; GLES 529 fps medido; integración pendiente |
-| B4 | 1080p60 | ≥ 55 fps | ⚠️ Canvas 36; GLES 267 fps medido; integración pendiente |
+| B3 | 720p60 | ≥ 55 fps | ✅ Canvas+vsync 58,8–60,3 fps |
+| B4 | 1080p60 | ≥ 55 fps | ⚠️ presentación 56–60; únicos 47–54; GLES para ≥55 |
 
 ## C. Robustez
 
