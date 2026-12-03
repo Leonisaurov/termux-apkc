@@ -1064,13 +1064,17 @@ def patch_terminal_panes(root: Path) -> None:
             File fontFile = TermuxConstants.TERMUX_FONT_FILE;
             Typeface typeface = (fontFile.exists() && fontFile.length() > 0)
                 ? Typeface.createFromFile(fontFile) : Typeface.MONOSPACE;
-            view.setTypeface(typeface, typeface, typeface, typeface);
-            view.setTextSize(mActivity.getPreferences().getFontSize());
+            int textSize = mActivity.getPreferences().getFontSize();
             String configuredSize = mActivity.getProperties().getPropertyValue("terminal-font-size", null, true);
             if (configuredSize != null) {
                 int size = Integer.parseInt(configuredSize.trim());
-                if (size >= 4 && size <= 72) view.setTextSize(size);
+                if (size >= 4 && size <= 72) textSize = size;
             }
+            // A freshly inflated TerminalView has no renderer until its first text size is set.
+            // setTypeface() rebuilds the renderer and dereferences the previous one, so size it
+            // first. This also applies the configured size in one renderer construction.
+            view.setTextSize(textSize);
+            view.setTypeface(typeface, typeface, typeface, typeface);
         } catch (Exception e) {
             Logger.logStackTraceWithMessage(LOG_TAG, "Error configuring terminal pane", e);
         }
