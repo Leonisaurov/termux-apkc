@@ -525,6 +525,53 @@ def patch_terminal_properties(constants_path: Path, shared_path: Path) -> None:
     shared_path.write_text(shared.replace(old, new, 1))
 
 
+def patch_vsync_invalidate(root: Path) -> None:
+    """A4: pace TerminalView screen updates on vsync, last pending frame wins.
+
+    The decoder can publish 60 frames/s but invalidate() used to be called at arbitrary main-thread
+    times, so the render thread started a frame at a random phase and only reached 34-36 fps. One
+    Choreographer callback per frame coalesces those posts without touching TerminalSession.
+    """
+    path = root / "src/com/termux/view/TerminalView.java"
+    text = path.read_text()
+    if "import android.view.Choreographer;" not in text:
+        marker = "import android.view.HapticFeedbackConstants;"
+        if marker not in text:
+            raise RuntimeError("Cannot import Choreographer in TerminalView")
+        text = text.replace(marker, "import android.view.Choreographer;\n" + marker, 1)
+    marker = "    public void onScreenUpdated() {"
+    helper = '''    /** A4: one pending redraw per vsync. The newest emulator state is drawn once per frame. */
+    private boolean mPendingVsyncInvalidate;
+    private final Choreographer.FrameCallback mVsyncInvalidate = frameTimeNanos -> {
+        mPendingVsyncInvalidate = false;
+        invalidate();
+    };
+
+    private void scheduleVsyncInvalidate() {
+        try {
+            if (mPendingVsyncInvalidate) return;
+            mPendingVsyncInvalidate = true;
+            Choreographer.getInstance().postFrameCallback(mVsyncInvalidate);
+        } catch (Throwable fallback) {
+            // A view without a Looper (unit tests) keeps the old synchronous behaviour.
+            mPendingVsyncInvalidate = false;
+            invalidate();
+        }
+    }
+
+'''
+    if marker not in text:
+        raise RuntimeError("Cannot install vsync invalidation in TerminalView")
+    text = text.replace(marker, helper + marker, 1)
+    old = '''        mEmulator.clearScrollCounter();
+        invalidate();'''
+    new = '''        mEmulator.clearScrollCounter();
+        scheduleVsyncInvalidate();'''
+    if old not in text:
+        raise RuntimeError("Cannot redirect onScreenUpdated to the vsync loop")
+    path.write_text(text.replace(old, new, 1))
+
+
 def patch_app_compatibility(root: Path) -> None:
     terminal_view = root / "src/com/termux/view/TerminalView.java"
     text = terminal_view.read_text()
@@ -1207,6 +1254,9 @@ def main() -> int:
     # open/fstat/pread validation lives in Java (no extra native library or NDK module).
     shutil.copy2(ROOT / "patches/java/TsSecureFile.java",
                  ROOT / "src/com/termux/terminal/TsSecureFile.java")
+    # A4: pace onScreenUpdated() on vsync (last pending frame wins) after the t=s
+    # secure helper is staged; no Async prototype or research counters here.
+    patch_vsync_invalidate(ROOT)
     copy_tree(upstream / "app/src/main/res", ROOT / "res")
     for module, _package in MODULES:
         copy_tree(upstream / module / "src/main/assets", ROOT / "assets")
