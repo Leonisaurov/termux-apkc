@@ -29,15 +29,15 @@ Leyenda: ✅ hecho · ⏳ pendiente · ⚠️ parcial · ❌ bloqueado/descartad
 | S4 | Paquete pacman | ⏳ | S3 |
 | S5 | Pruebas adversarias `t=s` | ⏳ | S2 |
 | S6 | Extensión memfd/SCM_RIGHTS | ⏳ | S2 |
-| S7 | 720p30/1080p30 | ⏳ | S3/S6 |
+| S7 | 720p30/1080p30 | ✅ decode 120/120; Canvas 34 | S3/S6 |
 
 ## Render / protocolo
 
 | ID | Tarea | Estado | Depende de |
 |---|---|---|---|
 | R1 | Traza final con reemplazo | ⏳ | C5 |
-| R2 | GLES RGB24 vs Canvas | ⏳ | S7 |
-| R3 | AHB/EGLImage | ⏳ | R2 |
+| R2 | GLES RGB24 vs Canvas | ✅ (benchmark) | S7 |
+| R3 | AHB/EGLImage | ⏳ (sólo 4K/zero-copy) | R2 |
 | P1 | Test reemplazo anónimo | ⏳ | C5 |
 | P2 | Test Base64 tabla | ⏳ | C5 |
 | P3 | Sixel en dispositivo | ⏳ | B2 |

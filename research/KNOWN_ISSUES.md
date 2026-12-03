@@ -11,9 +11,9 @@
 4. **Deadlock por PTY** — cliente que no lee stdin + terminal que escribe
    respuestas → ambos a 0 % CPU. Mitigación pendiente en `TerminalSession.write`.
 5. **`t=s` archivo es sólo prototipo** — asíncrono + ring de 8 archivos
-   renderiza 720p/1080p, pero sólo ~15 fps a 720p; el cuello es el pipeline
-   decode/colocación (un decoder, Bitmap/Canvas) y la admisión. No tiene
-   `O_NOFOLLOW` nativo ni ack de consumo.
+   procesa 720p30/1080p30 (120/120) y 1080p60 (240/240). El cuello a 60 fps es
+   la presentación Canvas (~34–36 fps), no el decode. No tiene `O_NOFOLLOW`
+   nativo, ack de consumo ni doble buffer con fences.
 6. **Presupuesto de 32 MiB de colocaciones** — antes congelaba el vídeo en el
    frame ~36. Corregido con reemplazo anónimo, pero falta test JVM.
 
@@ -30,7 +30,9 @@
 12. **APKC + apkc-deps** — `build.sh` no aplica `patch_apkc_deps.py`; el build
     falla en host limpio.
 13. **APK 146 MB** — 4 ABIs + bootstrap; cuidado con /data al 98 %.
-14. **`t=s` con nombre POSIX** — imposible en Bionic; no intentar fingir.
+14. **Canvas a 60 fps** — 720p60/1080p60 se quedan en ~34–36 fps; GLES medido
+    a 529/267 fps, pero la integración GLES en `TerminalView` no existe aún.
+15. **`t=s` con nombre POSIX** — imposible en Bionic; no intentar fingir.
 
 ## Limitaciones de medición
 

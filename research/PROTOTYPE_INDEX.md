@@ -50,6 +50,21 @@
 - Resultado: 720p y 1080p renderizan; 720p ~15 fps efectivos; no 30.
 - Estado: ⚠️ prototipo funcional, rendimiento no validado para 30 fps.
 
+## 3c. GLES upload/draw
+
+- Ruta: `prototypes/gles-bench/gles_upload_bench.c`
+- Compilar: `aarch64-linux-android33-clang -O2 -o gles_upload_bench gles_upload_bench.c -lEGL -lGLESv2`
+- Uso: `gles_upload_bench W H FRAMES [rgb|rgba]`
+- Resultado: 720p RGB 529 fps; 1080p RGB 267; 4K RGB 71.
+- Estado: ✅ benchmark; ⏳ integración en `TerminalView`.
+
+## 3d. Instrumentación por etapa
+
+- `KittyGraphicsProtocol.Perf` (research) loguea `TermuxKittyPerf` cada 30
+  frames: validación, lectura, ARGB, Bitmap, rechazos, heaps.
+- Resultado: <3 ms/frame hasta 1080p30; <1 ms/frame en 1080p60 caliente.
+- Estado: ✅.
+
 ## 4. APK de investigación
 
 - `builds/artifacts/app-baseline-1e7a3db.apk` (línea base).

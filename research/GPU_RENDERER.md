@@ -1,73 +1,69 @@
-# GPU_RENDERER — estado y plan
+# GPU_RENDERER — medición y decisión
 
-## Medido hoy (Canvas)
+## Resultado
 
-No se construyeron prototipos GLES/AHB en esta fase. Lo que sí se midió con
-`atrace` en la build trazada:
+Canvas en `TerminalView` se queda en **~34–36 fps** con 720p60/1080p60, aunque
+el decode haga 60 fps y `traversal` sólo consuma ~20 % del tiempo. Es el
+límite del pipeline de invalidación/draw, no de CPU ni GPU.
 
-| Sección | Mediana | p95 | Máx |
+Benchmark EGL nativo en el Adreno 650 (`prototypes/gles-bench/gles_upload_bench.c`,
+EGL pbuffer + textura + quad + `glFinish`):
+
+| Resolución | Formato | Upload | Draw | Total | FPS |
+|---|---|---|---|---|---|
+| 1280×720 | RGB24 | 1,09 ms | 0,81 ms | **1,89 ms** | **529** |
+| 1280×720 | RGBA | 2,39 ms | 1,09 ms | 3,48 ms | 287 |
+| 1920×1080 | RGB24 | 2,19 ms | 1,55 ms | **3,74 ms** | **267** |
+| 1920×1080 | RGBA | 1,92 ms | 1,41 ms | 3,33 ms | 300 |
+| 3840×2160 | RGB24 | 9,65 ms | 4,49 ms | 14,15 ms | 71 |
+
+Conclusión: GLES tiene margen sobrado para 1080p60 (16,7 ms de presupuesto) y
+para 4K60 (16,7 ms; 14,15 ms medido, justo). AHB sólo aporta si se quiere
+evitar la subida de CPU en 4K o integrar MediaCodec sin readback.
+
+## Matriz de decisión
+
+| Perfil | Transporte | Render | ¿Por qué? |
 |---|---|---|---|
-| `Terminal.render` | 0,6–1,2 ms | 1,4–1,9 ms | 2,6 ms |
-| `traversal` | 1,9–2,5 ms | 4,3–6,3 ms | 380–717 ms |
-| `draw` | ~2 ms | ~4,6 ms | 443 ms |
-| `postAndWait` | 0,74 s / 10 s | — | 327 ms |
+| 360p24 | Base64/PTY + parche | Canvas | ya cumple; mínimo cambio |
+| 720p30 | `t=s` archivo + ring | Canvas | decode 60 fps; Canvas 34 > 30 |
+| 1080p30 | `t=s` archivo + ring | Canvas | decode 60 fps; Canvas 34 > 30 |
+| 720p60 | `t=s` archivo + ring | **GLES** | Canvas 34 < 60; GLES 529 fps |
+| 1080p60 | `t=s` archivo + ring | **GLES** | Canvas 36 < 60; GLES 267 fps |
+| 4K60 | `t=s` + AHB/GLES | **GLES/AHB** | 14,15 ms; poco margen |
 
-El renderer de texto/colocaciones es barato en mediana; los picos coinciden con
-muchas colocaciones acumuladas. Con el reemplazo anónimo sólo queda una
-colocación por ancla, por lo que el pico debería desaparecer (pendiente de
-repetir la traza con la build final).
+## Diseño GLES recomendado
 
-## Medido con `t=s` (prototipo asíncrono)
+- `SurfaceView`/`GLSurfaceView` dedicado, hilo de render propio.
+- Textura persistente `GL_TEXTURE_2D` del tamaño del frame; `glTexSubImage2D`
+  por frame con `GL_RGB` + `GL_UNPACK_ALIGNMENT=1` (evita ARGB).
+- Quad con shader trivial; `glViewport` y escala al rectángulo de la colocación.
+- Composición: texto en Canvas sobre la vista; imagen en la superficie GL
+  debajo/encima según `z`. O renderizar todo el terminal en GL (más trabajo).
+- Sincronización: `eglCreateSyncKHR`/`eglClientWaitSyncKHR` o doble buffer;
+  no bloquear el hilo principal.
+- Fallback: si EGL falla, Canvas (30 fps) y aviso.
 
-- 720p: ~15 fps efectivos (120 frames enviados a 30 fps; 59 `Kitty.produce` en
-  8 s). `traversal` total 0,617 s / 8 s; `Kitty.produce` 0,043 s.
-- 1080p: renderiza a 5 fps de prueba; no se validó 30.
-- El cuello ya no es el transporte ni la lectura: es el pipeline
-  decode/colocación (un decoder, Bitmap.createBitmap + Canvas) y la admisión.
+## AHB / EGLImage
 
-Conclusión provisional: **Canvas no sostiene 720p30/1080p30** con este diseño;
-la siguiente ruta es pool de bitmaps + GLES (textura reutilizable, RGB24) o
-AHB. Confirmar con una traza de la build final antes de elegir.
+- `AHardwareBuffer_allocate` OK (RGBA_8888).
+- Importar con `eglGetNativeClientBufferANDROID` + `eglCreateImageKHR` +
+  `glEGLImageTargetTexture2DOES`.
+- Útil si el productor ya tiene el frame en AHB (MediaCodec) y se evita el
+  `glTexSubImage2D`; no es necesario para 1080p60 con RGB24.
+- Probar formatos, stride, usage y fences antes de adoptar.
 
-## Rutas a comparar (prototipos pendientes)
+## Qué no hacer
 
-| Ruta | Qué mide | Riesgo |
-|---|---|---|
-| A. Canvas actual | línea base | picos con muchas imágenes |
-| B. Canvas + bitmap reusable | asignaciones/GC | propiedad del bitmap |
-| C. Canvas hardware | ya es hardware en la app | — |
-| D. GLES textura reutilizable | subida por frame | contexto/EGL en View |
-| E. GLES RGB24 directo | evita ARGB | `GL_UNPACK_ALIGNMENT=1`, `GL_RGB` |
-| F. GLES RGBA32 | alineación | más memoria |
-| G. AHB + EGLImage | zero-copy | formato/usage/fence |
-| H. MediaCodec → AHB | decode GPU | readback si hay composición CPU |
+- No introducir GLES para 360p24/720p30/1080p30: Canvas cumple y es menos
+  complejo.
+- No declarar zero-copy sin demostrar qué copias desaparecen.
+- No reescribir el renderer de texto; mantener Canvas para texto.
+- No usar `Bitmap.Config.HARDWARE` para escribir píxeles desde CPU.
 
-## Hechos del dispositivo
+## Evidencia
 
-- Adreno 650, GLES 3.2, extensiones `GL_OES_EGL_image`,
-  `EGL_ANDROID_get_native_client_buffer`, `EGL_KHR_fence_sync`,
-  `GL_EXT_YUV_target`.
-- `AHardwareBuffer_allocate` OK (RGBA_8888, usage 0x143).
-- `AHardwareBuffer_sendHandleToUnixSocket` OK.
-- `eglCreateImageKHR`/`glEGLImageTargetTexture2DOES` no probados aún.
-
-## Plan
-
-1. Repetir `atrace` con la build final (reemplazo anónimo) y confirmar que
-   `traversal` ya no tiene picos.
-2. Si 360p24 es estable, no introducir GLES: complejidad sin necesidad.
-3. Para 720p/1080p, medir primero Canvas con una sola imagen 1280×720/1920×1080
-   a 30 fps (pump). Si el renderer no llega, prototipo GLES D/E.
-4. GLES: textura persistente, `glTexSubImage2D` con `GL_RGB` y
-   `GL_UNPACK_ALIGNMENT=1`; comparar con ARGB.
-5. AHB: importar con `eglGetNativeClientBufferANDROID`, crear `EGLImage`,
-   `glEGLImageTargetTexture2DOES`, fence `eglCreateSyncKHR` +
-   `eglClientWaitSyncKHR`; fallback a subida de textura.
-6. No declarar zero-copy sin demostrar qué copias desaparecen.
-
-## Criterio de selección
-
-- 360p24: Canvas actual + reemplazo anónimo (ya cumple).
-- 720p30: Canvas si llega; si no, GLES RGB24.
-- 1080p30: GLES/AHB; Canvas probablemente no.
-- Texto: mantener Canvas; no reescribir el renderer de texto.
+- `traces/2026-12-03-ts720p60-atrace.txt`: traversal ~34 fps.
+- `traces/2026-12-03-ts1080p60-atrace.txt`: traversal ~36 fps.
+- `prototypes/gles-bench/gles_upload_bench.c` y salidas en
+  `results/device/gles-bench.txt`.

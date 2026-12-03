@@ -35,6 +35,12 @@ Rutas absolutas:
 - El parche `research/patches/kitty-transport-optimizations.patch` está
   **verificado** y aplica limpio tras `graphics-overhead.patch` y
   `sixel-batched-pixels.patch`.
+- `research/patches/ts-file-async-prototype.patch` implementa `t=s` con ruta
+  bajo `$TMPDIR`, lectura en el hilo decodificador y ring de 8 archivos.
+- Medido: 720p30 y 1080p30 procesan 120/120 frames; Canvas presenta ~34 fps.
+  1080p60 procesa 240/240; Canvas se queda en ~36 fps.
+- GLES nativo medido en Adreno 650: 720p RGB 529 fps, 1080p 267, 4K 71.
+  Canvas es el único cuello a 60 fps; no el transporte ni el decode.
 - Ese parche ya produce 360p24 en tiempo real (24,45 fps; 15,225 s para 15 s;
   frame 177 a los 7,4 s).
 - 720p30/1080p30 **no** se alcanzan por Base64/PTY: el techo medido es
@@ -93,15 +99,18 @@ desconexión, agotamiento, mensajes incompletos, nombres reutilizados.
 deliberado; capturas con frame correcto; CPU del terminal < 40 % de un core a
 720p30.
 
-## 5. Cuarta tarea: render (sólo si hace falta)
+## 5. Cuarta tarea: render (decisión ya medida)
 
-- Repite la traza con el reemplazo anónimo. Si 360p24 es estable, **no**
-  introduzcas GLES.
-- Para 720p/1080p, mide Canvas con una sola imagen grande a 30 fps (pump).
-- Si no llega, prototipo GLES: textura persistente, `glTexSubImage2D`,
-  `GL_RGB` + `GL_UNPACK_ALIGNMENT=1`; compara con ARGB.
-- AHB sólo con extensión negociada; importa con
-  `eglGetNativeClientBufferANDROID` + `glEGLImageTargetTexture2DOES` + fence.
+La medición está hecha: Canvas ~34 fps a 720p/1080p; GLES RGB24 529 fps a
+720p, 267 a 1080p, 71 a 4K. **No introduzcas GLES para 30 fps.**
+
+- 360p24 / 720p30 / 1080p30: Canvas + parche Base64 o `t=s`.
+- 720p60 / 1080p60 / 4K: integra `SurfaceView`/`GLSurfaceView` con textura
+  persistente y `glTexSubImage2D` (`GL_RGB`, `GL_UNPACK_ALIGNMENT=1`).
+- Compón texto Canvas + imagen GL respetando `z` y clip.
+- Añade fence/doble buffer y fallback a Canvas.
+- AHB/EGLImage sólo si buscas zero-copy o 4K60 sostenido; no es necesario para
+  1080p60 con RGB24.
 - No declares zero-copy sin demostrar qué copias desaparecen.
 
 ## 6. Quinta tarea: Sixel/iTerm2 y compatibilidad
@@ -118,8 +127,11 @@ deliberado; capturas con frame correcto; CPU del terminal < 40 % de un core a
 | MPV 360p24, 60 frames `--untimed` | ≤ 2,6 s (≥ 23 fps) |
 | MPV 360p24, 15 s reales | ≤ 16 s; frame visible ≈ 24 fps |
 | Pump 360p 120 frames | ≥ 24 fps |
-| Pump 720p30 | ≥ 28 fps **sólo con SHM** |
-| Pump 1080p30 | ≥ 28 fps **sólo con SHM** |
+| Pump 720p30 con `t=s` | 120/120 frames; Canvas ≥ 30 fps |
+| Pump 1080p30 con `t=s` | 120/120; Canvas ≥ 30 fps |
+| Pump 720p60/1080p60 | 240/240 decode; GLES ≥ 55 fps |
+| GLES 1080p RGB | ≤ 4 ms upload+draw (267 fps) |
+| GLES 4K RGB | ≤ 15 ms upload+draw (71 fps) |
 | Ring memfd 1080p | ≥ 500 MB/s (kernel) |
 
 Mide con captura de frame incrustado, no sólo con tiempo de proceso. Un

@@ -78,20 +78,34 @@ El parseo dejó de ser el cuello; el renderizado de colocaciones y la espera de
 fotograma dominan los picos. Con reemplazo anónimo sólo hay una colocación por
 ancla, por lo que el coste de `traversal` se mantiene plano.
 
-## `t=s` archivo (prototipo asíncrono)
+## `t=s` archivo (prototipo asíncrono) y desglose
 
-Productor `kitty_pump` con `KITTY_SHM_PATH` + `KITTY_SHM_RING=8`; receptor que
-lee y convierte en el hilo decodificador.
+Contadores `TermuxKittyPerf` en el hilo decodificador (media por frame tras
+calentamiento):
 
-| Prueba | Productor | Terminal (atrace) | Veredicto |
+| Etapa | 720p30 | 1080p30 | 1080p60 |
 |---|---|---|---|
-| 720p, 120 frames a 30 fps | 4,000 s | `Kitty.produce`=59 en 8 s | ~15 fps; no 30 |
-| 720p, 90 frames a 15 fps | 6,000 s | `Kitty.produce`=71 en 8 s | inestable |
-| 1080p, 30 frames a 5 fps | 6,001 s | renderiza | no validado a 30 |
+| Validación | 0,02–0,14 ms | 0,02–0,06 ms | 0,02 ms |
+| Lectura archivo | 0,2–0,6 ms | 0,2–0,5 ms | 0,17 ms |
+| RGB→ARGB | 0,3–0,95 ms | 0,3–0,8 ms | 0,29 ms |
+| Bitmap.createBitmap | 0,2–0,6 ms | 0,2–0,5 ms | 0,17 ms |
+| Rechazos | 0 | 0 | 0 |
 
-`Kitty.produce` total 0,043 s y `Terminal.append` 0,058 s en la traza de 8 s:
-la lectura ya no es el cuello; lo son el decode/colocación (un decoder,
-Bitmap/Canvas) y la admisión.
+| Perfil | Productor | Procesados | Presentación Canvas |
+|---|---|---|---|
+| 720p30 | 4,000 s | 120/120 | ~34 fps ✅ |
+| 1080p30 | 4,000 s | 120/120 | ~34 fps ✅ |
+| 1080p60 | 4,021 s | 240/240 | ~36 fps ❌ |
+
+GLES nativo (`prototypes/gles-bench`, Adreno 650):
+
+| Resolución | Formato | Total | FPS |
+|---|---|---|---|
+| 720p | RGB24 | 1,89 ms | 529 |
+| 720p | RGBA | 3,48 ms | 287 |
+| 1080p | RGB24 | 3,74 ms | 267 |
+| 1080p | RGBA | 3,33 ms | 300 |
+| 4K | RGB24 | 14,15 ms | 71 |
 
 ## Memoria compartida
 

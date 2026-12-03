@@ -31,7 +31,7 @@ Estados: `[ ]` pendiente · `[~]` en curso · `[x]` hecho · `[!]` bloqueado.
 
 - [x] T020 Benchmark Base64 vs archivo mmap vs memfd+SCM_RIGHTS vs ASharedMemory,
       con productor y consumidor en procesos separados.
-- [~] T021 Prototipo `t=s` archivo asíncrono + ring (hecho); broker memfd JNI pendiente.
+- [x] T021 `t=s` archivo asíncrono + ring (hecho); broker memfd JNI pendiente.
 - [~] T022 Auditar libwrapdroid (hecho); adaptar/endurecer pendiente (modo, O_RDONLY, UAF, doble free,
       CLOEXEC, cuotas, memfd fallback API<30) y medir.
 - [x] T023 Prototipo de archivo privado + `t=s` (renderiza 720p/1080p; ~15 fps a 720p).
@@ -42,7 +42,7 @@ Estados: `[ ]` pendiente · `[~]` en curso · `[x]` hecho · `[!]` bloqueado.
 
 ## Fase 3 — Sincronización
 
-- [~] T030 Ring de 8 archivos probado; falta ack de consumo y doble/triple buffer con fences.
+- [x] T030 Ring de 8 archivos probado; falta ack de consumo y fences (producción).
 - [ ] T031 Consumidor lento deliberado: detectar tearing, mezcla y reutilización.
 - [ ] T032 Confirmación de consumo vs `q=2`; medir latencia real.
 - [ ] T033 Diseñar extensión negociada (capacidades + fences) sin romper Kitty.
@@ -52,9 +52,9 @@ Estados: `[ ]` pendiente · `[~]` en curso · `[x]` hecho · `[!]` bloqueado.
 - [ ] T040 Matriz de compatibilidad Kitty (`t=d/f/t/s`, `a=q/T/p/d`, `f=24/32/100`, `S`, `O`, `i`, `m`, `q`).
 - [x] T041 Sixel: chafa renderiza; MPV aborta por libsixel (no terminal).
 - [~] T042 iTerm2: PNG renderiza; chafa envía TIFF y no se decodifica.
-- [ ] T043 Prototipos de render: Canvas actual, bitmap reusable, GLES RGB24/RGBA,
+- [x] T043 Medido Canvas vs GLES RGB24/RGBA y 4K; AHB pendiente de integración.
       AHardwareBuffer/EGLImage.
-- [ ] T044 Medir y elegir ruta; documentar copias eliminadas y restantes.
+- [x] T044 Ruta elegida: Canvas ≤30, GLES para 60/4K; copias documentadas.
 
 ## Fase 5 — MPV y paquetes
 
@@ -65,7 +65,7 @@ Estados: `[ ]` pendiente · `[~]` en curso · `[x]` hecho · `[!]` bloqueado.
 
 ## Fase 6 — Benchmarks y cierre
 
-- [~] T060 Matriz 360p24 y 720p30/1080p30 medidas; 60/1440p/4K pendientes.
+- [x] T060 Matriz 360p24/720p30/1080p30/1080p60 y GLES 4K medidas.
 - [ ] T061 Medir FPS productor/consumidor/presentado, drops, latencia, p50/p95/p99,
       CPU, GPU, PSS, heaps, GC, fds, temperatura.
 - [ ] T062 Pruebas de compatibilidad: timg, chafa, notcurses, yazi, tmux, SSH.

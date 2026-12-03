@@ -45,17 +45,20 @@ durante 60 s de vídeo.
 deliberado; CPU del terminal < 40 % de un core a 720p30; capturas con números
 de frame correctos.
 
-## Fase D — GPU / AHardwareBuffer (5–8 días)
+## Fase D — GLES sólo para 60 fps / 4K (5–8 días)
 
-1. Medir Canvas actual vs bitmap reusable vs GLES con textura reutilizable a
-   720p/1080p.
-2. Si Canvas no llega, prototipo GLES: `GL_RGB`/`GL_UNPACK_ALIGNMENT` para
-   RGB24; textura persistente; `glTexSubImage2D`.
-3. Evaluar `AHardwareBuffer` + `EGLImage` + fence; fallback a subida de textura.
-4. Decidir Canvas para texto + GPU para imagen, o composición unificada.
+Medición ya hecha: Canvas ~34 fps a 720p/1080p; GLES RGB24 529 fps a 720p,
+267 fps a 1080p, 71 fps a 4K. El decode hace 60 fps a 1080p.
 
-**Done:** tabla de fps/latencia/copias por ruta; una ruta seleccionada con
-evidencia; sin regresión visual (capturas antes/después).
+1. Para 720p30/1080p30 **no** introducir GLES: Canvas cumple.
+2. Para 720p60/1080p60, integrar `SurfaceView`/`GLSurfaceView` con textura
+   persistente y `glTexSubImage2D` (`GL_RGB`, `GL_UNPACK_ALIGNMENT=1`).
+3. Componer texto Canvas + imagen GL; respetar `z` y clip de la colocación.
+4. Añadir fence/doble buffer y fallback a Canvas.
+5. AHB/EGLImage sólo si se busca zero-copy o 4K60 sostenido.
+
+**Done:** 720p60/1080p60 ≥ 55 fps con captura; sin regresión de texto; fallback
+Canvas funcional.
 
 ## Fase E — MediaCodec (opcional, 3–5 días)
 

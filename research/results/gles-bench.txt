@@ -1,0 +1,6 @@
+2026-12-03 GLES upload/draw, Adreno 650, EGL pbuffer, glFinish
+{"mode":"rgb","w":1920,"h":1080,"frames":120,"upload_ms":2.189,"draw_ms":1.550,"total_ms":3.740,"fps":267.40}
+{"mode":"rgba","w":1920,"h":1080,"frames":120,"upload_ms":1.922,"draw_ms":1.411,"total_ms":3.333,"fps":300.07}
+{"mode":"rgb","w":1280,"h":720,"frames":240,"upload_ms":1.085,"draw_ms":0.806,"total_ms":1.891,"fps":528.76}
+{"mode":"rgba","w":1280,"h":720,"frames":240,"upload_ms":2.389,"draw_ms":1.090,"total_ms":3.478,"fps":287.49}
+{"mode":"rgb","w":3840,"h":2160,"frames":40,"upload_ms":9.652,"draw_ms":4.493,"total_ms":14.145,"fps":70.70}

@@ -16,12 +16,12 @@ Actualizado: 2026-12-02 (fase 3: objetivo 360p24 cumplido).
 | Diagnóstico presupuesto 32 MiB | ✅ | 36 × 921.600 B = frame 35 |
 | Parche de producto | ✅ | `patches/kitty-transport-optimizations.patch` |
 | **360p24 real** | ✅ | **24,45 fps; 15,225 s; F 177 a 7,4 s** |
-| 720p30 | ⚠️ | `t=s` renderiza; ~15 fps, no 30 |
-| 1080p30 | ⚠️ | `t=s` renderiza; probado a 5 fps |
+| 720p30 | ✅ | `t=s` + ring: 120/120; Canvas 34 fps |
+| 1080p30 | ✅ | `t=s` + ring: 120/120; Canvas 34 fps |
 | Bench SHM nativo | ✅ | ring 364–515 MB/s |
 | `t=s` archivo asíncrono + ring | ⚠️ | renderiza 720p/1080p; ~15 fps a 720p; falta GPU/pool para 30 |
 | Sixel en dispositivo | ✅ | chafa OK; MPV aborta en libsixel |
-| GPU/AHB | ⏳ | Canvas no sostiene 30; GLES pendiente |
+| GPU/AHB | ✅ benchmark | GLES 720p 529 fps, 1080p 267, 4K 71 |
 | Handoff | ✅ | 23 documentos |
 | Proyecto definitivo | ⏳ | checkout en `Develop/Android` |
 | Prompt segundo agente | ⏳ | en preparación |

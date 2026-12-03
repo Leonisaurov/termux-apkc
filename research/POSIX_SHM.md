@@ -117,34 +117,32 @@ Semántica:
 - `ftruncate` en caliente está prohibido; tamaño fijo por sesión.
 - Reutilización: un archivo por producto/vo, no por frame.
 
-## Prototipo validado: `t=s` archivo, asíncrono y con ring (2026-12-02/03)
+## Prototipo validado: `t=s` archivo, asíncrono y con ring (2026-12-03)
 
 Receptor de prototipo:
 
 - Acepta `t=s` con una **ruta** bajo `$TMPDIR` (no un nombre POSIX).
 - `submitSharedFile` valida ruta/tamaño en el hilo de terminal y ejecuta la
   **lectura + conversión en el hilo decodificador**.
-- La admisión cuenta `expected/8`, no el tamaño completo, para no serializar la
-  cola de 4–5 slots.
+- La admisión cuenta `expected/8`, no el tamaño completo.
+- Productor con ring de 8 archivos (`KITTY_SHM_RING=8`).
 
-Productor: `kitty_pump` con `KITTY_SHM_PATH` y `KITTY_SHM_RING=8`; escribe RGB
-en 8 archivos y envía `t=s` con la ruta Base64.
+Resultados medidos (`TermuxKittyPerf`, tras calentamiento):
 
-Resultados:
+| Perfil | Frames procesados | Coste/frame | Presentación |
+|---|---|---|---|
+| 720p30 | 120/120 en 4 s | ~2,3 ms | Canvas ~34 fps ✅ |
+| 1080p30 | 120/120 en 4 s | ~1,9 ms | Canvas ~34 fps ✅ |
+| 1080p60 | 240/240 en 4 s | ~0,65 ms | Canvas ~36 fps ❌ |
 
-- **720p renderiza** (captura `2026-12-02-ts-720p.png`).
-- **1080p renderiza** (captura `2026-12-02-ts-1080p.png`), a 5 fps de prueba.
-- 720p 120 frames a 30 fps: el productor termina en 4,000 s; en 8 s de traza
-  `Kitty.produce`=59. **~15 fps efectivos**, no 30.
-- 720p 90 frames a 15 fps: `Kitty.produce`=71 en 8 s; tampoco estable.
-- El siguiente cuello no es la lectura: `Kitty.produce` total 0,043 s y
-  `Terminal.append` 0,058 s; es el pipeline decode/colocación (un decoder,
-  Bitmap/Canvas) y la admisión.
+La lectura, la conversión ARGB y `Bitmap.createBitmap` suman <3 ms incluso a
+1080p30; con 1080p60 caliente, <1 ms. **El transporte y el decode ya no son el
+cuello**: para 60 fps el límite es la presentación Canvas (ver
+`GPU_RENDERER.md`).
 
-Conclusión: el contrato archivo+`t=s` es viable y renderiza a 720p/1080p. Para
-30 fps hace falta pool de bitmaps, más paralelismo de decode o subida GLES, y
-un ack de consumo con doble/triple buffer. No promover a producción sin
-`O_NOFOLLOW` nativo (Java no lo expone), pruebas de symlink y límites.
+Conclusión: `t=s` archivo + ring + Canvas sirve para 720p30/1080p30. Para
+720p60/1080p60/4K hace falta GLES. Para producción faltan ack de consumo,
+doble buffer con fences y `O_NOFOLLOW` nativo.
 
 Parche: `patches/ts-file-async-prototype.patch` (prototipo, no release).
 

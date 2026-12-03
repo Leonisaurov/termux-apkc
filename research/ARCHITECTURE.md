@@ -5,6 +5,21 @@
 Conservar Termux y su emulador. Optimizar la ruta de píxeles por etapas,
 midiendo cada una. No sustituir el motor ni integrar Ghostty.
 
+## Decisión por perfil (medida)
+
+| Perfil | Transporte | Render | Estado |
+|---|---|---|---|
+| 360p24 | Base64/PTY + parche | Canvas | ✅ 24,45 fps |
+| 720p30 | `t=s` archivo + ring | Canvas | ✅ decode 60; presentación 34 |
+| 1080p30 | `t=s` archivo + ring | Canvas | ✅ decode 60; presentación 34 |
+| 720p60 | `t=s` archivo + ring | GLES | ❌ Canvas 34; GLES 529 fps medido |
+| 1080p60 | `t=s` archivo + ring | GLES | ❌ Canvas 36; GLES 267 fps medido |
+| 4K60 | `t=s` + AHB/GLES | GLES/AHB | ⚠️ GLES 14,15 ms/frame |
+
+El decode cuesta <3 ms/frame hasta 1080p60; el transporte tiene 333–515 MB/s.
+El único cuello a 60 fps es la presentación Canvas. GLES sólo se justifica para
+60 fps y 4K.
+
 ## Ruta actual (después del parche)
 
 ```
