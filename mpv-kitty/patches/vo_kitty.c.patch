@@ -1,0 +1,385 @@
+--- a/video/out/vo_kitty.c
++++ b/video/out/vo_kitty.c
+@@ -23,13 +23,31 @@
+ 
+ #include "config.h"
+ 
+-#if HAVE_POSIX
++#if HAVE_POSIX || defined(__ANDROID__)
+ #include <fcntl.h>
+ #include <sys/mman.h>
+ #include <sys/stat.h>
+ #include <unistd.h>
+ #endif
+ 
++#if defined(__ANDROID__)
++#include <errno.h>
++#include <string.h>
++#include <time.h>
++
++#include <libavutil/intreadwrite.h>
++
++/* Path-backed t=s transport for Bionic: no shm_open/shm_unlink there. */
++#define TS_RING_SLOTS       4
++#define TS_FRAME_HEADER     8
++#define TS_ACK_TIMEOUT_MS   2000
++#define TS_SLOT_DEFAULT     { .fd = -1, .ack_fd = -1 }
++/* Bytes B,G,R,A in memory are the little-endian uint32 0xAARRGGBB that
++ * Android's ARGB_8888 Bitmap.copyPixelsFromBuffer expects: no swizzle there. */
++#define TS_IMGFMT           IMGFMT_BGRA
++#define TS_BYTES_PER_PX     4
++#endif
++
+ #include <libswscale/swscale.h>
+ #include <libavutil/base64.h>
+ 
+@@ -50,6 +68,10 @@
+ 
+ #define KITTY_ESC_IMG        "\033_Ga=T,f=24,s=%d,v=%d,C=1,q=2,m=1;"
+ #define KITTY_ESC_IMG_SHM    "\033_Ga=T,t=s,f=24,s=%d,v=%d,C=1,q=2,m=1;%s"
++#if defined(__ANDROID__)
++/* m=0: the payload is the complete path; there is no continuation. */
++#define KITTY_ESC_IMG_TS     "\033_Ga=T,t=s,f=32,s=%d,v=%d,C=1,q=2,m=0;%s"
++#endif
+ #define KITTY_ESC_CONTINUE   "\033_Gm=%d;"
+ static const bstr KITTY_ESC_END = bstr0_lit("\033\\");
+ static const bstr KITTY_ESC_DELETE_ALL = bstr0_lit("\033_Ga=d;");
+@@ -65,13 +87,31 @@
+     bool auto_multiplexer_passthrough;
+ };
+ 
++#if defined(__ANDROID__)
++struct ts_slot {
++    int fd, ack_fd;
++    uint8_t *map;
++    size_t map_size;
++    char *path, *ack_path, *path_b64;
++    uint64_t seq; /* last sequence written into this slot */
++};
++#endif
++
+ struct priv {
+     struct vo_kitty_opts opts;
+ 
+     uint8_t *buffer;
+     char    *output;
++#if defined(__ANDROID__)
++    struct ts_slot slots[TS_RING_SLOTS];
++    int slot_count, current_slot;
++    uint64_t frame_seq;
++    bool shm_ready;
++#else
+     char    *shm_path, *shm_path_b64;
++#endif
+     int     buffer_size, output_size;
++    int     bytes_per_px;
+     int     shm_fd;
+     struct terminal_swapchain *swapchain;
+     bstr    dcs_prefix;
+@@ -108,9 +148,73 @@
+     bstr_xappend(NULL, bs, p->dcs_suffix);
+ }
+ 
++#if defined(__ANDROID__)
++static int64_t ts_now_ms(void)
++{
++    struct timespec ts;
++    clock_gettime(CLOCK_MONOTONIC, &ts);
++    return (int64_t)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
++}
++
++/* The terminal writes the presented seq (BE) into <frame>.ack. Wait until it
++ * has presented the previous frame in this slot; bounded so the VO never hangs. */
++static bool ts_wait_ack(struct vo *vo, struct ts_slot *s)
++{
++    if (!s->seq)
++        return true;
++
++    int64_t deadline = ts_now_ms() + TS_ACK_TIMEOUT_MS;
++    uint8_t raw[TS_FRAME_HEADER] = {0};
++    for (;;) {
++        ssize_t n = pread(s->ack_fd, raw, sizeof(raw), 0);
++        uint64_t ack = n == sizeof(raw) ? AV_RB64(raw) : 0;
++        if (ack >= s->seq)
++            return true;
++        if (ts_now_ms() >= deadline) {
++            MP_WARN(vo, "t=s ACK timeout for %s (want %llu, got %llu); "
++                    "reusing slot anyway.\n", s->path,
++                    (unsigned long long)s->seq, (unsigned long long)ack);
++            return false;
++        }
++        struct timespec nap = { .tv_sec = 0, .tv_nsec = 1000000 };
++        nanosleep(&nap, NULL);
++    }
++}
++
++static void ts_unlink_slots(struct priv *p)
++{
++    for (int i = 0; i < p->slot_count; i++) {
++        struct ts_slot *s = &p->slots[i];
++        if (s->path)
++            unlink(s->path);
++        if (s->ack_path)
++            unlink(s->ack_path);
++    }
++}
++#endif
++
+ static void close_shm(struct priv *p)
+ {
+-#if HAVE_POSIX_SHM
++#if defined(__ANDROID__)
++    for (int i = 0; i < p->slot_count; i++) {
++        struct ts_slot *s = &p->slots[i];
++        if (s->map) {
++            munmap(s->map, s->map_size);
++            s->map = NULL;
++        }
++        if (s->ack_fd != -1) {
++            close(s->ack_fd);
++            s->ack_fd = -1;
++        }
++        if (s->fd != -1) {
++            close(s->fd);
++            s->fd = -1;
++        }
++        s->seq = 0;
++    }
++    p->buffer = NULL;
++    p->shm_ready = false;
++#elif HAVE_POSIX_SHM
+     if (p->buffer != NULL) {
+         munmap(p->buffer, p->buffer_size);
+         p->buffer = NULL;
+@@ -131,7 +235,9 @@
+ 
+     if (p->opts.use_shm) {
+         close_shm(p);
+-#if HAVE_POSIX_SHM
++#if defined(__ANDROID__)
++        ts_unlink_slots(p);
++#elif HAVE_POSIX_SHM
+         if (p->shm_path)
+             shm_unlink(p->shm_path);
+ #endif
+@@ -168,7 +274,12 @@
+     p->top  = p->opts.top > 0 ? p->opts.top : 0;
+     p->left = p->opts.left > 0 ? p->opts.left : 0;
+ 
+-    p->buffer_size = 3 * vo->dwidth * vo->dheight;
++#if defined(__ANDROID__)
++    p->bytes_per_px = p->opts.use_shm ? TS_BYTES_PER_PX : BYTES_PER_PX;
++#else
++    p->bytes_per_px = BYTES_PER_PX;
++#endif
++    p->buffer_size = p->bytes_per_px * vo->dwidth * vo->dheight;
+     p->output_size = AV_BASE64_SIZE(p->buffer_size);
+ }
+ 
+@@ -191,15 +302,21 @@
+     p->sws->src = *params;
+     p->sws->src.w = mp_rect_w(p->src);
+     p->sws->src.h = mp_rect_h(p->src);
++#if defined(__ANDROID__)
++    /* Only the paired t=s path uses BGRA; Base64/PTY stays on RGB24. */
++    int out_fmt = p->opts.use_shm ? TS_IMGFMT : IMGFMT;
++#else
++    int out_fmt = IMGFMT;
++#endif
+     p->sws->dst = (struct mp_image_params) {
+-        .imgfmt = IMGFMT,
++        .imgfmt = out_fmt,
+         .w = p->width,
+         .h = p->height,
+         .p_w = 1,
+         .p_h = 1,
+     };
+ 
+-    p->frame = mp_image_alloc(IMGFMT, vo->dwidth, vo->dheight);
++    p->frame = mp_image_alloc(out_fmt, vo->dwidth, vo->dheight);
+     if (!p->frame)
+         return -1;
+     mp_image_clear(p->frame, 0, 0, p->frame->w, p->frame->h);
+@@ -217,7 +334,63 @@
+ 
+ static int create_shm(struct vo *vo)
+ {
+-#if HAVE_POSIX_SHM
++#if defined(__ANDROID__)
++    struct priv *p = vo->priv;
++    if (p->shm_ready)
++        return 1;
++    if (p->buffer_size <= 0 || p->slot_count != TS_RING_SLOTS)
++        return 0;
++
++    size_t file_size = TS_FRAME_HEADER + (size_t)p->buffer_size;
++    for (int i = 0; i < p->slot_count; i++) {
++        struct ts_slot *s = &p->slots[i];
++        s->map_size = file_size;
++        s->seq = 0;
++
++        /* A stale file from a crashed run with the same pid must not be reused. */
++        unlink(s->path);
++        unlink(s->ack_path);
++
++        s->fd = open(s->path,
++                     O_CREAT | O_EXCL | O_RDWR | O_CLOEXEC | O_NOFOLLOW, 0600);
++        if (s->fd == -1) {
++            MP_ERR(vo, "Failed to create t=s frame file %s: %s\n",
++                   s->path, strerror(errno));
++            goto fail;
++        }
++        s->ack_fd = open(s->ack_path,
++                         O_CREAT | O_RDWR | O_CLOEXEC | O_NOFOLLOW, 0600);
++        if (s->ack_fd == -1) {
++            MP_ERR(vo, "Failed to create t=s ack file %s: %s\n",
++                   s->ack_path, strerror(errno));
++            goto fail;
++        }
++        if (ftruncate(s->fd, file_size) == -1 ||
++            ftruncate(s->ack_fd, TS_FRAME_HEADER) == -1)
++        {
++            MP_ERR(vo, "Failed to size t=s files for %s: %s\n",
++                   s->path, strerror(errno));
++            goto fail;
++        }
++        s->map = mmap(NULL, file_size, PROT_READ | PROT_WRITE, MAP_SHARED,
++                      s->fd, 0);
++        if (s->map == MAP_FAILED) {
++            MP_ERR(vo, "Failed to mmap t=s file %s: %s\n",
++                   s->path, strerror(errno));
++            s->map = NULL;
++            goto fail;
++        }
++        memset(s->map, 0, TS_FRAME_HEADER);
++    }
++
++    p->shm_ready = true;
++    return 1;
++
++fail:
++    close_shm(p);
++    ts_unlink_slots(p);
++    return 0;
++#elif HAVE_POSIX_SHM
+     struct priv *p = vo->priv;
+     p->shm_fd = shm_open(p->shm_path, O_CREAT | O_RDWR, S_IRUSR | S_IWUSR);
+     if (p->shm_fd == -1) {
+@@ -280,8 +453,24 @@
+     if (p->opts.use_shm && !create_shm(vo))
+         goto done;
+ 
+-    memcpy_pic(p->buffer, p->frame->planes[0], p->frame->w * BYTES_PER_PX,
+-               p->frame->h, p->frame->w * BYTES_PER_PX, p->frame->stride[0]);
++#if defined(__ANDROID__)
++    if (p->opts.use_shm) {
++        int slot = (int)(p->frame_seq % TS_RING_SLOTS);
++        struct ts_slot *s = &p->slots[slot];
++
++        /* Backpressure: never overwrite a frame the terminal has not presented. */
++        ts_wait_ack(vo, s);
++
++        p->current_slot = slot;
++        p->frame_seq++;
++        s->seq = p->frame_seq;
++        AV_WB64(s->map, s->seq); /* uint64 BE at offset 0, never zero */
++        p->buffer = s->map + TS_FRAME_HEADER;
++    }
++#endif
++
++    memcpy_pic(p->buffer, p->frame->planes[0], p->frame->w * p->bytes_per_px,
++               p->frame->h, p->frame->w * p->bytes_per_px, p->frame->stride[0]);
+ 
+     if (!p->opts.use_shm)
+         av_base64_encode(p->output, p->output_size, p->buffer, p->buffer_size);
+@@ -303,8 +492,14 @@
+     append_asprintf_passthrough(p, cmd, TERM_ESC_GOTO_YX, p->top, p->left);
+ 
+     if (p->opts.use_shm) {
++#if defined(__ANDROID__)
++        append_asprintf_passthrough(p, cmd, KITTY_ESC_IMG_TS,
++                                    vo->dwidth, vo->dheight,
++                                    p->slots[p->current_slot].path_b64);
++#else
+         append_asprintf_passthrough(p, cmd, KITTY_ESC_IMG_SHM,
+                                     vo->dwidth, vo->dheight, p->shm_path_b64);
++#endif
+         append_passthrough(p, cmd, KITTY_ESC_END);
+     } else {
+         if (!p->output) {
+@@ -343,7 +538,11 @@
+ 
+     terminal_swapchain_present(p->swapchain, cmd);
+ 
+-#if HAVE_POSIX
++#if defined(__ANDROID__)
++    /* Flush the APC to the PTY, then reuse slots only after their ACK. */
++    if (p->opts.use_shm)
++        terminal_swapchain_wait(p->swapchain);
++#elif HAVE_POSIX
+     // The terminal reads the image from the shared memory when it gets the
+     // command, so that has to be written before the next frame replaces it.
+     if (p->opts.use_shm) {
+@@ -361,7 +560,36 @@
+     p->sws->log = vo->log;
+     mp_sws_enable_cmdline_opts(p->sws, vo->global);
+ 
+-#if HAVE_POSIX_SHM
++#if defined(__ANDROID__)
++    if (p->opts.use_shm) {
++        const char *tmpdir = getenv("TMPDIR");
++        if (!tmpdir || !*tmpdir) {
++            MP_ERR(vo, "TMPDIR is not set; cannot use t=s file transport.\n");
++            return -1;
++        }
++        size_t dir_len = strlen(tmpdir);
++        while (dir_len > 1 && tmpdir[dir_len - 1] == '/')
++            dir_len--;
++
++        p->slot_count = TS_RING_SLOTS;
++        for (int i = 0; i < p->slot_count; i++) {
++            struct ts_slot *s = &p->slots[i];
++            s->fd = s->ack_fd = -1;
++            s->path = talloc_asprintf(vo, "%.*s/mpv-kitty-%ld-%d",
++                                      (int)dir_len, tmpdir, (long)getpid(), i);
++            if (!s->path)
++                return -1;
++            s->ack_path = talloc_asprintf(vo, "%s.ack", s->path);
++            if (!s->ack_path)
++                return -1;
++
++            int path_len = strlen(s->path);
++            int b64_size = AV_BASE64_SIZE(path_len);
++            s->path_b64 = talloc_array(vo, char, b64_size);
++            av_base64_encode(s->path_b64, b64_size, s->path, path_len);
++        }
++    }
++#elif HAVE_POSIX_SHM
+     if (p->opts.use_shm) {
+         p->shm_path = talloc_asprintf(vo, "/mpv-kitty-%p", vo);
+         int p_size = strlen(p->shm_path);
+@@ -400,6 +628,11 @@
+ 
+ static int query_format(struct vo *vo, int format)
+ {
++#if defined(__ANDROID__)
++    struct priv *p = vo->priv;
++    if (p->opts.use_shm && format == TS_IMGFMT)
++        return 1;
++#endif
+     return format == IMGFMT;
+ }
+ 
+@@ -451,6 +684,12 @@
+     .priv_size = sizeof(struct priv),
+     .priv_defaults = &(const struct priv) {
+         .shm_fd = -1,
++#if defined(__ANDROID__)
++        .slots = {
++            TS_SLOT_DEFAULT, TS_SLOT_DEFAULT,
++            TS_SLOT_DEFAULT, TS_SLOT_DEFAULT,
++        },
++#endif
+         .opts.config_clear = true,
+         .opts.alt_screen = true,
+     },

@@ -1,0 +1,27 @@
+--- a/com/termux/terminal/KittyGraphicsProtocol.java
++++ b/com/termux/terminal/KittyGraphicsProtocol.java
+@@ -502,10 +502,20 @@
+             }
+             TsSecureFile.debug("accept seq=" + read.seq + " bytes=" + expected);
+             TsSecureFile.observe(canonical);
+-            byte[] data = new byte[(int) pixelBytes];
+-            System.arraycopy(read.bytes, 8, data, 0, data.length);
+-            int[] argb = rawPixelsToArgb(data, width, height, format);
+-            Bitmap bitmap = Bitmap.createBitmap(argb, width, height, Bitmap.Config.ARGB_8888);
++            final Bitmap bitmap;
++            if (format == 32) {
++                // Paired MPV writes f=32 as BGRA bytes (B,G,R,A). On little-endian Android those
++                // four bytes are the uint32 0xAARRGGBB that ARGB_8888 expects, so the pixels go
++                // straight into the Bitmap with no RGB->ARGB pass and no per-frame int[].
++                bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
++                bitmap.copyPixelsFromBuffer(java.nio.ByteBuffer.wrap(read.bytes, 8, (int) pixelBytes)
++                    .order(java.nio.ByteOrder.nativeOrder()));
++            } else {
++                byte[] data = new byte[(int) pixelBytes];
++                System.arraycopy(read.bytes, 8, data, 0, data.length);
++                int[] argb = rawPixelsToArgb(data, width, height, format);
++                bitmap = Bitmap.createBitmap(argb, width, height, Bitmap.Config.ARGB_8888);
++            }
+             if (bitmap == null) {
+                 TsSecureFile.writeAck(canonical, TsSecureFile.ERROR_SEQ, uid);
+                 throw new IllegalArgumentException("shared file bitmap failed");

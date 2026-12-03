@@ -1478,7 +1478,8 @@ def main() -> int:
     run(["git", "apply", "--directory=src", str(ROOT / "patches/sixel-batched-pixels.patch"),
          str(ROOT / "patches/graphics-overhead.patch"),
          str(ROOT / "patches/kitty-transport-optimizations.patch"),
-         str(ROOT / "patches/ts-file-secure.patch")], cwd=ROOT)
+         str(ROOT / "patches/ts-file-secure.patch"),
+         str(ROOT / "patches/rgba-direct.patch")], cwd=ROOT)
     # Secure t=s helper: android.system.Os exposes O_NOFOLLOW on every supported API, so the
     # open/fstat/pread validation lives in Java (no extra native library or NDK module).
     shutil.copy2(ROOT / "patches/java/TsSecureFile.java",
