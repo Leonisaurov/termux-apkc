@@ -54,7 +54,17 @@ jobs:
         run: |
           set -euxo pipefail
           cd "$GITHUB_WORKSPACE/termux-packages"
-          ./scripts/run-docker.sh ./build-package.sh --format pacman -I -a aarch64 mpv-kitty
+          attempt=1
+          while [ "$attempt" -le 3 ]; do
+            if ./scripts/run-docker.sh ./build-package.sh --format pacman -I -a aarch64 mpv-kitty; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            # service.termux-pacman.dev metadata occasionally times out; retry the same build.
+            echo "builder attempt $attempt/3 failed; retrying in 20s" >&2
+            attempt=$((attempt + 1))
+            sleep 20
+          done
 
       - name: Upload package artifact
         uses: actions/upload-artifact@v4
