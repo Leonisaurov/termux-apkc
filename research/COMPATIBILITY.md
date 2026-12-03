@@ -9,7 +9,8 @@
 | MPV `vo=sixel` | ❌ aborta | SIGABRT en `vo_sixel.c:464` (libsixel), terminal intacto |
 | `timg` | ⏳ pendiente | instalar por pacman |
 | `chafa` Sixel | ✅ | imagen correcta, prompt restaurado |
-| `chafa` iTerm2 | ❌ | rc=0 sin imagen visible |
+| `chafa` iTerm2 | ❌ | envía TIFF; Android no lo decodifica |
+| iTerm2 con PNG manual | ✅ | `OSC 1337;File=inline=1` renderiza |
 | `notcurses` | ⏳ pendiente | requiere compilación/paquete |
 | `yazi` | ⏳ pendiente | preview de imágenes |
 | `kitten icat` | ⏳ | no instalado; `t=f` soportado |

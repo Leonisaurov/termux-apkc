@@ -17,6 +17,18 @@ muchas colocaciones acumuladas. Con el reemplazo anónimo sólo queda una
 colocación por ancla, por lo que el pico debería desaparecer (pendiente de
 repetir la traza con la build final).
 
+## Medido con `t=s` (prototipo asíncrono)
+
+- 720p: ~15 fps efectivos (120 frames enviados a 30 fps; 59 `Kitty.produce` en
+  8 s). `traversal` total 0,617 s / 8 s; `Kitty.produce` 0,043 s.
+- 1080p: renderiza a 5 fps de prueba; no se validó 30.
+- El cuello ya no es el transporte ni la lectura: es el pipeline
+  decode/colocación (un decoder, Bitmap.createBitmap + Canvas) y la admisión.
+
+Conclusión provisional: **Canvas no sostiene 720p30/1080p30** con este diseño;
+la siguiente ruta es pool de bitmaps + GLES (textura reutilizable, RGB24) o
+AHB. Confirmar con una traza de la build final antes de elegir.
+
 ## Rutas a comparar (prototipos pendientes)
 
 | Ruta | Qué mide | Riesgo |

@@ -40,16 +40,15 @@
 - Limitación: `ashmemring` no probado aún (ASharedMemory existe; falta
   ejecutar el modo).
 
-## 3b. t=s archivo (prototipo)
+## 3b. t=s archivo asíncrono + ring (prototipo)
 
-- Parche: `patches/ts-file-prototype.patch`
-- Receptor: `KittyGraphicsProtocol` acepta `t=s` como ruta bajo `$TMPDIR`.
-- Productor: `kitty_pump` con `KITTY_SHM_PATH` (archivo RGB + APC `t=s`).
-- Scripts: `scripts/device-ts-test.sh`, `device-ts-bench.sh`,
-  `device-ts-paced.sh`.
-- Resultado: 720p renderiza; 720p10 procesa ~20/30 frames en 6 s; no sostiene
-  30 fps por lectura síncrona en el hilo principal.
-- Estado: ⚠️ prototipo funcional, rendimiento no validado.
+- Parche: `patches/ts-file-async-prototype.patch`
+- Receptor: `t=s` como ruta bajo `$TMPDIR`; validación en el hilo de terminal,
+  lectura+conversión en el hilo decodificador; admisión `expected/8`.
+- Productor: `kitty_pump` con `KITTY_SHM_PATH` y `KITTY_SHM_RING=8`.
+- Scripts: `scripts/device-ts-ring.sh`, `device-ts-paced.sh`.
+- Resultado: 720p y 1080p renderizan; 720p ~15 fps efectivos; no 30.
+- Estado: ⚠️ prototipo funcional, rendimiento no validado para 30 fps.
 
 ## 4. APK de investigación
 

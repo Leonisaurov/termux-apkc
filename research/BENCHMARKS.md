@@ -78,6 +78,21 @@ El parseo dejó de ser el cuello; el renderizado de colocaciones y la espera de
 fotograma dominan los picos. Con reemplazo anónimo sólo hay una colocación por
 ancla, por lo que el coste de `traversal` se mantiene plano.
 
+## `t=s` archivo (prototipo asíncrono)
+
+Productor `kitty_pump` con `KITTY_SHM_PATH` + `KITTY_SHM_RING=8`; receptor que
+lee y convierte en el hilo decodificador.
+
+| Prueba | Productor | Terminal (atrace) | Veredicto |
+|---|---|---|---|
+| 720p, 120 frames a 30 fps | 4,000 s | `Kitty.produce`=59 en 8 s | ~15 fps; no 30 |
+| 720p, 90 frames a 15 fps | 6,000 s | `Kitty.produce`=71 en 8 s | inestable |
+| 1080p, 30 frames a 5 fps | 6,001 s | renderiza | no validado a 30 |
+
+`Kitty.produce` total 0,043 s y `Terminal.append` 0,058 s en la traza de 8 s:
+la lectura ya no es el cuello; lo son el decode/colocación (un decoder,
+Bitmap/Canvas) y la admisión.
+
 ## Memoria compartida
 
 `prototypes/shm-bench/shm_bench.c`, productor y consumidor en procesos

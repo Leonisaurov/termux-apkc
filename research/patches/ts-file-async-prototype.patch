@@ -1,0 +1,106 @@
+--- a/com/termux/terminal/KittyGraphicsProtocol.java
++++ b/com/termux/terminal/KittyGraphicsProtocol.java
+@@ -430,6 +430,10 @@
+      */
+     private void dispatchCompleted(Upload target) {
+         byte[] transmitted = target.data.toByteArray();
++        if (target.command.medium == 's') {
++            submitSharedFile(target.command, transmitted);
++            return;
++        }
+         if (target.command.medium != 'd') {
+             transmitted = readTransmissionFile(target.command, transmitted, false);
+             if (transmitted == null) return; // readTransmissionFile already answered.
+@@ -443,8 +447,60 @@
+         }
+     }
+ 
++    /**
++     * Prototype t=s: the payload is a path under TMPDIR. Only the cheap path and
++     * length checks run on the terminal thread; the file read and pixel
++     * conversion run on the decoder worker, which is the whole point of moving
++     * pixels out of the pty.
++     */
++    private void submitSharedFile(Command command, byte[] pathBytes) {
++        if (command.format != 24 && command.format != 32) {
++            reply(command, "ENOSYS:shared file needs f=24 or f=32", true, false);
++            return;
++        }
++        if (command.width <= 0 || command.height <= 0) {
++            reply(command, "EINVAL:shared file needs s and v", true, false);
++            return;
++        }
++        final long expected = (long) command.width * command.height * (command.format / 8);
++        if (expected <= 0 || expected > MAX_TRANSMITTED_BYTES) {
++            reply(command, "ENOSPC:shared file exceeds limit", true, false);
++            return;
++        }
++        String path = new String(pathBytes, StandardCharsets.UTF_8);
++        final File file;
++        try {
++            file = new File(path).getCanonicalFile();
++        } catch (IOException | SecurityException e) {
++            reply(command, "EBADF:cannot read shared file", true, false);
++            return;
++        }
++        if (!isUnderTermuxTmp(file) || !file.isFile() || file.length() < expected) {
++            reply(command, "EACCES:shared file outside tmp or too small", true, false);
++            return;
++        }
++        final int format = command.format;
++        final int width = command.width;
++        final int height = command.height;
++        // Admission counts a fraction of the file: the payload over the pty is only the
++        // path, so charging the whole pixel size serializes the four-or-five slot queue.
++        submitDecode(command, (int) Math.max(1, expected / 8), 0, false, width, height, () -> {
++            byte[] data = new byte[(int) expected];
++            try (RandomAccessFile in = new RandomAccessFile(file, "r")) {
++                in.readFully(data);
++            } catch (IOException e) {
++                throw new IllegalArgumentException("shared file read failed");
++            }
++            return Bitmap.createBitmap(
++                rawPixelsToArgb(data, width, height, format),
++                width, height, Bitmap.Config.ARGB_8888);
++        });
++    }
++
+     private static boolean isSupportedMedium(char medium) {
+-        return medium == 'd' || medium == 'f' || medium == 't';
++        // 's' is accepted as a private, path-backed shared frame: the payload is the
++        // Base64 of a file under the app's TMPDIR, not a POSIX shm name.
++        return medium == 'd' || medium == 'f' || medium == 't' || medium == 's';
+     }
+ 
+     /**
+@@ -519,6 +575,30 @@
+      * directory is the package's own {@code files/usr/tmp} — what {@code $TMPDIR} points at inside
+      * the app's shell — so it counts alongside the desktop's {@code /tmp} and {@code /dev/shm}.
+      */
++    /** Prototype guard for t=s: the canonical path must live under Termux's tmp. */
++    private static boolean isUnderTermuxTmp(File file) {
++        String path;
++        try {
++            path = file.getCanonicalPath();
++        } catch (IOException e) {
++            return false;
++        }
++        String[] roots = {
++            System.getenv("TMPDIR"),
++            "/data/data/com.termux/files/usr/tmp",
++            "/data/user/0/com.termux/files/usr/tmp"
++        };
++        for (String root : roots) {
++            if (root == null || root.isEmpty()) continue;
++            try {
++                String canonicalRoot = new File(root).getCanonicalPath();
++                if (path.equals(canonicalRoot) || path.startsWith(canonicalRoot + "/")) return true;
++            } catch (IOException ignored) {
++            }
++        }
++        return false;
++    }
++
+     private static boolean isProtocolTempFile(File file) {
+         String path = file.getPath();
+         if (!path.contains("tty-graphics-protocol")) return false;

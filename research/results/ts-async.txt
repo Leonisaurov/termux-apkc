@@ -1,0 +1,20 @@
+2026-12-02/03 t=s asincrono + ring de 8 archivos, SM-G781U
+Receptor: submitSharedFile valida ruta/tamano en el hilo de terminal y
+lee+convierte en el hilo decodificador; admission = expected/8.
+
+720p (1280x720), 120 frames a 30 fps:
+  atrace 8 s: Kitty.produce n=59, Terminal.append n=60,
+  Terminal.render n=116, traversal n=144 (0.617 s)
+  Productor: 120 frames en 4.000 s.
+  => ~15 fps efectivos; no sostiene 30.
+
+720p, 90 frames a 15 fps:
+  Kitty.produce n=71 en 8 s; tampoco sostiene 15 de forma estable.
+
+1080p (1920x1080), 30 frames a 5 fps:
+  productor 6.001 s; la imagen se renderiza (captura 2026-12-02-ts-1080p.png).
+  No se valido 30 fps.
+
+Conclusion: el transporte y el render funcionan; el cuello es el pipeline
+decode/colocacion (un solo decoder, Bitmap/Canvas) y la admision, no la
+lectura del archivo.

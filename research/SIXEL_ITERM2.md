@@ -101,10 +101,13 @@ chafa --format iterm  --size 40x20 /sdcard/Download/test.png
 - **Sixel:** `rc=0`; la imagen se renderiza con colores correctos y el terminal
   restaura el prompt (captura `2026-12-02-chafa-sixel.png`). El parser Sixel y
   el parche por bandas funcionan para este caso.
-- **iTerm2:** `rc=0` pero **no se ve imagen** (captura
-  `2026-12-02-chafa-iterm.png`). El prompt queda intacto. Es un fallo o una
-  limitación del receptor OSC 1337; hay que capturar el payload de chafa y
-  compararlo con `ITermImage`.
+- **iTerm2 con chafa:** `rc=0` pero **no se ve imagen**. El payload capturado
+  (`results/device/iterm.bin`) es **TIFF** (`SUkq...`), y Android
+  `BitmapFactory` no decodifica TIFF. No es un fallo del parser.
+- **iTerm2 con PNG:** un `OSC 1337;File=inline=1:...` con Base64 de un PNG
+  **sí se renderiza** (captura `2026-12-02-iterm-png-clean.png`). El receptor
+  funciona para PNG/JPEG/GIF; falta degradar o rechazar TIFF con un mensaje
+  claro.
 
 ## Estado
 

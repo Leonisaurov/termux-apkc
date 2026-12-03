@@ -37,8 +37,9 @@ Punto de partida: commit `1e7a3dbdae1da14b2351ffcc73cdab78f5945419`
 ## Estado
 
 360×640@24 verificado en SM-G781U: 24,45 fps de throughput, 15,225 s para
-15 s, frame 177 a los 7,4 s. 720p/1080p requieren memoria compartida; el
-transporte está medido pero el receptor `t=s` aún no está implementado.
+15 s, frame 177 a los 7,4 s. `t=s` con archivo asíncrono renderiza 720p y
+1080p; a 720p rinde ~15 fps, así que 30 fps sigue pendiente (cuello:
+decode/colocación, no transporte).
 
 ## Reglas
 

@@ -106,14 +106,16 @@ Sondas del dispositivo: `shm_open` **no existe** en Bionic (API 24–35);
 - `~/Develop/Android/termux-apkc/research/` — proyecto preparado y prompt del
   segundo agente.
 
-## Prototipo `t=s` archivo (medido)
+## Prototipo `t=s` archivo asíncrono + ring (medido)
 
-- Receptor de prototipo que acepta una **ruta** bajo `$TMPDIR`; productor que
-  escribe RGB en un archivo y envía `t=s` con la ruta Base64.
-- **720p renderiza correctamente** (captura `2026-12-02-ts-720p.png`).
-- A 10 fps, ~20 de 30 frames procesados en 6 s: la lectura síncrona de 2,76 MB
-  en el hilo principal es el nuevo cuello. No sostiene 30 fps todavía.
-- Parche: `patches/ts-file-prototype.patch` (prototipo, no release).
+- Receptor que acepta una **ruta** bajo `$TMPDIR`; lectura y conversión en el
+  hilo decodificador; productor con ring de 8 archivos.
+- **720p renderiza** (captura `2026-12-02-ts-720p.png`).
+- **1080p renderiza** (captura `2026-12-02-ts-1080p.png`), probado a 5 fps.
+- 720p 120 frames a 30 fps: productor 4,000 s; `Kitty.produce`=59 en 8 s →
+  **~15 fps efectivos**. El cuello es el pipeline decode/colocación, no la
+  lectura ni el transporte.
+- Parche: `patches/ts-file-async-prototype.patch` (prototipo, no release).
 
 ## Sixel e iTerm2 (medido)
 

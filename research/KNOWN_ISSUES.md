@@ -10,8 +10,9 @@
    720p30 (83 MB/s) y 1080p30 (186 MB/s).
 4. **Deadlock por PTY** — cliente que no lee stdin + terminal que escribe
    respuestas → ambos a 0 % CPU. Mitigación pendiente en `TerminalSession.write`.
-5. **`t=s` archivo es sólo prototipo** — renderiza 720p10, pero lee el archivo
-   de forma síncrona en el hilo principal y no sostiene 30 fps; no tiene
+5. **`t=s` archivo es sólo prototipo** — asíncrono + ring de 8 archivos
+   renderiza 720p/1080p, pero sólo ~15 fps a 720p; el cuello es el pipeline
+   decode/colocación (un decoder, Bitmap/Canvas) y la admisión. No tiene
    `O_NOFOLLOW` nativo ni ack de consumo.
 6. **Presupuesto de 32 MiB de colocaciones** — antes congelaba el vídeo en el
    frame ~36. Corregido con reemplazo anónimo, pero falta test JVM.

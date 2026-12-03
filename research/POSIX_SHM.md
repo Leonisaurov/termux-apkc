@@ -117,30 +117,36 @@ Semántica:
 - `ftruncate` en caliente está prohibido; tamaño fijo por sesión.
 - Reutilización: un archivo por producto/vo, no por frame.
 
-## Prototipo validado (2026-12-02)
+## Prototipo validado: `t=s` archivo, asíncrono y con ring (2026-12-02/03)
 
-Se implementó un receptor **de prototipo** que acepta `t=s` con una **ruta**
-bajo `$TMPDIR` (no un nombre POSIX) y un productor que escribe RGB en
-`$TMPDIR/kitty-frame.bin` y envía `t=s` con la ruta en Base64.
+Receptor de prototipo:
 
-Comando:
+- Acepta `t=s` con una **ruta** bajo `$TMPDIR` (no un nombre POSIX).
+- `submitSharedFile` valida ruta/tamaño en el hilo de terminal y ejecuta la
+  **lectura + conversión en el hilo decodificador**.
+- La admisión cuenta `expected/8`, no el tamaño completo, para no serializar la
+  cola de 4–5 slots.
 
-```sh
-export KITTY_SHM_PATH="$TMPDIR/kitty-frame.bin"
-kitty_pump 1280 720 30 0 10 4096
-```
+Productor: `kitty_pump` con `KITTY_SHM_PATH` y `KITTY_SHM_RING=8`; escribe RGB
+en 8 archivos y envía `t=s` con la ruta Base64.
 
-Resultado: la imagen 720p se muestra correctamente (captura
-`2026-12-02-ts-720p.png`). **No** se validó 30 fps: a 10 fps, de 30 comandos
-enviados en 3 s, el terminal decodificó ~19–21 en 6 s. El cuello es la lectura
-síncrona de 2,76 MB en el hilo principal dentro de `readTransmissionFile`.
+Resultados:
 
-Conclusión: el contrato archivo+`t=s` es viable y renderiza, pero para 720p30
-hay que mover la lectura/decodificación fuera del hilo principal y añadir
-ownership/ack (doble o triple buffer). No promover este prototipo a producción
-sin `O_NOFOLLOW` nativo (Java no lo expone), pruebas de symlink y límites.
+- **720p renderiza** (captura `2026-12-02-ts-720p.png`).
+- **1080p renderiza** (captura `2026-12-02-ts-1080p.png`), a 5 fps de prueba.
+- 720p 120 frames a 30 fps: el productor termina en 4,000 s; en 8 s de traza
+  `Kitty.produce`=59. **~15 fps efectivos**, no 30.
+- 720p 90 frames a 15 fps: `Kitty.produce`=71 en 8 s; tampoco estable.
+- El siguiente cuello no es la lectura: `Kitty.produce` total 0,043 s y
+  `Terminal.append` 0,058 s; es el pipeline decode/colocación (un decoder,
+  Bitmap/Canvas) y la admisión.
 
-Parche de prototipo: `patches/ts-file-prototype.patch` (no incluir en release).
+Conclusión: el contrato archivo+`t=s` es viable y renderiza a 720p/1080p. Para
+30 fps hace falta pool de bitmaps, más paralelismo de decode o subida GLES, y
+un ack de consumo con doble/triple buffer. No promover a producción sin
+`O_NOFOLLOW` nativo (Java no lo expone), pruebas de symlink y límites.
+
+Parche: `patches/ts-file-async-prototype.patch` (prototipo, no release).
 
 ## Pruebas pendientes
 
