@@ -1,0 +1,64 @@
+name: mpv-kitty t=s package
+
+on:
+  push:
+    branches:
+      - feat/mpv-kitty-ci
+    paths:
+      - 'mpv-kitty/**'
+      - '.github/workflows/mpv-kitty.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout CI sources
+        uses: actions/checkout@v4
+        with:
+          path: ci-src
+
+      - name: Checkout termux-packages recipes
+        uses: actions/checkout@v4
+        with:
+          repository: termux-pacman/termux-packages
+          ref: ca52db5ef0c04c4c3045a707f2511d7ec399092a
+          path: termux-packages
+          fetch-depth: 1
+
+      - name: Prepare patched MPV source and package recipe
+        run: |
+          set -euxo pipefail
+          BASE="$GITHUB_WORKSPACE"
+          curl -fsSL --retry 3 -o "$BASE/mpv-v0.42.0.tar.gz" \
+            https://github.com/mpv-player/mpv/archive/refs/tags/v0.42.0.tar.gz
+          echo 'bcfebbfa2b65a6d88dc97ea18117831072373e38b5785a2afb874ed4df5070dd  mpv-v0.42.0.tar.gz' \
+            | (cd "$BASE" && sha256sum -c -)
+          mkdir -p "$BASE/termux-packages/local-src"
+          tar -xzf "$BASE/mpv-v0.42.0.tar.gz" -C "$BASE/termux-packages/local-src"
+          mv "$BASE/termux-packages/local-src/mpv-0.42.0" \
+             "$BASE/termux-packages/local-src/mpv"
+          patch -p1 -d "$BASE/termux-packages/local-src/mpv" \
+            < "$BASE/ci-src/mpv-kitty/patches/vo_kitty.c.patch"
+          grep -n 'KITTY_ESC_IMG_TS\|ts_wait_ack' \
+            "$BASE/termux-packages/local-src/mpv/video/out/vo_kitty.c"
+          mkdir -p "$BASE/termux-packages/packages/mpv-kitty"
+          cp "$BASE/ci-src/mpv-kitty/build.sh" \
+             "$BASE/termux-packages/packages/mpv-kitty/build.sh"
+
+      - name: Build aarch64 pacman package in termux builder container
+        run: |
+          set -euxo pipefail
+          cd "$GITHUB_WORKSPACE/termux-packages"
+          ./scripts/run-docker.sh ./build-package.sh --format pacman -I -a aarch64 mpv-kitty
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mpv-kitty-aarch64
+          path: termux-packages/output/*.pkg.tar.*
+          if-no-files-found: error
