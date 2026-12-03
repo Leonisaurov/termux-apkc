@@ -37,10 +37,12 @@ Rutas absolutas:
   `sixel-batched-pixels.patch`.
 - `research/patches/ts-file-async-prototype.patch` implementa `t=s` con ruta
   bajo `$TMPDIR`, lectura en el hilo decodificador y ring de 8 archivos.
-- Medido: 720p30 y 1080p30 procesan 120/120 frames; Canvas presenta ~34 fps.
-  1080p60 procesa 240/240; Canvas se queda en ~36 fps.
-- GLES nativo medido en Adreno 650: 720p RGB 529 fps, 1080p 267, 4K 71.
-  Canvas es el único cuello a 60 fps; no el transporte ni el decode.
+- Medido: 720p30/1080p30 procesan 120/120; **720p60 con Canvas+vsync alcanza
+  58,8–60,3 fps reales**. 1080p60 presenta 56–60 pero deja 47–54 frames nuevos
+  por el decodificador único (16,3 ms/frame: read 4,2 + ARGB 7,2 + Bitmap 4,4).
+- GLES nativo medido: 720p RGB 529 fps, 1080p 267, 4K 71. **No se integra GLES
+  para composición**: Canvas+vsync cumple 720p60 y la presentación de 1080p60.
+  GLES sólo si se exige ≥55 frames únicos a 1080p60 o 4K.
 - Ese parche ya produce 360p24 en tiempo real (24,45 fps; 15,225 s para 15 s;
   frame 177 a los 7,4 s).
 - 720p30/1080p30 **no** se alcanzan por Base64/PTY: el techo medido es
@@ -104,13 +106,12 @@ deliberado; capturas con frame correcto; CPU del terminal < 40 % de un core a
 La medición está hecha: Canvas ~34 fps a 720p/1080p; GLES RGB24 529 fps a
 720p, 267 a 1080p, 71 a 4K. **No introduzcas GLES para 30 fps.**
 
-- 360p24 / 720p30 / 1080p30: Canvas + parche Base64 o `t=s`.
-- 720p60 / 1080p60 / 4K: integra `SurfaceView`/`GLSurfaceView` con textura
-  persistente y `glTexSubImage2D` (`GL_RGB`, `GL_UNPACK_ALIGNMENT=1`).
-- Compón texto Canvas + imagen GL respetando `z` y clip.
-- Añade fence/doble buffer y fallback a Canvas.
-- AHB/EGLImage sólo si buscas zero-copy o 4K60 sostenido; no es necesario para
-  1080p60 con RGB24.
+- 360p24 / 720p30 / 1080p30 / 720p60: Canvas + bucle vsync; no GLES.
+- 1080p60: presentación Canvas+vsync 56–60, frames únicos 47–54. Si se exige
+  ≥55 únicos, integra GLES RGB24 directo alimentado por el bucle vsync
+  (`TextureView`, clip de celdas, teclado/paneles, ack tras presentar) o una
+  conversión NEON/paralela; mide antes.
+- AHB/EGLImage sólo para zero-copy o 4K60 sostenido.
 - No declares zero-copy sin demostrar qué copias desaparecen.
 
 ## 6. Quinta tarea: Sixel/iTerm2 y compatibilidad
@@ -129,7 +130,9 @@ La medición está hecha: Canvas ~34 fps a 720p/1080p; GLES RGB24 529 fps a
 | Pump 360p 120 frames | ≥ 24 fps |
 | Pump 720p30 con `t=s` | 120/120 frames; Canvas ≥ 30 fps |
 | Pump 1080p30 con `t=s` | 120/120; Canvas ≥ 30 fps |
-| Pump 720p60/1080p60 | 240/240 decode; GLES ≥ 55 fps |
+| 720p60 Canvas+vsync | ≥55 fps de acks y traversal |
+| 1080p60 Canvas+vsync | presentación ≥55; únicos 47–54 (documentar) |
+| 1080p60 GLES RGB (si se elige) | ≥55 únicos |
 | GLES 1080p RGB | ≤ 4 ms upload+draw (267 fps) |
 | GLES 4K RGB | ≤ 15 ms upload+draw (71 fps) |
 | Ring memfd 1080p | ≥ 500 MB/s (kernel) |
