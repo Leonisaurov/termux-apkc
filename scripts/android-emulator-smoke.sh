@@ -14,6 +14,28 @@ capture_window() {
     adb shell cat /sdcard/termux-window.xml > "$window_file"
 }
 
+toggle_sessions_drawer() {
+    capture_window || true
+    local point
+    point=$(python3 - "$window_file" <<'PY'
+import sys
+import xml.etree.ElementTree as ET
+import re
+
+root = ET.parse(sys.argv[1]).getroot()
+for node in root.iter("node"):
+    if node.attrib.get("text") == "☰":
+        left, top, right, bottom = map(int, re.findall(r"\d+", node.attrib["bounds"]))
+        print((left + right) // 2, (top + bottom) // 2)
+        break
+PY
+) || true
+    [ -n "$point" ] || fail_with_diagnostics
+    local x y
+    read -r x y <<< "$point"
+    adb shell input tap "$x" "$y"
+}
+
 dump_screenshot() {
     adb exec-out screencap -p > "$screenshot_file" || true
 }
@@ -66,8 +88,8 @@ for _ in $(seq 1 20); do
 done
 [ "$first_ready" = true ] || fail_with_diagnostics
 
-# Open the sessions drawer, then click its real New session button by its resource ID.
-adb shell input swipe 1 600 600 600 300
+# Open the sessions drawer with its accessible DRAWER extra key, then click New session by ID.
+toggle_sessions_drawer
 new_session_point=""
 for _ in $(seq 1 10); do
     sleep 1
@@ -92,7 +114,7 @@ read -r button_x button_y <<< "$new_session_point"
 adb shell input tap "$button_x" "$button_y"
 
 # Confirm that the drawer actually contains a second top-level session before checking its screen.
-adb shell input swipe 1 600 600 600 300
+toggle_sessions_drawer
 second_session_row_point=""
 for _ in $(seq 1 10); do
     sleep 1
