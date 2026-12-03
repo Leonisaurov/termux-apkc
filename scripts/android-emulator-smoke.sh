@@ -41,7 +41,7 @@ import re
 
 root = ET.parse(sys.argv[1]).getroot()
 for node in root.iter("node"):
-    if node.attrib.get("class", "").endswith("TerminalView") and node.attrib.get("text", "").strip():
+    if node.attrib.get("resource-id", "").endswith(":id/terminal_view") and node.attrib.get("text", "").strip():
         left, top, right, bottom = map(int, re.findall(r"\d+", node.attrib["bounds"]))
         print((left + right) // 2, (top + bottom) // 2)
         break
@@ -128,7 +128,7 @@ import re
 
 root = ET.parse(sys.argv[1]).getroot()
 for node in root.iter("node"):
-    if node.attrib.get("class", "").endswith("TerminalView"):
+    if node.attrib.get("resource-id", "").endswith(":id/terminal_view"):
         left, top, right, bottom = map(int, re.findall(r"\d+", node.attrib.get("bounds", "")))
         print((left + right) // 2, (top + bottom) // 2)
         break
