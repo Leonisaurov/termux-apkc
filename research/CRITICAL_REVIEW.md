@@ -61,6 +61,13 @@ C2 exige captura con `z<0`, `z>=0` y placeholder, no sólo fps.
 | M1 | ✅ confirmado | Teclado/selección/paneles/rotación con vídeo; sin FATAL/SIGBUS |
 | M2 | ✅ cerrado | QA `BUILD SUCCESSFUL`; `streamBatch[4096]`→4095 en tests **y** producción (`a7c9e69`), re-verificado sin AIOOBE |
 
+## Modo B — veredicto final
+
+**APROBAR** el cierre (2026-12-03): M2 cerrado, A1/32 MiB confirmado, ack de
+presentación cableado, SHA instalado coincide, fix 4095 en producción y
+capturas/interacción sin regresión visible. Única deuda declarada: 1080p60
+únicos 40,8–46,8 por el decodificador (presentación 54–60), no bloqueante.
+
 ## Modo B — veredicto inicial y cierre
 
 El `critico` rechazó el cierre por **evidencia faltante**, no por un defecto de

@@ -28,8 +28,8 @@ BUILD SUCCESSFUL in 22s
    decodificador por tabla escribe 3 bytes por grupo de 4 chars y puede
    escribir `batch[4096]` → `ArrayIndexOutOfBoundsException`.
    - Reproducido por `testUnchunkedTransmissionFarBeyondTheOldApcCeilingIsAcceptedWhole`.
-   - Arreglo: `new byte[4095]` (múltiplo de 3). Aplicado **sólo en el árbol de
-     tests** por QA; el árbol final debe corregirlo antes de release.
+   - Arreglo: `new byte[4095]` (múltiplo de 3). Aplicado en el árbol de tests
+     **y** en producción (`a7c9e69`); re-verificado en dispositivo.
 2. **Suposiciones de `SessionOutputDrainTest`**: las líneas `L%05d` medían 8 B;
    con la cola de 1 MiB y el slice de 256 KiB cambiaron. Ajustadas a `%06d` y
    helper de cola; añadido `aFullMebibyteSurvivesConsecutiveSlicesWithoutLosingBytes`.
@@ -51,8 +51,9 @@ BUILD SUCCESSFUL in 22s
 
 ## Estado
 
-- Tests JVM: ✅ `BUILD SUCCESSFUL` con el fix 4095 en la copia.
-- **Producción:** el fix 4095 aún debe aplicarse en
-  `~/Develop/Android/termux-apkc-integration` y re-verificarse en dispositivo.
-- El bug es del parche, no preexistente. No aprobar release sin el fix.
-- No se commiteó la copia `termux-tests` (no es el árbol de producto).
+- Tests JVM: ✅ `BUILD SUCCESSFUL` con el fix 4095.
+- Producción: ✅ `a7c9e69` aplica 4095 en `graphics-overhead.patch` y `src`;
+  re-verificado en dispositivo (360p24 15,2–16,0 s, `AIOOBE/FATAL=0`,
+  720p30 120/120, 720p60 58,2 fps).
+- El bug era del parche, no preexistente; queda cerrado.
+- La copia `termux-tests` no se commiteó (no es el árbol de producto).

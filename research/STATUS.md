@@ -23,7 +23,7 @@ Actualizado: 2026-12-02 (fase 3: objetivo 360p24 cumplido).
 | Sixel en dispositivo | ✅ | chafa OK; MPV aborta en libsixel |
 | GPU/AHB | ✅/⚠️ | benchmark 720p 529, 1080p 267, 4K 71; GLES no integrado |
 | Handoff | ✅ | 23 documentos |
-| Proyecto definitivo | ✅ | `feat/graphics-final` + APK final; pendiente critico B |
+| Proyecto definitivo | ✅ | `feat/graphics-final` mergeado a `main` (`c77e78b`); APK final |
 | Prompt segundo agente | ⏳ | en preparación |
 
 ## Hechos clave

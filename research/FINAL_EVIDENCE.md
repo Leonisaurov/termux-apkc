@@ -1,6 +1,6 @@
 # FINAL_EVIDENCE — cierre de huecos del `critico`
 
-Fecha: 2026-12-03. Artefacto: `feat/graphics-final` @ `a7c9e69`, APK
+Fecha: 2026-12-03. Artefacto: `feat/graphics-final` @ `4b04a85`, APK
 `32c3b80f672af53b9db2e9b07a791a3f20c4b5a36409a94f6694a73cb4237714`.
 El APK anterior `8a21016d...` tenía el bug `streamBatch[4096]`; no usar.
 
@@ -8,7 +8,7 @@ El APK anterior `8a21016d...` tenía el bug `streamBatch[4096]`; no usar.
 
 | Punto | Evidencia | Resultado |
 |---|---|---|
-| SHA instalado | `adb shell pm path com.termux` + `sha256sum /data/app/.../base.apk` | `8a21016d...c77` = APK construido |
+| SHA instalado | `adb shell pm path com.termux` + `sha256sum /data/app/.../base.apk` | `32c3b80f...7714` = APK construido |
 | Ack tras presentación | `KittyLayerPainter.java:142-143` | `TsSecureFile.onFramePresented(bitmap)` dentro del draw de Canvas |
 | Presupuesto de frames | `KittyGraphicsProtocol.java:516` pasa `MAX_DECODED_BYTES` a `submitDecode`; `:30` = 32 MiB | 1080p30 120/120; presupuesto separado del PTY |
 | Límite por lectura | `TsSecureFile.java:131` | `expected` entre 8 B y 16 MiB por frame |
@@ -32,7 +32,7 @@ el frame nuevo ya está en cola; el contrato debe documentarlo.
 ## 1080p60: varianza vs regresión
 
 - A4: 47,5–54,2 frames únicos.
-- Final: 44,6–46,8 en 2 corridas; presentación 55–60.
+- Final: 40,8–46,8 en 3 corridas; presentación 54–60.
 - No hay A/B con/sin `superseded ack` que atribuya la diferencia; se documenta
   como **incierto** (posible varianza térmica/IO o coste del ack síncrono).
 - No se integra GLES: la presentación cumple; los únicos están limitados por el
@@ -50,7 +50,7 @@ dispositivo: 360p24 15,2–16,0 s, `AIOOBE/FATAL=0`, 720p30 120/120, 720p60
 
 ## Pendiente real
 
-- Resultado de M2.
-- Contrato de ack de flujo vs presentación (documentar en `KITTY_PROTOCOL.md`).
-- A/B de 1080p60 si se quiere atribuir la caída.
-- Merge de `feat/graphics-final` a `main` y actualización del checkout final.
+- M2: ✅ cerrado.
+- Contrato de ack de flujo vs presentación: documentar en `KITTY_PROTOCOL.md` (deuda doc).
+- A/B de 1080p60 si se quiere atribuir la caída 40,8–46,8 vs 47,5–54,2 (no es gate).
+- Merge de `feat/graphics-final` a `main`: ✅ `c77e78b`.
