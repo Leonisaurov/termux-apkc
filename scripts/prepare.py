@@ -631,24 +631,41 @@ def patch_frame_pacing(root: Path) -> None:
     private boolean mFrameRatePinned;
     private boolean mDisplayModePinned;
     private int mPreviousDisplayModeId = -1;
+    /** Window.FRAME_RATE_COMPATIBILITY_DEFAULT; reflection keeps the pinned SDK stub happy. */
+    private static final int FRAME_RATE_DEFAULT_VALUE = 0;
     private final com.termux.view.TerminalView.FramePacingListener mFramePacingListener =
         active -> {
             if (active) acquireFramePacing();
             else releaseFramePacing();
         };
 
+    private boolean setWindowFrameRate(float fps) {
+        try {
+            java.lang.reflect.Method method = android.view.Window.class.getMethod(
+                "setFrameRate", float.class, int.class);
+            method.invoke(getWindow(), fps, FRAME_RATE_DEFAULT_VALUE);
+            return true;
+        } catch (Throwable ignored) {
+            // Platform without the API 30 hint, or the stub SDK does not expose it.
+            return false;
+        }
+    }
+
+    private int displayModeId(android.view.Display.Mode mode) {
+        try {
+            return (Integer) android.view.Display.Mode.class.getMethod("getId").invoke(mode);
+        } catch (Throwable ignored) {
+            return -1;
+        }
+    }
+
     private synchronized void acquireFramePacing() {
         if (mFrameRatePinned || mDisplayModePinned) return;
         android.view.Window window = getWindow();
         if (window == null) return;
-        if (android.os.Build.VERSION.SDK_INT >= 30) {
-            try {
-                window.setFrameRate(120f, android.view.Window.FRAME_RATE_COMPATIBILITY_DEFAULT);
-                mFrameRatePinned = true;
-                return;
-            } catch (Throwable ignored) {
-                // Fall through to the display-mode hint on devices that reject the rate hint.
-            }
+        if (android.os.Build.VERSION.SDK_INT >= 30 && setWindowFrameRate(120f)) {
+            mFrameRatePinned = true;
+            return;
         }
         if (android.os.Build.VERSION.SDK_INT >= 23) {
             try {
@@ -660,11 +677,14 @@ def patch_frame_pacing(root: Path) -> None:
                         best = mode;
                 }
                 if (best != null) {
-                    android.view.WindowManager.LayoutParams attrs = window.getAttributes();
-                    mPreviousDisplayModeId = attrs.preferredDisplayModeId;
-                    attrs.preferredDisplayModeId = best.getId();
-                    window.setAttributes(attrs);
-                    mDisplayModePinned = true;
+                    int id = displayModeId(best);
+                    if (id >= 0) {
+                        android.view.WindowManager.LayoutParams attrs = window.getAttributes();
+                        mPreviousDisplayModeId = attrs.preferredDisplayModeId;
+                        attrs.preferredDisplayModeId = id;
+                        window.setAttributes(attrs);
+                        mDisplayModePinned = true;
+                    }
                 }
             } catch (Throwable ignored) {
                 // No 120 Hz mode, or the platform refused it: leave the user's display alone.
@@ -676,12 +696,7 @@ def patch_frame_pacing(root: Path) -> None:
         android.view.Window window = getWindow();
         if (window == null) return;
         if (mFrameRatePinned) {
-            try {
-                if (android.os.Build.VERSION.SDK_INT >= 30)
-                    window.setFrameRate(0f, android.view.Window.FRAME_RATE_COMPATIBILITY_DEFAULT);
-            } catch (Throwable ignored) {
-                // The window is going away anyway.
-            }
+            setWindowFrameRate(0f);
             mFrameRatePinned = false;
         }
         if (mDisplayModePinned) {
