@@ -13,7 +13,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
@@ -67,12 +66,6 @@ public final class TsSecureFile {
     }
 
     private static final Map<Bitmap, Pending> PENDING = new ConcurrentHashMap<>();
-    /** Pool members only: keeps the draw bookkeeping bounded for non-pooled images. */
-    private static final Set<Bitmap> POOLED = ConcurrentHashMap.newKeySet();
-    /** Render generation of the last draw of each pooled bitmap, written on the render thread. */
-    private static final Map<Bitmap, Long> LAST_DRAWN = new ConcurrentHashMap<>();
-    private static final java.util.concurrent.atomic.AtomicLong RENDER_GENERATION =
-        new java.util.concurrent.atomic.AtomicLong();
     private static final List<String> OBSERVED = new ArrayList<>();
     /** Last accepted t=s frame, stamped on the decoder worker and read by the vsync callback. */
     private static final java.util.concurrent.atomic.AtomicLong LAST_FRAME_AT_MS =
@@ -92,40 +85,6 @@ public final class TsSecureFile {
     /** Called once per accepted frame; publication is a single atomic write. */
     static void markFrameActivity() {
         LAST_FRAME_AT_MS.set(System.currentTimeMillis());
-    }
-
-    /** One tick per presented frame, from KittyLayerPainter.collect(). */
-    public static void beginRenderFrame() {
-        RENDER_GENERATION.incrementAndGet();
-    }
-
-    /** Register a bitmap owned by a KittyFramePool; other bitmaps are ignored by draw tracking. */
-    static void registerPooled(Bitmap bitmap) {
-        POOLED.add(bitmap);
-    }
-
-    /** Drop draw bookkeeping when a pool is discarded. Pending acks are resolved by the caller. */
-    static void forget(Bitmap bitmap) {
-        LAST_DRAWN.remove(bitmap);
-        POOLED.remove(bitmap);
-    }
-
-    /** A pooled bitmap whose decode failed can be offered again on the next frame. */
-    static void clearDrawn(Bitmap bitmap) {
-        LAST_DRAWN.remove(bitmap);
-    }
-
-    /**
-     * Whether a pooled bitmap can be rewritten now: no ack is outstanding, and the renderer has
-     * finished at least two frames without drawing it. The two-frame margin covers a draw already
-     * enqueued when the generation tick landed, so new pixels never tear a live presentation.
-     */
-    static boolean isBitmapReusable(Bitmap bitmap) {
-        if (bitmap == null || bitmap.isRecycled()) return false;
-        if (PENDING.containsKey(bitmap)) return false;
-        Long drawn = LAST_DRAWN.get(bitmap);
-        if (drawn == null) return true;
-        return RENDER_GENERATION.get() - drawn >= 2;
     }
 
     private static final class Pending {
@@ -278,13 +237,6 @@ public final class TsSecureFile {
             debug(code == OK ? "superseded ack seq=" + older.seq
                              : "superseded ack reject code=" + code);
         }
-        // Defensive: pooled bitmaps are reused by identity. A stale entry must ack its own frame
-        // before being overwritten, otherwise that producer would wait until its watchdog expires.
-        Pending stale = PENDING.remove(bitmap);
-        if (stale != null) {
-            if (stale.timeout != null) stale.timeout.cancel(false);
-            writeAck(stale.path, stale.seq, stale.uid);
-        }
         Pending pending = new Pending(path, seq, uid);
         PENDING.put(bitmap, pending);
         pending.timeout = ACK_TIMEOUT.schedule(() -> {
@@ -305,8 +257,6 @@ public final class TsSecureFile {
      * the extension point for a future GLES renderer; the ack is written only from here on success.
      */
     public static void onFramePresented(Bitmap bitmap) {
-        if (bitmap != null && POOLED.contains(bitmap))
-            LAST_DRAWN.put(bitmap, RENDER_GENERATION.get());
         Pending pending = resolve(bitmap);
         if (pending == null) return;
         int code = writeAck(pending.path, pending.seq, pending.uid);
