@@ -79,3 +79,8 @@ tar -xzf /sdcard/Download/mpv-stock-backup/files.tar.gz -C "$PREFIX"
 If a stock package file is present in `$PREFIX/var/cache/pacman/pkg/`,
 `pacman -U --noconfirm <cached mpv-0.42.0-0-*.pkg.tar.zst>` is the cleanest
 rollback. Do not remove unrelated packages.
+
+## Verified results
+
+See `RESULTS.md` for the CI run URL, artifact SHA-256, measured times,
+captures, ACK progression and rollback evidence on `RFCNB036HWV`.
