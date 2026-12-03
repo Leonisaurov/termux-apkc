@@ -19,6 +19,7 @@
 | Archivo + `mmap` | 132,1 | 132,8 | 205,3 | 1 escritura + 1 lectura (mapeada) |
 | `memfd` + `SCM_RIGHTS` | 214,0 | 239,6 | 222,5 | 1 escritura + 1 lectura (mapeada) + fd |
 | Anillo `memfd` 3 slots | 364–448 | 480–499 | 502–515 | 1 escritura + 1 lectura, sin fd/frame |
+| Anillo `ASharedMemory` | 333–358 | 470–481 | 510–511 | igual; tamaño fijo, API ≥ 26 |
 
 Latencia p50 del anillo: 2,2 ms (360p), 8,8 ms (720p), 19,9 ms (1080p).
 Con consumidor lento (5 ms/frame) no hubo corrupción: el productor espera.

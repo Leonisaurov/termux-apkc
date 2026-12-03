@@ -76,6 +76,7 @@ Arnés: `prototypes/shm-bench/shm_bench.c`; datos:
 | Archivo privado + `mmap(MAP_SHARED)` | 132–205 MB/s | 4,0 ms / 20,7 ms |
 | `memfd` + `SCM_RIGHTS` por frame | 214–240 MB/s | 2,6 ms / 23,4 ms |
 | Anillo `memfd` 3 slots + secuencias | **364–514 MB/s** | 2,2 ms / 19,9 ms |
+| Anillo `ASharedMemory` | 333–511 MB/s | 2,2 ms / 19,9 ms |
 
 Sondas del dispositivo: `shm_open` **no existe** en Bionic (API 24–35);
 `memfd_create`+sellos **sí**; SysV `shmget` **no** (ENOSYS);
@@ -104,6 +105,15 @@ Sondas del dispositivo: `shm_open` **no existe** en Bionic (API 24–35);
 - `results/` y `traces/` — datos crudos y capturas del oráculo.
 - `~/Develop/Android/termux-apkc/research/` — proyecto preparado y prompt del
   segundo agente.
+
+## Sixel e iTerm2 (medido)
+
+- `chafa --format sixel` renderiza correctamente y restaura el prompt
+  (`traces/screenshots/2026-12-02-chafa-sixel.png`).
+- `mpv --vo=sixel` aborta con SIGABRT por una aserción de **libsixel**
+  (`vo_sixel.c:464`), no por el parser del terminal; el terminal queda intacto.
+- `chafa --format iterm` devuelve 0 pero no muestra imagen: el receptor OSC
+  1337 necesita investigación.
 
 ## Incertidumbres
 

@@ -1,0 +1,9 @@
+{"mode":"ashmem-ring","frame_bytes":691200,"frames":40,"mbps":357.87,"p50_us":2222.0,"errors":0}
+{"mode":"ashmem-ring","frame_bytes":691200,"frames":40,"mbps":333.11,"p50_us":2233.4,"errors":0}
+{"mode":"ashmem-ring","frame_bytes":691200,"frames":40,"mbps":352.03,"p50_us":2227.7,"errors":0}
+{"mode":"ashmem-ring","frame_bytes":2764800,"frames":40,"mbps":480.70,"p50_us":8851.0,"errors":0}
+{"mode":"ashmem-ring","frame_bytes":2764800,"frames":40,"mbps":473.68,"p50_us":8851.2,"errors":0}
+{"mode":"ashmem-ring","frame_bytes":2764800,"frames":40,"mbps":470.07,"p50_us":8875.6,"errors":0}
+{"mode":"ashmem-ring","frame_bytes":6220800,"frames":40,"mbps":510.10,"p50_us":19938.7,"errors":0}
+{"mode":"ashmem-ring","frame_bytes":6220800,"frames":40,"mbps":510.34,"p50_us":19941.7,"errors":0}
+{"mode":"ashmem-ring","frame_bytes":6220800,"frames":40,"mbps":511.07,"p50_us":19922.7,"errors":0}

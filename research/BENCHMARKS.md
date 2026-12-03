@@ -90,6 +90,7 @@ separados (`fork`), checksum FNV-1a por frame, timestamp `CLOCK_MONOTONIC`.
 | Archivo+mmap | 132,1 MB/s | 132,8 MB/s | 205,3 MB/s |
 | memfd+SCM_RIGHTS | 214,0 MB/s | 239,6 MB/s | 222,5 MB/s |
 | anillo memfd | 364–448 MB/s | 480–499 MB/s | 502–515 MB/s |
+| anillo ASharedMemory | 333–358 MB/s | 470–481 MB/s | 510–511 MB/s |
 
 Latencia p50 del anillo: 2,2–2,6 ms (360p), 8,8 ms (720p), 19,9 ms (1080p).
 Backpressure con consumidor a 5 ms/frame: sin corrupción, el productor espera
