@@ -1,7 +1,8 @@
 # FINAL_EVIDENCE — cierre de huecos del `critico`
 
-Fecha: 2026-12-03. Artefacto: `feat/graphics-final` @ `116f25c`, APK
-`8a21016d542fc2f7f78118c83d2fad5d5485d5ab2de8436dcf8fe2995fa26c77`.
+Fecha: 2026-12-03. Artefacto: `feat/graphics-final` @ `a7c9e69`, APK
+`32c3b80f672af53b9db2e9b07a791a3f20c4b5a36409a94f6694a73cb4237714`.
+El APK anterior `8a21016d...` tenía el bug `streamBatch[4096]`; no usar.
 
 ## Verificado con comando
 
@@ -41,9 +42,11 @@ el frame nuevo ya está en cola; el contrato debe documentarlo.
 
 QA sólo-host ejecutó `./gradlew :terminal-emulator:testDebugUnitTest`:
 `BUILD SUCCESSFUL in 22s`. Encontró un bug real: `streamBatch[4096]` no es
-divisible por 3 y el decodificador por tabla escribe fuera del array; se
-corrigió a 4095 **en el árbol de tests**. El árbol final debe aplicar el mismo
-fix y re-verificar; no aprobar release sin él. Ver `M2_TESTS.md`.
+divisible por 3 y el decodificador por tabla escribe fuera del array.
+Corregido a 4095 en el árbol de tests **y** en producción
+(`graphics-overhead.patch`, `src`), commit `a7c9e69`; re-verificado en
+dispositivo: 360p24 15,2–16,0 s, `AIOOBE/FATAL=0`, 720p30 120/120, 720p60
+58,2 fps. Ver `M2_TESTS.md`.
 
 ## Pendiente real
 

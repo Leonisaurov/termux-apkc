@@ -59,7 +59,7 @@ C2 exige captura con `z<0`, `z>=0` y placeholder, no sólo fps.
 | A3 | ✅ descartado | AHB no cambia la cadencia de invalidación |
 | A4 | ✅ confirmado | Bucle vsync; 720p60 57,9 fps; 1080p60 presentación 55–60 |
 | M1 | ✅ confirmado | Teclado/selección/paneles/rotación con vídeo; sin FATAL/SIGBUS |
-| M2 | ✅ tests verdes; fix 4095 pendiente en producción | QA: `BUILD SUCCESSFUL`; encontró `streamBatch[4096]` (AIOOBE) y lo corrigió a 4095 en el árbol de tests. El árbol final debe aplicar 4095 y re-verificar |
+| M2 | ✅ cerrado | QA `BUILD SUCCESSFUL`; `streamBatch[4096]`→4095 en tests **y** producción (`a7c9e69`), re-verificado sin AIOOBE |
 
 ## Modo B — veredicto inicial y cierre
 

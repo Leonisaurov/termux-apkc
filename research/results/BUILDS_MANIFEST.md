@@ -9,5 +9,7 @@
 
 | final graphics (feat/graphics-final) | 116f25c | `8a21016d542fc2f7f78118c83d2fad5d5485d5ab2de8436dcf8fe2995fa26c77` | 141 MB | 2026-12-03 | secure t=s + vsync + 360p24; sin GLES |
 
+| final graphics + 4095 (feat/graphics-final) | 116f25c + a7c9e69 | `32c3b80f672af53b9db2e9b07a791a3f20c4b5a36409a94f6694a73cb4237714` | 141 MB | 2026-12-03 | fix Base64 4095; secure t=s + vsync |
+
 Los APK están en `builds/artifacts/`. La firma es la clave pública de prueba de
 Termux; no es una clave de release confiable.
