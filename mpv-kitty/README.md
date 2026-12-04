@@ -13,10 +13,9 @@ exist. Nothing here touches the Termux APK, Gradle, or the release workflow.
   `ESC_Ga=T,t=s,f=32,s=W,v=H,C=1,q=2,m=0;<base64(path)>ESC\`
   (`m=0`: the payload is the whole path, no continuation).
 * Frame file: `uint64 BE seq` (`frame+1`, never 0) followed by exactly
-  `W*H*4` BGRA bytes; total size `8 + W*H*4`. BGRA (bytes B,G,R,A) is the
-  little-endian `uint32 0xAARRGGBB` that the terminal copies straight into an
-  `ARGB_8888` Bitmap with `copyPixelsFromBuffer`. This is a paired extension:
-  the spec's RGBA byte order would swap red and blue on that path.
+  `W*H*4` RGBA bytes; total size `8 + W*H*4`. A synthetic R/G/B frame verified
+  on `RFCNB036HWV` that the terminal's `copyPixelsFromBuffer` path consumes
+  bytes in R,G,B,A order; BGRA swapped red and blue and was rejected.
   `--vo-kitty-use-shm=no` still emits RGB24 and is untouched.
 * Four reusable files under `$TMPDIR`:
   `$TMPDIR/mpv-kitty-<pid>-<slot>` and `<path>.ack`.

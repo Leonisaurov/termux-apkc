@@ -15,7 +15,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 20
     steps:
       - name: Checkout CI sources
         uses: actions/checkout@v4
@@ -56,10 +56,10 @@ jobs:
           cd "$GITHUB_WORKSPACE/termux-packages"
           attempt=1
           while [ "$attempt" -le 3 ]; do
-            # -i installs dependencies by building them, avoiding the unreachable
-            # service.termux-pacman.dev metadata that -I downloads. Plain (no flag)
-            # left python3.14 missing in the target prefix.
-            if ./scripts/run-docker.sh ./build-package.sh --format pacman -i -a aarch64 mpv-kitty; then
+            # -I is required for prebuilt deps; -i timed out at 2h building them and
+            # the plain build lacked python3.14. The metadata endpoint is currently
+            # unreachable from GitHub runners, so this run is expected to fail fast.
+            if ./scripts/run-docker.sh ./build-package.sh --format pacman -I -a aarch64 mpv-kitty; then
               break
             fi
             if [ "$attempt" -eq 3 ]; then exit 1; fi

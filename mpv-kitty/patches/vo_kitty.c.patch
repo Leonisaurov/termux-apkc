@@ -1,6 +1,6 @@
 --- a/video/out/vo_kitty.c
 +++ b/video/out/vo_kitty.c
-@@ -23,13 +23,31 @@
+@@ -23,13 +23,32 @@
  
  #include "config.h"
  
@@ -24,16 +24,17 @@
 +#define TS_FRAME_HEADER     8
 +#define TS_ACK_TIMEOUT_MS   2000
 +#define TS_SLOT_DEFAULT     { .fd = -1, .ack_fd = -1 }
-+/* Bytes B,G,R,A in memory are the little-endian uint32 0xAARRGGBB that
-+ * Android's ARGB_8888 Bitmap.copyPixelsFromBuffer expects: no swizzle there. */
-+#define TS_IMGFMT           IMGFMT_BGRA
++/* f=32 is plain RGBA (bytes R,G,B,A). The paired terminal copies these bytes
++ * straight into an ARGB_8888 Bitmap; a synthetic R/G/B frame verified that
++ * order on the device. BGRA would swap red and blue. */
++#define TS_IMGFMT           IMGFMT_RGBA
 +#define TS_BYTES_PER_PX     4
 +#endif
 +
  #include <libswscale/swscale.h>
  #include <libavutil/base64.h>
  
-@@ -50,6 +68,10 @@
+@@ -50,6 +69,10 @@
  
  #define KITTY_ESC_IMG        "\033_Ga=T,f=24,s=%d,v=%d,C=1,q=2,m=1;"
  #define KITTY_ESC_IMG_SHM    "\033_Ga=T,t=s,f=24,s=%d,v=%d,C=1,q=2,m=1;%s"
@@ -44,7 +45,7 @@
  #define KITTY_ESC_CONTINUE   "\033_Gm=%d;"
  static const bstr KITTY_ESC_END = bstr0_lit("\033\\");
  static const bstr KITTY_ESC_DELETE_ALL = bstr0_lit("\033_Ga=d;");
-@@ -65,13 +87,31 @@
+@@ -65,13 +88,31 @@
      bool auto_multiplexer_passthrough;
  };
  
@@ -76,7 +77,7 @@
      int     shm_fd;
      struct terminal_swapchain *swapchain;
      bstr    dcs_prefix;
-@@ -108,9 +148,73 @@
+@@ -108,9 +149,73 @@
      bstr_xappend(NULL, bs, p->dcs_suffix);
  }
  
@@ -151,7 +152,7 @@
      if (p->buffer != NULL) {
          munmap(p->buffer, p->buffer_size);
          p->buffer = NULL;
-@@ -131,7 +235,9 @@
+@@ -131,7 +236,9 @@
  
      if (p->opts.use_shm) {
          close_shm(p);
@@ -162,7 +163,7 @@
          if (p->shm_path)
              shm_unlink(p->shm_path);
  #endif
-@@ -168,7 +274,12 @@
+@@ -168,7 +275,12 @@
      p->top  = p->opts.top > 0 ? p->opts.top : 0;
      p->left = p->opts.left > 0 ? p->opts.left : 0;
  
@@ -176,7 +177,7 @@
      p->output_size = AV_BASE64_SIZE(p->buffer_size);
  }
  
-@@ -191,15 +302,21 @@
+@@ -191,15 +303,21 @@
      p->sws->src = *params;
      p->sws->src.w = mp_rect_w(p->src);
      p->sws->src.h = mp_rect_h(p->src);
@@ -200,7 +201,7 @@
      if (!p->frame)
          return -1;
      mp_image_clear(p->frame, 0, 0, p->frame->w, p->frame->h);
-@@ -217,7 +334,63 @@
+@@ -217,7 +335,63 @@
  
  static int create_shm(struct vo *vo)
  {
@@ -265,7 +266,7 @@
      struct priv *p = vo->priv;
      p->shm_fd = shm_open(p->shm_path, O_CREAT | O_RDWR, S_IRUSR | S_IWUSR);
      if (p->shm_fd == -1) {
-@@ -280,8 +453,24 @@
+@@ -280,8 +454,24 @@
      if (p->opts.use_shm && !create_shm(vo))
          goto done;
  
@@ -292,7 +293,7 @@
  
      if (!p->opts.use_shm)
          av_base64_encode(p->output, p->output_size, p->buffer, p->buffer_size);
-@@ -303,8 +492,14 @@
+@@ -303,8 +493,14 @@
      append_asprintf_passthrough(p, cmd, TERM_ESC_GOTO_YX, p->top, p->left);
  
      if (p->opts.use_shm) {
@@ -307,7 +308,7 @@
          append_passthrough(p, cmd, KITTY_ESC_END);
      } else {
          if (!p->output) {
-@@ -343,7 +538,11 @@
+@@ -343,7 +539,11 @@
  
      terminal_swapchain_present(p->swapchain, cmd);
  
@@ -320,7 +321,7 @@
      // The terminal reads the image from the shared memory when it gets the
      // command, so that has to be written before the next frame replaces it.
      if (p->opts.use_shm) {
-@@ -361,7 +560,36 @@
+@@ -361,7 +561,36 @@
      p->sws->log = vo->log;
      mp_sws_enable_cmdline_opts(p->sws, vo->global);
  
@@ -358,7 +359,7 @@
      if (p->opts.use_shm) {
          p->shm_path = talloc_asprintf(vo, "/mpv-kitty-%p", vo);
          int p_size = strlen(p->shm_path);
-@@ -400,6 +628,11 @@
+@@ -400,6 +629,11 @@
  
  static int query_format(struct vo *vo, int format)
  {
@@ -370,7 +371,7 @@
      return format == IMGFMT;
  }
  
-@@ -451,6 +684,12 @@
+@@ -451,6 +685,12 @@
      .priv_size = sizeof(struct priv),
      .priv_defaults = &(const struct priv) {
          .shm_fd = -1,
